@@ -73,7 +73,7 @@ flowchart LR
 | Load an exact named network from a second origin after approval | The desk calls `registration_desk`, `insurance_desk`, `bank_desk` and `permit_desk` on four other origins, each after a consent card |
 | The second site never receives the user key or changes the router | Live runs record every browser request to an office origin: none carried an `Authorization` header or a cookie (`tests/e2e/live-run.mjs`) |
 | Private context absent at the peer unless allowed | The desk passes no `sly_data` to peers, and the runtime gives partner networks only the request text. Separately, and beyond the spec, the egress guard stops requests whose text contains the visitor's private-box details |
-| Stop invalid networks, cycles, over-budget requests and denied origins | Enforced by the vendored runtime (4 partner calls per message, 1 per partner, 24 agent calls, 90 s; validation before any model call), with `peer_policy.mode: "closed"` and an explicit `allowed_peers` list. Our tests do not show these errors on screen |
+| Stop invalid networks, cycles, over-budget requests and denied origins | Enforced by the vendored runtime (4 partner calls per message, 1 per partner, 24 agent calls, 90 s; validation before any model call), with `peer_policy.mode: "closed"` and an explicit `allowed_peers` list. `tests/e2e/runtime-limits.mjs` shows each on screen, with the runtime's in-browser mock model and no key: a network that names a missing tool is refused at load; a partner outside `allowed_peers` is refused and receives no request; a fifth partner in one message is skipped; an office that lists the desk cannot call back into the chain ([screenshots](docs/readme/limits/)) |
 
 ## Run it
 
@@ -92,6 +92,7 @@ Browser checks use the system Chrome. Run them with the sites served; they apply
 ```shell
 node tests/e2e/ui-check.mjs        # keyless check of the desk: plan, calendar, guard, reset
 node tests/e2e/screens.mjs         # desktop and phone screenshots of all five sites
+node tests/e2e/runtime-limits.mjs  # the runtime refusing an invalid network, a denied origin, a fifth partner and a cycle (mock model, no key)
 DEEPSEEK_API_KEY=... node tests/e2e/live-run.mjs --logs <dir> --message "..."   # live run with a real model
 ```
 

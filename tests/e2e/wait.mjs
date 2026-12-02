@@ -7,7 +7,7 @@
  *
  * :param page: The Playwright page.
  * :param fn: A function evaluated in the page.
- * :param options: {timeout (ms, default 30000), interval (ms, default 250), message}.
+ * :param options: {timeout (ms, default 30000), interval (ms, default 250), message, arg (passed to fn)}.
  * :return: The truthy value.
  * :raises Error: When the timeout passes first.
  */
@@ -16,7 +16,7 @@ export async function waitUntil(page, fn, options = {}) {
   const interval = options.interval ?? 250;
   const started = Date.now();
   while (Date.now() - started < timeout) {
-    const value = await page.evaluate(fn).catch(() => null);
+    const value = await page.evaluate(fn, options.arg).catch(() => null);
     if (value) {
       return value;
     }

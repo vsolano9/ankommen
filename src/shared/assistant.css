@@ -104,3 +104,17 @@ body > dialog button { margin-right: 8px; }
 
 /* Plain-language hint under a provider error (assistant-mount.js). */
 #agent-app .assistant-hint { align-self: flex-start; max-width: 95%; margin: 0; padding: 10px 14px; border-radius: 8px; background: #fff6cc; border: 1px solid #e2c044; color: #2a2300; font-size: 15px; }
+
+/* Tables in answers: the chat column is too narrow for a table's columns, so each row shows
+   as a block of labelled lines ("Step: ...", "Source: ..."). AssistantMount.watchTables()
+   adds the labels and ARIA roles, so screen readers still read a table. */
+#agent-app .ns-msg.bot:has(table[data-stacked]) { max-width: 100%; box-sizing: border-box; }
+#agent-app table[data-stacked] thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#agent-app table[data-stacked],
+#agent-app table[data-stacked] tbody,
+#agent-app table[data-stacked] tr,
+#agent-app table[data-stacked] td { display: block; width: auto; }
+#agent-app table[data-stacked] tr { padding: 8px 0; border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
+#agent-app table[data-stacked] tr:last-child { border-bottom: 0; }
+#agent-app table[data-stacked] td { padding: 2px 0; text-align: left; border: 0; }
+#agent-app table[data-stacked] td[data-label]::before { content: attr(data-label) ": "; font-weight: 600; }

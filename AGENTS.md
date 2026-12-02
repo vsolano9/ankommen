@@ -34,6 +34,7 @@ npm test            # unit + site tests (41), includes build_network --check for
 npm run serve       # all five sites; desk at http://127.0.0.1:8080/
 node tests/e2e/ui-check.mjs                    # keyless desk check (needs serve)
 node tests/e2e/screens.mjs                     # desktop + phone screenshots, overflow check
+node tests/e2e/runtime-limits.mjs              # spec section 6 limits on screen (mock model, no key)
 node tests/e2e/live-run.mjs --logs <dir> --message "..." [--then "..."] [--decline] [--private "Name|Address"]
                                                # live run with DEEPSEEK_API_KEY from the environment
 node vendor/agentify-website/scripts/check_partner.mjs <network URL> --origin <caller origin>

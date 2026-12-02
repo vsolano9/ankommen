@@ -81,10 +81,13 @@ export class AssistantMount {
         demo.hidden = !needsKey;
       }
       AssistantMount.watchErrors();
+      AssistantMount.watchTables();
       return booted.engine;
     } catch (error) {
-      // The page must keep working without the assistant.
-      status.textContent = "The assistant could not load. You can still use the page directly.";
+      // The page must keep working without the assistant. Say why, as the runtime put it
+      // (for example a network that failed validation), so the refusal is visible.
+      const reason = String(error?.message || "").trim().slice(0, 240).replace(/[.\s]+$/, "");
+      status.textContent = `The assistant could not load${reason ? ` (${reason})` : ""}. You can still use the page directly.`;
       console.error("Assistant startup failed", error);
       return null;
     }
@@ -118,6 +121,47 @@ export class AssistantMount {
       }
     };
     new MutationObserver(check).observe(box, { childList: true, subtree: true, characterData: true });
+  }
+
+  /**
+   * Label each table cell in the chat with its column header, so assistant.css can show a
+   * table's rows as labelled blocks in the narrow chat column. Roles keep the table
+   * semantics that display: block would drop.
+   *
+   * :param root: Where to look; the chat by default.
+   */
+  static stackTables(root = document.querySelector("#ns-msgs")) {
+    for (const table of root?.querySelectorAll("table:not([data-stacked])") || []) {
+      const headers = [...table.querySelectorAll("thead th")].map((th) => (th.textContent || "").trim());
+      table.setAttribute("role", "table");
+      for (const th of table.querySelectorAll("thead th")) {
+        th.setAttribute("role", "columnheader");
+      }
+      for (const row of table.querySelectorAll("tr")) {
+        row.setAttribute("role", "row");
+        [...row.children].forEach((cell, index) => {
+          if (cell.tagName === "TD") {
+            cell.setAttribute("role", "cell");
+            if (headers[index]) {
+              cell.dataset.label = headers[index];
+            }
+          }
+        });
+      }
+      table.dataset.stacked = "1";
+    }
+  }
+
+  /**
+   * Stack every table that appears in the chat (stackTables).
+   */
+  static watchTables() {
+    const box = document.querySelector("#ns-msgs");
+    if (!box || typeof MutationObserver === "undefined") {
+      return;
+    }
+    AssistantMount.stackTables(box);
+    new MutationObserver(() => AssistantMount.stackTables(box)).observe(box, { childList: true, subtree: true });
   }
 
   /**

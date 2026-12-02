@@ -2,7 +2,9 @@
 // Drives the served desk without an AI key: the plan, done marks that survive a reload,
 // the privacy check, and that private details never reach browser storage.
 //
-//   node tests/e2e/ui-check.mjs [--prod]   (local needs node scripts/serve-all.mjs running)
+//   node tests/e2e/ui-check.mjs [--prod | --desk <deployed desk origin>]
+//   (local needs node scripts/serve-all.mjs running; --desk checks a deployed copy, such as
+//   the staging alias that scripts/deploy.mjs checks before production)
 
 import { waitUntil } from "./wait.mjs";
 import { chromium } from "playwright-core";
@@ -13,8 +15,11 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
-const TARGET = process.argv.includes("--prod") ? "prod" : "local";
-const DESK = JSON.parse(readFileSync(join(ROOT, "config", "sites.json"), "utf8")).sites.desk[TARGET];
+const deskIndex = process.argv.indexOf("--desk");
+const TARGET = process.argv.includes("--prod") || deskIndex > 0 ? "prod" : "local";
+const DESK = deskIndex > 0
+  ? process.argv[deskIndex + 1].replace(/\/$/, "")
+  : JSON.parse(readFileSync(join(ROOT, "config", "sites.json"), "utf8")).sites.desk[TARGET];
 
 const browser = await chromium.launch({ executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe", headless: true });
 const config = JSON.parse(readFileSync(join(ROOT, "config", "sites.json"), "utf8"));
@@ -95,6 +100,18 @@ await waitUntil(page, () => document.querySelectorAll("#ns-msgs .assistant-hint"
 const hints = await page.locator("#ns-msgs .assistant-hint").allInnerTexts();
 assert.equal(hints.length, 1, "one hint: the answer about a credit card gets none");
 assert.match(hints[0], /daily allowance/, "a daily-limit 429 is not called busy or out of credit");
+// Tables in answers show as labelled rows in the narrow chat column.
+const table = await page.evaluate(async () => {
+  const { renderMarkdown } = await import("/runtime/cruse-render.js");
+  const bubble = document.createElement("div");
+  bubble.className = "ns-msg bot";
+  renderMarkdown(bubble, ["| Step | Source |", "| --- | --- |", "| Register your address | BMG § 17 |"].join("\n"));
+  document.querySelector("#ns-msgs").append(bubble);
+  await new Promise((resolve) => setTimeout(resolve, 100));
+  const cell = bubble.querySelector("td");
+  return { label: cell?.dataset.label, display: cell ? getComputedStyle(cell).display : "", role: bubble.querySelector("table")?.getAttribute("role") };
+});
+assert.deepEqual(table, { label: "Step", display: "block", role: "table" }, "chat tables are stacked with labels and keep their table role");
 const chatBefore = await page.locator("#ns-msgs > *").count();
 assert.ok(chatBefore >= 4, "the chat holds the test messages");
 

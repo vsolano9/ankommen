@@ -4,8 +4,10 @@
 //
 //   node scripts/deploy.mjs [--only <site>]
 //
-// Needs wrangler logged in. Runs the unit tests first. Rebuild for local afterwards
-// (npm run build) before serving, then check production: node tests/e2e/ui-check.mjs --prod.
+// Needs wrangler logged in. Runs the unit tests, deploys to each project's staging alias,
+// checks the staging desk in a browser, then deploys to production and checks it again.
+// It stops at the first failure, so a broken build never reaches production.
+// Rebuild for local afterwards (npm run build) before serving.
 
 import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -35,9 +37,26 @@ function run(command, args) {
 // one syntax error stops the assistant from loading.
 run(process.execPath, ["--test", "tests/unit/"]);
 run(process.execPath, [join(ROOT, "scripts", "build.mjs"), "--target", "prod", "--check", ...(only ? ["--only", only] : [])]);
-for (const [id, site] of Object.entries(config.sites)) {
-  if (only && id !== only) continue;
-  const project = new URL(site.prod).hostname.split(".")[0];
-  run("wrangler", ["pages", "deploy", join("dist", id), "--project-name", project, "--branch", "main", "--commit-dirty=true"]);
+
+/**
+ * Upload every built site to one branch of its Pages project.
+ *
+ * :param branch: "staging" for the preview alias, "main" for production.
+ */
+function deployAll(branch) {
+  for (const [id, site] of Object.entries(config.sites)) {
+    if (only && id !== only) continue;
+    const project = new URL(site.prod).hostname.split(".")[0];
+    run("wrangler", ["pages", "deploy", join("dist", id), "--project-name", project, "--branch", branch, "--commit-dirty=true"]);
+  }
 }
-console.log("Deployed. Run npm run build to restore the local build.");
+
+// First the staging alias (https://staging.<project>.pages.dev, a preview that production
+// visitors never see), checked in a browser; only then production, checked again.
+deployAll("staging");
+const desk = new URL(config.sites.desk.prod).hostname.split(".")[0];
+const staging = `https://staging.${desk}.pages.dev`;
+run(process.execPath, [join(ROOT, "tests", "e2e", "ui-check.mjs"), "--desk", staging]);
+deployAll("main");
+run(process.execPath, [join(ROOT, "tests", "e2e", "ui-check.mjs"), "--prod"]);
+console.log("Deployed: staging checked, production checked. Run npm run build to restore the local build.");
