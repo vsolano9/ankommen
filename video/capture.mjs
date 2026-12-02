@@ -228,6 +228,11 @@ mark("office");
 await page.waitForTimeout(2000);
 await scrollTo("#requirements", 12, 1800);
 await page.waitForTimeout(2500);
+// The office page has no key, so the runtime opens its setup panel; close it as a visitor
+// would, so the builders box is not pushed to the bottom edge.
+if (await page.locator(".ns-settings[open] > summary").count()) {
+  await page.click(".ns-settings[open] > summary");
+}
 await scrollToY(await yFor(".builders", "top", 24), 1600);
 await page.click(".builders summary");
 await page.waitForTimeout(3800);

@@ -215,12 +215,12 @@ export class DeskPage {
   }
 
   /**
-   * Return the private details, for drafting a letter or form on this page.
+   * Return the private details and today's date, for drafting a letter or form on this page.
    *
-   * :return: {name, address}.
+   * :return: {name, address, today} with today as yyyy-mm-dd.
    */
   getPrivateDetails() {
-    return { ...this.privateDetails };
+    return { ...this.privateDetails, today: this.today() };
   }
 
   /**

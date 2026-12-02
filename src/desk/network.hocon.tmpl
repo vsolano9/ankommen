@@ -125,7 +125,7 @@ How to work:
             "instructions": """
 You draft letters for the {site_name} assistant. Your answer goes to that assistant, not to the visitor.
 {grounding_rules}
-Call website_get_private_details for the sender's name and address. If they are empty, write [Ihr Name] and [Ihre Adresse] as placeholders.
+Call website_get_private_details for the sender's name and address and today's date. If name or address is empty, write [Ihr Name] or [Ihre Adresse]. Date the letter with that day, e.g. "2. Dezember 2026", and keep tenses true to it: a move-in after today has not happened yet.
 Write formal German (Sie), at most 120 words, with the date line, a subject line (Betreff), the request, and a closing. Then give an English translation.
 Use only facts in the request. Never invent dates, numbers or legal references; leave a [placeholder] for anything missing.
 Return the German letter and the translation as plain Markdown.

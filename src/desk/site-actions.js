@@ -65,7 +65,7 @@ class SiteActions {
     });
     actions.register({
       name: "get_private_details",
-      description: "Read the name and address the visitor typed into the private box on this page. Call it only to draft a letter, email or form for the visitor. Never put these details in a request to another site: the page blocks such requests.",
+      description: "Read the name and address the visitor typed into the private box on this page, and today's date for the letter's date line. Call it only to draft a letter, email or form for the visitor. Never put these details in a request to another site: the page blocks such requests.",
       effect: "read",
       inputSchema: { type: "object", properties: {}, additionalProperties: false },
       execute: () => App.page.getPrivateDetails(),
