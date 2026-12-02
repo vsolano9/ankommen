@@ -132,9 +132,10 @@ function officeStep(research, id, curation) {
     cost_en: stripRefs(source.cost_en, cited),
     cost_fact: curation.cost_fact,
     how_en: source.how_en.map((line) => stripRefs(line, cited)),
-    berlin: {
-      how_en: (source.berlin?.how_en || []).map((line) => stripRefs(line, cited)),
-      links: source.berlin?.links || [],
+    // The research's city block (its key names the city, e.g. "berlin").
+    city: {
+      how_en: (source[CURATION.city.key]?.how_en || []).map((line) => stripRefs(line, cited)),
+      links: source[CURATION.city.key]?.links || [],
     },
     facts: [],
   };
@@ -174,7 +175,7 @@ for (const [siteId, office] of Object.entries(CURATION.offices)) {
     steps.push(built.step);
     ids.push(...built.factIds);
   }
-  const data = { checked: research.checked, office: office.meta, steps, facts: factMap(research, ids) };
+  const data = { checked: research.checked, office: { ...office.meta, city: CURATION.city.name }, steps, facts: factMap(research, ids) };
   writeFileSync(join(ROOT, "data", "offices", `${siteId}.json`), `${JSON.stringify(data, null, 2)}\n`);
   console.log(`data/offices/${siteId}.json: ${steps.length} step(s), ${Object.keys(data.facts).length} facts`);
 }

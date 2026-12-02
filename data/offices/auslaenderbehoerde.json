@@ -6,7 +6,8 @@
     "short_en": "residence permit",
     "topic_en": "a residence permit (Aufenthaltstitel) for non-EU citizens",
     "lede_en": "When non-EU newcomers in Berlin must apply for a residence permit, which documents the Landesamt für Einwanderung asks for, and what it costs. Covers employment (including the EU Blue Card) and study.",
-    "primary": "#9f1239"
+    "primary": "#9f1239",
+    "city": "Berlin"
   },
   "steps": [
     {
@@ -198,7 +199,7 @@
         "The LEA checks the application and may ask for more documents. If the check is positive you get an appointment; bring all originals.",
         "A sticker can be issued at the appointment. An eAT card takes 4 to 6 weeks before it can be collected."
       ],
-      "berlin": {
+      "city": {
         "how_en": [
           "Apply online through service.berlin.de. Blue Card and employment permits use the 'Befristeter Aufenthaltstitel zur Beschäftigung' application; students use 'Aufenthaltserlaubnis zu Sprach- und Studienzwecken'.",
           "You must have your main residence in Berlin; a second residence is not enough.",

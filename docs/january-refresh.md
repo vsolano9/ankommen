@@ -1,0 +1,30 @@
+# January data refresh (before judging, 11–18 January 2027)
+
+Some values the sites show change on 1 January. Re-check them against official pages,
+update the data with citations, and redeploy before the judging week.
+
+## Values to re-check
+
+| Value | Where it shows | 2026 value in the data | Official sources to read |
+| --- | --- | --- | --- |
+| Versicherungspflichtgrenze (statutory health insurance income limit) | Insurance guide note (fact b6) | EUR 77,400 a year / EUR 6,450 a month | bundesgesundheitsministerium.de, bmas.de, Bundesgesetzblatt (Sozialversicherungsrechengrößen-Verordnung 2027) |
+| EU Blue Card minimum gross salary, general and reduced | Permit guide note (fact b72) | EUR 4,225 / EUR 3,827.85 a month | berlin.de/einwanderung (Blue Card page), bmi.bund.de notice |
+| Funds needed for a student residence permit | Permit guide note (fact b74) | EUR 992 a month | berlin.de/einwanderung (study permit page) |
+| Rundfunkbeitrag | Desk plan, broadcasting fee (fact r1) | EUR 18.36 a month | rundfunkbeitrag.de |
+
+`data/research/part-c.json` holds what was known on 2026-12-02 (final, planned or unknown).
+
+## Steps
+
+1. Fetch each official page and save it under `data/research/src-pages/` with a line in
+   `index.txt`, as the existing research does. Quote the German text exactly.
+2. Add or update facts in a research part file. Keep the 2026 fact; add the 2027 fact
+   with its own id.
+3. In `scripts/curation.mjs`, change the note to cite the 2027 fact and name the year
+   ("in 2027: ..."). Never state a planned value as final.
+4. `npm run data`, `npm test`, then with `npm run serve` running:
+   `node tests/e2e/ui-check.mjs` and `node tests/e2e/screens.mjs`.
+5. `node scripts/deploy.mjs`, then `npm run build` to restore the local build.
+6. Check production: `node tests/e2e/ui-check.mjs --prod`, and
+   `check_partner.mjs` for every office from the desk origin.
+7. Commit and push. Update `AGENTS.md` (Current state) with the date and what changed.

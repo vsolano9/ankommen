@@ -123,18 +123,18 @@ export class FactsView {
       }
       card.append(how);
     }
-    if (result.berlin && result.berlin.how_en && result.berlin.how_en.length) {
-      card.append(FactsView.el("h4", "", "In Berlin"));
-      const berlin = FactsView.el("ul", "berlin");
-      for (const line of result.berlin.how_en) {
-        berlin.append(FactsView.el("li", "", line));
+    if (result.city && result.city.how_en && result.city.how_en.length) {
+      card.append(FactsView.el("h4", "", `In ${result.city_name || "the city"}`));
+      const city = FactsView.el("ul", "city");
+      for (const line of result.city.how_en) {
+        city.append(FactsView.el("li", "", line));
       }
-      for (const link of result.berlin.links || []) {
+      for (const link of result.city.links || []) {
         const item = FactsView.el("li");
         item.append(FactsView.link(link.url, link.label));
-        berlin.append(item);
+        city.append(item);
       }
-      card.append(berlin);
+      card.append(city);
     }
     card.append(FactsView.sources(result.sources));
     return card;

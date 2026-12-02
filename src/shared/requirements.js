@@ -102,7 +102,8 @@ export class Requirements {
       notes: notes.map((note) => note.en),
       cost: step.cost_en,
       how: step.how_en,
-      berlin: step.berlin,
+      city: step.city,
+      city_name: office.office ? office.office.city : undefined,
       sources: Requirements.sources(office, factIds),
       checked: office.checked,
     };

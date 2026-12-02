@@ -268,6 +268,10 @@ function buildSite(config, id, args) {
   cpSync(join(ROOT, "src", site.kind), out, { recursive: true });
   cpSync(join(ROOT, "src", "shared"), join(out, "shared"), { recursive: true });
   cpSync(join(SKILL, "runtime"), join(out, "runtime"), { recursive: true });
+  const og = join(ROOT, "assets", "og", `${id}.png`);
+  if (existsSync(og)) {
+    cpSync(og, join(out, "og.png"));
+  }
   const data = loadData(args.data, id, site);
   writeDataModule(out, site.kind === "desk" ? "DESK" : "OFFICE", data, site.kind === "desk" ? "desk.js" : "office.js");
   if (site.kind === "desk") {

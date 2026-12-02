@@ -6,7 +6,8 @@
     "short_en": "health insurance",
     "topic_en": "health insurance (Krankenversicherung)",
     "lede_en": "Who must be insured in Germany, which Krankenkasse rules apply to employees, students and the self-employed, and the deadlines, for EU and non-EU newcomers.",
-    "primary": "#0f766e"
+    "primary": "#0f766e",
+    "city": "Berlin"
   },
   "steps": [
     {
@@ -228,7 +229,7 @@
         "Students: before enrolment, ask your Krankenkasse to report your insurance status to the university.",
         "You stay with the Krankenkasse you chose for at least 12 months."
       ],
-      "berlin": {
+      "city": {
         "how_en": [
           "No Berlin-specific procedure: Krankenkassen are chosen and joined under federal law.",
           "If you need a residence permit, keep a copy of your eGK (front and back) or a current confirmation from the Krankenkasse for the LEA."

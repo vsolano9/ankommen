@@ -6,7 +6,8 @@
     "short_en": "bank account",
     "topic_en": "opening a bank account (Basiskonto)",
     "lede_en": "Your legal right to a basic bank account in Germany, what the bank may ask for, how long it may take and what to do if it refuses.",
-    "primary": "#7c2d12"
+    "primary": "#7c2d12",
+    "city": "Berlin"
   },
   "steps": [
     {
@@ -95,7 +96,7 @@
         "The bank must offer the account within 10 business days. It may refuse only on legal grounds, for example if you already have a usable payment account in Germany.",
         "If the bank refuses: apply to BaFin for an administrative procedure (free of charge), sue in a civil court, or contact a consumer arbitration body."
       ],
-      "berlin": {
+      "city": {
         "how_en": [
           "No Berlin-specific procedure. The Basiskonto right and identification rules are federal."
         ],

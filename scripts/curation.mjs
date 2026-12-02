@@ -12,6 +12,8 @@ const STATUTORY = { activities: ["employee", "student"] };
 const NON_EU = { groups: ["non_eu"] };
 
 export const CURATION = {
+  // The city the office sites cover: the research's city block key and the name shown.
+  city: { key: "berlin", name: "Berlin" },
   offices: {
     buergeramt: {
       meta: {

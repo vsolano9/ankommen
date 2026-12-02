@@ -6,7 +6,8 @@
     "short_en": "registration",
     "topic_en": "registering your address (Anmeldung)",
     "lede_en": "Who must register an address in Germany, by when, what to bring and how it works in Berlin, for EU and non-EU newcomers.",
-    "primary": "#1e40af"
+    "primary": "#1e40af",
+    "city": "Berlin"
   },
   "steps": [
     {
@@ -93,7 +94,7 @@
         "Register within 14 days of moving in, online or in person.",
         "Keep the confirmation of registration (Meldebestätigung) you receive."
       ],
-      "berlin": {
+      "city": {
         "how_en": [
           "Online (only German or EU citizens aged 18+ who moved within Germany, with BundID and an eID-enabled ID card; not possible with an eAT): start the online service, enter the new address, upload the landlord confirmation, then download the digital Meldebestätigung from BundID.",
           "In person (everyone else, including non-EU nationals and people arriving from abroad): book an appointment at any Bürgeramt, bring the form, originals of passports/ID (+eAT) for everyone moving and the landlord confirmation; you get the Meldebestätigung immediately.",
