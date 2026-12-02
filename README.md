@@ -149,7 +149,7 @@ tests/                   unit, site and browser checks
 - Berlin is the only city covered; other cities' offices differ.
 - Free models are often busy. The free OpenRouter models were rate-limited (HTTP 429) much of the time we tested them; the chat then explains what to do.
 - The runtime is the agentic-web repository's browser runtime, copied unchanged. When a visitor uses a BYOK router, it probes `<router>/agent-manifest.json` once (no key sent), which shows as an error in the console.
-- A model can still misread a fact. Every answer names its source, and the plan's dates come from code, not the model.
+- A model can still misread a fact, and small or free models sometimes add details their sources do not support (in testing, a free model listed photos for the residence permit, which the Berlin page does not ask for). Every answer names its source, the plan's dates come from code, and the plan and office pages are the reference.
 
 ## How it was made
 
