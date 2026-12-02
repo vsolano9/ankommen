@@ -156,7 +156,15 @@ await page.click("#ns-input");
 await page.keyboard.type("Write a short email in German to my landlord asking for the Wohnungsgeberbestätigung.", { delay: 26 });
 await page.click("#ns-send");
 await finishTurn();
-await page.waitForTimeout(3000);
+// The turn can report done a moment before the letter renders: wait for the letter itself.
+await page.waitForFunction(() => /Sehr geehrte|Betreff/.test(document.querySelector("#ns-msgs")?.innerText || ""), null, { timeout: 90000 });
+await page.evaluate(() => {
+  const box = document.querySelector("#ns-msgs");
+  const hit = [...box.querySelectorAll("*")].reverse().find((el) => /^(Betreff|Sehr geehrte)/.test((el.innerText || "").trim()) && el.children.length < 4);
+  if (hit) box.scrollTop = hit.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - 12;
+});
+await scrollTo("#assistant-heading", 12, 600);
+await page.waitForTimeout(4500);
 mark("letter_end");
 
 await cast.send("Page.stopScreencast").catch(() => {});

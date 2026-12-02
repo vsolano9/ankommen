@@ -21,7 +21,7 @@ FFPROBE = str(FFMPEG_DIR / "ffprobe.exe")
 FPS = 30
 GAP = 0.35  # silence after each narration line
 TITLE_SECONDS = 4.0
-END_SECONDS = 5.5
+END_SECONDS = 4.0
 # How each line's footage window is chosen: "fit" uses [from, to]; "tail" uses the last
 # seconds before "to" (for a long wait that ends in the result worth seeing).
 MODES = {"n7": "tail"}
@@ -139,7 +139,11 @@ def captions(lines, takes, starts, out):
             index += count
             begin = starts[line["id"]] + words[first].start
             end = starts[line["id"]] + words[last].end + 0.15
-            events.append((begin, end, chunk))
+            events.append([begin, end, chunk])
+    # Never show two captions at once: end each one just before the next begins.
+    events.sort(key=lambda event: event[0])
+    for current, following in zip(events, events[1:]):
+        current[1] = min(current[1], following[0] - 0.04)
     header = """[Script Info]
 ScriptType: v4.00+
 PlayResX: 1920
@@ -160,14 +164,15 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--work", required=True)
+    parser.add_argument("--capture", default="capture", help="capture folder name inside --work")
     args = parser.parse_args()
     work = Path(args.work)
     tmp = work / "build"
     shutil.rmtree(tmp, ignore_errors=True)
     tmp.mkdir(parents=True)
     narration = json.loads((Path(__file__).parent / "narration.json").read_text(encoding="utf-8"))
-    capture = json.loads((work / "capture" / "capture.json").read_text(encoding="utf-8"))
-    capture["dir"] = str(work / "capture")
+    capture = json.loads((work / args.capture / "capture.json").read_text(encoding="utf-8"))
+    capture["dir"] = str(work / args.capture)
 
     takes = {line["id"]: work / "vo" / f"{line['id']}.wav" for line in narration["lines"]}
     parts, report, starts = [], [], {}

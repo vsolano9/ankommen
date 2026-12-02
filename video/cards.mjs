@@ -20,7 +20,7 @@ const STYLE = `
   h1 { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: 104px;
        line-height: 1.05; margin: 40px 0 28px; max-width: 18ch; letter-spacing: -0.01em; }
   p { font-size: 38px; line-height: 1.4; margin: 0 0 16px; max-width: 58ch; }
-  .small { font-size: 28px; color: #55606b; border-left: 4px solid #d6d3ca; padding-left: 20px; margin-top: 44px; }
+  .small { font-size: 34px; color: #55606b; border-left: 4px solid #d6d3ca; padding-left: 20px; margin-top: 44px; }
   .ticket { font: 700 44px Consolas, monospace; }
   .url { font: 600 44px Consolas, monospace; color: #14532d; }
 `;

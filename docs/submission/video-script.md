@@ -1,3 +1,5 @@
+> **Produced 2026-12-02:** `video/capture.mjs` + `video/narration.json` + `video/cards.mjs` + `video/assemble.py` made the 1:28 master (https://youtu.be/OW_P0O28wxM), with narration in Victor's ElevenLabs voice clone, disclosed. The table below is the original plan for a self-recorded take.
+
 # Video script: Ankommen (target 1:45, hard limit under 2:00)
 
 The challenge requires the entrant explaining the project and footage of it running in a browser. **Victor records the narration in his own voice** (no synthetic or cloned voice). Screen recording of https://ankommen-desk.pages.dev/ in Chrome, 1920x1080, with a low-limit key in AI model settings set up before recording. About 300 spoken words at a calm pace.
