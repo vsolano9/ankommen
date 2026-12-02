@@ -152,6 +152,15 @@
           "fact": "b6"
         },
         {
+          "en": "From 1 January 2027 the limit rises to EUR 84,150 a year; the Bundesrat approved the regulation on 20 November 2026.",
+          "who": {
+            "activities": [
+              "employee"
+            ]
+          },
+          "fact": "c1"
+        },
+        {
           "en": "Membership starts on the first day of your job.",
           "who": {
             "activities": [
@@ -251,6 +260,7 @@
         "b18",
         "b63",
         "b6",
+        "c1",
         "b11",
         "b15",
         "b16",
@@ -260,6 +270,7 @@
         "b62",
         "b9",
         "b3",
+        "c3",
         "b7",
         "b85",
         "b21",
@@ -419,6 +430,22 @@
       "quote_de": "Hat der Versicherungspflichtige der zur Meldung verpflichteten Stelle nicht spätestens zwei Wochen nach Eintritt der Versicherungspflicht Angaben über die gewählte Krankenkasse gemacht",
       "source_url": "https://www.gesetze-im-internet.de/sgb_5/__175.html",
       "source_title": "§ 175 SGB 5 - Einzelnorm",
+      "checked": "2026-12-02"
+    },
+    "c1": {
+      "id": "c1",
+      "claim_en": "The Versicherungspflichtgrenze (the pay limit above which employees are not compulsorily insured in statutory health insurance) rises from EUR 77,400 a year in 2026 to EUR 84,150 a year in 2027. The Bundesrat approved the 2027 regulation on 20 November 2026; the federal government still has to promulgate it, and it is due to take effect on 1 January 2027.",
+      "quote_de": "Die sogenannte Versicherungspflichtgrenze wird von 77.400 Euro auf 84.150 Euro im Jahr angehoben.",
+      "source_url": "https://www.bundesrat.de/DE/plenum/bundesrat-kompakt/26/1070/1070-pk.html",
+      "source_title": "Bundesrat - BundesratKOMPAKT - 1070. Sitzung (20.11.2026), TOP 48 Sozialversicherungsrechengrößen-Verordnung 2027",
+      "checked": "2026-12-02"
+    },
+    "c3": {
+      "id": "c3",
+      "claim_en": "The Bundesrat consented to the regulation on 20 November 2026 under Article 80(2) of the Basic Law, without amendments.",
+      "quote_de": "Der Bundesrat hat in seiner 1070. Sitzung am 20. November 2026 beschlossen, der Verordnung gemäß Artikel 80 Absatz 2 des Grundgesetzes zuzustimmen.",
+      "source_url": "https://www.bundesrat.de/drs.html?id=576-26%28B%29",
+      "source_title": "Beschluss des Bundesrates: Sozialversicherungsrechengrößen-Verordnung 2027, Drucksache 576/26 (Beschluss) (PDF)",
       "checked": "2026-12-02"
     }
   }

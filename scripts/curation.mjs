@@ -75,6 +75,7 @@ export const CURATION = {
           ],
           notes: [
             { en: "Employees are compulsorily insured in statutory insurance unless their regular pay is above the limit: EUR 77,400 a year (EUR 6,450 a month) in 2026.", who: { activities: ["employee"] }, fact: "b6" },
+            { en: "From 1 January 2027 the limit rises to EUR 84,150 a year; the Bundesrat approved the regulation on 20 November 2026.", who: { activities: ["employee"] }, fact: "c1" },
             { en: "Membership starts on the first day of your job.", who: { activities: ["employee"] }, fact: "b11" },
             { en: "Your employer needs to know your Krankenkasse, which collects the social insurance contributions.", who: { activities: ["employee"] }, fact: "b15" },
             { en: "Students enrolled at state or state-recognised universities are compulsorily insured, as a rule up to age 30, unless they have a claim to benefits under international law.", who: { activities: ["student"] }, fact: "b16" },
@@ -84,6 +85,7 @@ export const CURATION = {
             { en: "For an EU Blue Card in Berlin you need German statutory or comparable private insurance; foreign insurance is generally not enough.", who: { groups: ["non_eu"], activities: ["employee"] }, fact: "b62" },
           ],
           cost_fact: "b3",
+          extra_facts: ["c3"],
         },
       },
     },
@@ -139,7 +141,7 @@ export const CURATION = {
           applies: NON_EU,
           not_applies_en: "EU and EEA citizens with freedom of movement, as workers or as non-workers with enough means to live on, need no residence permit; they register their address. Swiss citizens staying longer than three months receive an Aufenthaltserlaubnis-Schweiz from the immigration office instead.",
           not_applies_fact: "b75",
-          extra_facts: ["b78"],
+          extra_facts: ["b78", "b74"],
           summary_en: "Non-EU citizens who live in Berlin for more than three months need a residence title. Apply before your entry (D) visa expires; applying on time keeps your stay legal until the decision.",
           documents: [
             { who: WORK_OR_STUDY },
@@ -155,7 +157,7 @@ export const CURATION = {
           ],
           notes: [
             { en: "EU Blue Card minimum gross salary in 2026: EUR 4,225 a month, or EUR 3,827.85 in shortage occupations and for recent graduates.", who: { activities: ["employee"] }, fact: "b72" },
-            { en: "Study permit: EUR 992 a month must be available in 2026, for example in a blocked account.", who: { activities: ["student"] }, fact: "b74" },
+            { en: "Study permit: EUR 992 a month must be available, the amount set for 2026 and again for 2027, for example in a blocked account.", who: { activities: ["student"] }, fact: "c8" },
             { en: "A Schengen (C) visa can generally not be turned into a residence permit.", fact: "b55" },
             { en: "This guide lists documents for employment (including the EU Blue Card) and study permits only. For self-employment or other purposes, check the requirements with the Landesamt für Einwanderung.", who: { activities: ["self_employed", "other"] }, fact: null },
             { en: "If you entered visa-free (for example as a US, Canadian or Japanese citizen), apply within 90 days of entry.", fact: "b59" },

@@ -1,0 +1,624 @@
+{
+  "checked": "2026-12-02",
+  "updates": [
+    {
+      "key": "versicherungspflichtgrenze_2027",
+      "status": "final",
+      "value_en": "EUR 84,150 a year (EUR 7,012.50 a month) from 1 January 2027.",
+      "fact": {
+        "id": "c1",
+        "claim_en": "The Versicherungspflichtgrenze (the pay limit above which employees are not compulsorily insured in statutory health insurance) rises from EUR 77,400 a year in 2026 to EUR 84,150 a year in 2027. The Bundesrat approved the 2027 regulation on 20 November 2026; the federal government still has to promulgate it, and it is due to take effect on 1 January 2027.",
+        "quote_de": "Die sogenannte Versicherungspflichtgrenze wird von 77.400 Euro auf 84.150 Euro im Jahr angehoben.",
+        "source_url": "https://www.bundesrat.de/DE/plenum/bundesrat-kompakt/26/1070/1070-pk.html",
+        "source_title": "Bundesrat - BundesratKOMPAKT - 1070. Sitzung (20.11.2026), TOP 48 Sozialversicherungsrechengrößen-Verordnung 2027",
+        "checked": "2026-12-02"
+      },
+      "supporting_facts": [
+        {
+          "id": "c2",
+          "claim_en": "The regulation text approved by the Bundesrat (§ 2(1)) sets the 2027 limit under § 6(6) SGB V at EUR 84,150 a year, which is EUR 7,012.50 a month.",
+          "quote_de": "Die Jahresarbeitsentgeltgrenze nach § 6 Absatz 6 des Fünften Buches Sozialgesetzbuch wird für das Jahr 2027 auf 84 150 Euro festgesetzt. Umgerechnet auf den Monat ergeben sich 7 012,50 Euro.",
+          "source_url": "https://www.bundesrat.de/drs.html?id=576-26",
+          "source_title": "Verordnung über maßgebende Rechengrößen der Sozialversicherung für 2027 (Sozialversicherungsrechengrößen-Verordnung 2027), Bundesrat Drucksache 576/26 (PDF)",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "c3",
+          "claim_en": "The Bundesrat consented to the regulation on 20 November 2026 under Article 80(2) of the Basic Law, without amendments.",
+          "quote_de": "Der Bundesrat hat in seiner 1070. Sitzung am 20. November 2026 beschlossen, der Verordnung gemäß Artikel 80 Absatz 2 des Grundgesetzes zuzustimmen.",
+          "source_url": "https://www.bundesrat.de/drs.html?id=576-26%28B%29",
+          "source_title": "Beschluss des Bundesrates: Sozialversicherungsrechengrößen-Verordnung 2027, Drucksache 576/26 (Beschluss) (PDF)",
+          "checked": "2026-12-02"
+        }
+      ],
+      "note": "Adopted, not yet promulgated. Cabinet decision 7 Oct 2026 (BMAS page); Bundesrat consent without amendments on 20 Nov 2026 (c3). On 2 Dec 2026 the Bundesgesetzblatt search on recht.bund.de for 'Rechengrößen 2027' listed only the 2024, 2025 and 2026 regulations, the newest BGBl. I issues (Nr. 355-364, 25 Nov-2 Dec 2026) do not include it, and the BMAS page still says 'Abschluss der Verordnung: Noch nicht veröffentlicht.' The regulation says it takes effect on 1 Jan 2027. 'final' here means the value can no longer change in the normal procedure; re-check recht.bund.de before 1 Jan 2027 and cite the BGBl. entry once it exists. Replaces draft fact b24; fact b6 (EUR 77,400 / EUR 6,450) stays correct until 31 Dec 2026. bundesgesundheitsministerium.de had no page with the 2027 value (its search returned only a GKV-Beitragssatzstabilisierungsgesetz FAQ)."
+    },
+    {
+      "key": "blue_card_2027",
+      "status": "unknown",
+      "value_en": "Not yet published. The Federal Ministry of the Interior must announce the 2027 minimum salaries in the Bundesanzeiger by 31 December 2026; until then only the 2026 values are official (EUR 4,225.00 a month, or EUR 3,827.85 in shortage occupations and for recent graduates).",
+      "fact": {
+        "id": "c4",
+        "claim_en": "The Federal Ministry of the Interior announces the EU Blue Card minimum salaries for each calendar year in the Bundesanzeiger by 31 December of the previous year, so the 2027 values are due by 31 December 2026.",
+        "quote_de": "Das Bundesministerium des Innern und für Heimat gibt die Mindestgehälter nach den Absätzen 1 und 2 für jedes Kalenderjahr jeweils bis zum 31. Dezember des Vorjahres im Bundesanzeiger bekannt.",
+        "source_url": "https://www.gesetze-im-internet.de/aufenthg_2004/__18g.html",
+        "source_title": "§ 18g AufenthG - Einzelnorm",
+        "checked": "2026-12-02"
+      },
+      "supporting_facts": [
+        {
+          "id": "c5",
+          "claim_en": "The general Blue Card minimum salary is 50 percent of the annual contribution ceiling of the general pension insurance.",
+          "quote_de": "wenn sie ein Gehalt in Höhe von mindestens 50 Prozent der jährlichen Beitragsbemessungsgrenze in der allgemeinen Rentenversicherung erhält",
+          "source_url": "https://www.gesetze-im-internet.de/aufenthg_2004/__18g.html",
+          "source_title": "§ 18g AufenthG - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "c6",
+          "claim_en": "For graduates in listed shortage occupations, or with a degree no more than three years old, the Blue Card is issued with Federal Employment Agency approval from 45.3 percent of that ceiling.",
+          "quote_de": "mit Zustimmung der Bundesagentur für Arbeit erteilt, wenn die Höhe des Gehalts mindestens 45,3 Prozent der jährlichen Beitragsbemessungsgrenze in der allgemeinen Rentenversicherung beträgt",
+          "source_url": "https://www.gesetze-im-internet.de/aufenthg_2004/__18g.html",
+          "source_title": "§ 18g AufenthG - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "c7",
+          "claim_en": "The contribution ceiling of the pension insurance rises from EUR 8,450 to EUR 8,850 a month in 2027 (regulation approved by the Bundesrat on 20 November 2026).",
+          "quote_de": "Für die Rentenversicherung steigt die geltende Beitragsbemessungsgrenze im Jahr 2027 von 8.450 Euro auf 8.850 Euro im Monat.",
+          "source_url": "https://www.bundesrat.de/DE/plenum/bundesrat-kompakt/26/1070/1070-pk.html",
+          "source_title": "Bundesrat - BundesratKOMPAKT - 1070. Sitzung (20.11.2026), TOP 48 Sozialversicherungsrechengrößen-Verordnung 2027",
+          "checked": "2026-12-02"
+        }
+      ],
+      "note": "Bundesanzeiger full-text search (Amtlicher Teil, 'Mindestgehälter', 2 Dec 2026): the newest 'Bekanntmachung zu § 18g des Aufenthaltsgesetzes über die Mindestgehälter für die Blaue Karte EU' is BAnz AT 18.12.2025 B3 (dated 02.12.2025, the 2026 values); none for 2027 yet. The Berlin Blue Card page (service.berlin.de/dienstleistung/324659/) still says 'Für das Jahr 2026 gilt Folgendes' with EUR 4,225.00 and EUR 3,827.85 (fact b72 stays correct for 2026). DERIVED, NOT OFFICIAL: 50 % and 45.3 % (c5, c6) of the 2027 ceiling of EUR 8,850 a month (c7; EUR 106,200 a year per Drucksache 576/26 § 5) give EUR 4,425.00 a month (EUR 53,100 a year) and EUR 4,009.05 a month (EUR 48,108.60 a year). The same formula on the 2026 ceiling of EUR 8,450 reproduces the official 2026 figures exactly. Do not show the derived figures as official values; re-check the Bundesanzeiger and the Berlin page after 31 Dec 2026. make-it-in-germany.com again returned a Radware bot page (unread); bmi.bund.de search found no Blue Card salary page."
+    },
+    {
+      "key": "student_funds_2027",
+      "status": "final",
+      "value_en": "EUR 992 a month for a study residence permit in 2027, unchanged from 2026.",
+      "fact": {
+        "id": "c8",
+        "claim_en": "For 2027 the Federal Ministry of the Interior announced the funds that must be available for residence permits under §§ 16b, 16c, 16e and 16f AufenthG (the study permit is § 16b) as EUR 992 a month, the same as in 2026.",
+        "quote_de": "bei Aufenthaltserlaubnissen nach den §§ 16b, 16c, 16e und 16f AufenthG, […] ergibt sich gemäß § 13 Absatz 1 Nummer 2 und § 13a Absatz 1 BAföG ein Betrag für den monatlichen Bedarf in Höhe von 992 Euro.",
+        "source_url": "https://www.bundesanzeiger.de/pub/publication/rcu95YOitFNtByLRPOj/content/rcu95YOitFNtByLRPOj/BAnz%20AT%2031.08.2026%20B1.pdf?inline",
+        "source_title": "Bundesministerium des Innern: Bekanntmachung zu § 2 Absatz 3 des Aufenthaltsgesetzes über den Mindestbetrag zur Sicherung des Lebensunterhalts vom 19. August 2026, BAnz AT 31.08.2026 B1 (PDF)",
+        "checked": "2026-12-02"
+      },
+      "supporting_facts": [
+        {
+          "id": "c9",
+          "claim_en": "The notice of 19 August 2026 announces the minimum amount for the year 2027.",
+          "quote_de": "gibt das Bundesministerium des Innern den Mindestbetrag zur Sicherung des Lebensunterhalts nach § 2 Absatz 3 Satz 5 AufenthG für das Jahr 2027 bekannt",
+          "source_url": "https://www.bundesanzeiger.de/pub/publication/rcu95YOitFNtByLRPOj/content/rcu95YOitFNtByLRPOj/BAnz%20AT%2031.08.2026%20B1.pdf?inline",
+          "source_title": "Bundesministerium des Innern: Bekanntmachung zu § 2 Absatz 3 des Aufenthaltsgesetzes über den Mindestbetrag zur Sicherung des Lebensunterhalts vom 19. August 2026, BAnz AT 31.08.2026 B1 (PDF)",
+          "checked": "2026-12-02"
+        }
+      ],
+      "note": "Published in the Bundesanzeiger as BAnz AT 31.08.2026 B1 (dated 19 Aug 2026), as § 2(3) sentence 7 AufenthG requires by 31 August of the previous year. The HTML view of the Bundesanzeiger is session-bound, so the facts cite the public PDF link, which returned the PDF without cookies. The Berlin study page cites 'Aufenthaltsgesetz (AufenthG) § 16b' and still shows EUR 992 '(aktueller Wert für das Jahr 2026)' (fact b74 stays correct). The notice also says the amount is reduced when rent and utilities are below EUR 380 a month. The BAföG rates page (Stand Juli 2024) and § 13 BAföG still show the EUR 992 maximum rate. The Auswärtiges Amt blocked-account page names no amount and refers to the missions' pages."
+    },
+    {
+      "key": "rundfunkbeitrag_2027",
+      "status": "unknown",
+      "value_en": "EUR 18.36 a month still applies on 2 December 2026, and no change from 1 January 2027 has been enacted or announced by the Beitragsservice. The KEF recommends EUR 18.64 a month from 1 January 2027; no state treaty adopting it was found.",
+      "fact": {
+        "id": "c10",
+        "claim_en": "The broadcasting fee is EUR 18.36 a month per dwelling (Beitragsservice home page, checked 2 December 2026).",
+        "quote_de": "Für jede Wohnung wird monatlich ein Rundfunkbeitrag von 18,36 € erhoben, unabhängig davon, wie viele Personen in dieser Wohnung leben.",
+        "source_url": "https://www.rundfunkbeitrag.de/",
+        "source_title": "Startseite - Der Rundfunkbeitrag",
+        "checked": "2026-12-02"
+      },
+      "supporting_facts": [
+        {
+          "id": "c11",
+          "claim_en": "In its 25th report (20 February 2026) the KEF recommends raising the fee to EUR 18.64 a month from 2027. The recommendation is the basis for the decision of the state governments and parliaments; it does not change the fee by itself.",
+          "quote_de": "In ihrem 25. Bericht empfiehlt die Kommission zur Ermittlung des Finanzbedarfs der Rundfunkanstalten (KEF) ab 2027 eine Anhebung des monatlichen Rundfunkbeitrags auf 18,64 €.",
+          "source_url": "https://kef-online.de/presse/detail/kef-empfiehlt-deutlich-geringere-anhebung-des-rundfunkbeitrags",
+          "source_title": "KEF empfiehlt deutlich geringere Anhebung des Rundfunkbeitrags . Kommission zur Ermittlung des Finanzbedarfs der Rundfunkanstalten",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "c12",
+          "claim_en": "In December 2024 the heads of the Länder governments decided to keep the fee at its current level for two years. ARD and ZDF challenged the missing increase from 1 January 2025 at the Federal Constitutional Court, which scheduled a hearing for 23 June 2026.",
+          "quote_de": "Die Regierungschefinnen und Regierungschefs der Länder beschlossen im Dezember 2024, an der bisherigen Höhe des Rundfunkbeitrags für einen Zeitraum von zwei Jahren festzuhalten.",
+          "source_url": "https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/DE/2026/bvg26-029.html",
+          "source_title": "Bundesverfassungsgericht - Pressemitteilung Nr. 29/2026: Mündliche Verhandlung in Sachen „Rundfunkfinanzierung II“ am Dienstag, den 23. Juni 2026",
+          "checked": "2026-12-02"
+        }
+      ],
+      "note": "Checked on 2 Dec 2026: rundfunkbeitrag.de (home and press releases up to 05.11.2026) shows EUR 18.36 and announces no change; the KEF says the fee stays 18,36 € until the Länder implement a recommendation by state treaty ('Es gilt also nach wie vor eine Beitragshöhe von monatlich 18,36 €'); the treaty list of the Rundfunkkommission der Länder shows no fee treaty after the Reformstaatsvertrag; the Federal Constitutional Court's 79 press releases of 2026 (to 2 Dec) include the hearing notice for 'Rundfunkfinanzierung II' (1 BvR 2524/24, 1 BvR 2525/24) but no ruling. Keep EUR 18.36 (fact r1) and re-check rundfunkbeitrag.de in early January 2027. The Bavarian law portal shows § 8 RFinStV as '17,50 Euro' (text valid from 01.12.2025), not the 18,36 € charged, so state law portals are not a reliable source for the amount."
+    }
+  ],
+  "arrivals": {
+    "value_en": "About 1.48 million registered moves to Germany from abroad in 2025 (exactly 1,479,944; final Destatis results published 1 June 2026). 2024: about 1.69 million.",
+    "fact": {
+      "id": "c13",
+      "claim_en": "In 2025 about 1.48 million moves to Germany from abroad (Zuzüge) and 1.25 million moves abroad were registered, according to final results of the Federal Statistical Office (Destatis).",
+      "quote_de": "nach endgültigen Ergebnissen der Wanderungsstatistik mitteilt, waren 2025 rund 1,48 Millionen Zuzüge und 1,25 Millionen Fortzüge über die Grenzen Deutschlands zu verzeichnen.",
+      "source_url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/06/PD26_184_12411.html",
+      "source_title": "Nettozuwanderung 2025 mit 235 000 Personen deutlich gesunken - Statistisches Bundesamt (Pressemitteilung Nr. 184 vom 1. Juni 2026)",
+      "checked": "2026-12-02"
+    },
+    "note": "Zuzüge count registered moves, not people: anyone who registers more than once in the year counts more than once (stated in the same press release), and German citizens returning from abroad are included. Exact 2025 figures from the Destatis table 'Wanderungen zwischen Deutschland und dem Ausland von 1950 bis 2025' (Stand 1. Juni 2026, https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Wanderungen/Tabellen/wanderungen-zwischen-deutschland-und-dem-ausland-jahr-02.html): 1,479,944 Zuzüge in total, of which 1,288,055 non-German and 191,890 German citizens; net migration 235,000. If the site shows the exact figure, cite that table as well; fact c13 itself supports 'about 1.48 million'."
+  },
+  "links": [
+    {
+      "url": "https://www.gesetze-im-internet.de/bmg/__17.html",
+      "status": 200,
+      "final_url": "https://www.gesetze-im-internet.de/bmg/__17.html",
+      "ok": true,
+      "note": "c-link-01.html: § 17 BMG - Einzelnorm. 2/2 cited quotes still on the page (a1, a2)."
+    },
+    {
+      "url": "https://www.gesetze-im-internet.de/bmg/__19.html",
+      "status": 200,
+      "final_url": "https://www.gesetze-im-internet.de/bmg/__19.html",
+      "ok": true,
+      "note": "c-link-02.html: § 19 BMG - Einzelnorm. 3/3 cited quotes still on the page (a3, a4, a5)."
+    },
+    {
+      "url": "https://www.gesetze-im-internet.de/bmg/__23.html",
+      "status": 200,
+      "final_url": "https://www.gesetze-im-internet.de/bmg/__23.html",
+      "ok": true,
+      "note": "c-link-03.html: § 23 BMG - Einzelnorm. 1/1 cited quotes still on the page (a6)."
+    },
+    {
+      "url": "https://www.gesetze-im-internet.de/bmg/__24.html",
+      "status": 200,
+      "final_url": "https://www.gesetze-im-internet.de/bmg/__24.html",
+      "ok": true,
+      "note": "c-link-04.html: § 24 BMG - Einzelnorm. 1/1 cited quotes still on the page (a7)."
+    },
+    {
+      "url": "https://www.gesetze-im-internet.de/bmg/__18.html",
+      "status": 200,
+      "final_url": "https://www.gesetze-im-internet.de/bmg/__18.html",
+      "ok": true,
+      "note": "c-link-05.html: § 18 BMG - Einzelnorm. 1/1 cited quotes still on the page (a8)."
+    },
+    {
+      "url": "https://www.gesetze-im-internet.de/bmg/__54.html",
+      "status": 200,
+      "final_url": "https://www.gesetze-im-internet.de/bmg/__54.html",
+      "ok": true,
+      "note": "c-link-06.html: § 54 BMG - Einzelnorm. 1/1 cited quotes still on the page (a9)."
+    },
+    {
+      "url": "https://www.gesetze-im-internet.de/bmg/__27.html",
+      "status": 200,
+      "final_url": "https://www.gesetze-im-internet.de/bmg/__27.html",
+      "ok": true,
+      "note": "c-link-07.html: § 27 BMG - Einzelnorm. 1/1 cited quotes still on the page (a10)."
+    },
+    {
+      "url": "https://service.berlin.de/dienstleistung/120686/",
+      "status": 200,
+      "final_url": "https://service.berlin.de/dienstleistung/120686/",
+      "ok": true,
+      "note": "c-link-08.html: Wohnsitz - Alleinige Wohnung oder Hauptwohnung anmelden - Dienstleistungen - Service Berlin - Berlin.de. 13/13 cited quotes still on the page (a11, a12, a13, a14, a15, a16, a17, a18, a19, a20, a21, a22, a23)."
+    },
+    {
+      "url": "https://service.berlin.de/terminvereinbarung/",
+      "status": 200,
+      "final_url": "https://service.berlin.de/terminvereinbarung/",
+      "ok": true,
+      "note": "c-link-09.html: Online-Terminbuchung bei Berliner Behörden - Serviceportal Berlin. Shown as a link in a berlin block; no fact cites it."
+    },
+    {
+      "url": "https://serviceportal.gemeinsamonline.de/Onlinedienste/Service/Entry/EWA",
+      "status": 200,
+      "final_url": "https://serviceportal.gemeinsamonline.de/Onlinedienste/Service/Entry/EWA",
+      "ok": true,
+      "note": "c-link-10.html: Elektronische Wohnsitzanmeldung - Dienst Einstiegsseite - Serviceportal Gemeinsam-Online. Shown as a link in a berlin block; no fact cites it."
+    },
+    {
+      "url": "https://www.bzst.de/DE/Privatpersonen/SteuerlicheIdentifikationsnummer/FAQ/faq_node.html",
+      "status": 200,
+      "final_url": "https://www.bzst.de/DE/Privatpersonen/SteuerlicheIdentifikationsnummer/FAQ/faq_node.html",
+      "ok": true,
+      "note": "c-link-11.html: BZSt - Fragen und Antworten. 5/5 cited quotes still on the page (s1, s2, s3, s8, s17)."
+    },
+    {
+      "url": "https://www.bzst.de/DE/Privatpersonen/SteuerlicheIdentifikationsnummer/steuerlicheidentifikationsnummer_node.html",
+      "status": 200,
+      "final_url": "https://www.bzst.de/DE/Privatpersonen/SteuerlicheIdentifikationsnummer/steuerlicheidentifikationsnummer_node.html",
+      "ok": true,
+      "note": "c-link-12.html: BZSt - Identifikationsnummer. 3/3 cited quotes still on the page (s4, s5, s7)."
+    },
+    {
+      "url": "https://www.gesetze-im-internet.de/ao_1977/__139b.html",
+      "status": 200,
+      "final_url": "https://www.gesetze-im-internet.de/ao_1977/__139b.html",
+      "ok": true,
+      "note": "c-link-13.html: § 139b AO - Einzelnorm. 1/1 cited quotes still on the page (s6)."
+    },
+    {
+      "url": "https://www.bzst.de/SiteGlobals/Kontaktformulare/DE/IdNr/Mitteilung_IdNr/mitteilung_IdNr_node.html",
+      "status": 200,
+      "final_url": "https://www.bzst.de/SiteGlobals/Kontaktformulare/DE/IdNr/Mitteilung_IdNr/mitteilung_IdNr_node.html",
+      "ok": true,
+      "note": "c-link-14.html: BZSt - Erneute Mitteilung der IdNr. 2/2 cited quotes still on the page (s9, s10)."
+    },
+    {
+      "url": "https://www.bzst.de/DE/Privatpersonen/ELStAM/ELStAM_node.html",
+      "status": 200,
+      "final_url": "https://www.bzst.de/DE/Privatpersonen/ELStAM/ELStAM_node.html",
+      "ok": true,
+      "note": "c-link-15.html: BZSt - ELStAM. 3/3 cited quotes still on the page (s11, s12, s13)."
+    },
+    {
+      "url": "https://www.gesetze-im-internet.de/estg/__39c.html",
+      "status": 200,
+      "final_url": "https://www.gesetze-im-internet.de/estg/__39c.html",
+      "ok": true,
+      "note": "c-link-16.html: § 39c EStG - Einzelnorm. 3/3 cited quotes still on the page (s14, s15, s16)."
+    },
+    {
+      "url": "https://www.bzst.de/EN/Private_individuals/Tax_identification_number/tax_identification_number_node.html",
+      "status": 200,
+      "final_url": "https://www.bzst.de/EN/Private_individuals/Tax_identification_number/tax_identification_number_node.html",
+      "ok": true,
+      "note": "c-link-17.html: BZSt - The identification number. Shown as a link in a berlin block; no fact cites it."
+    },
+    {
+      "url": "https://www.rundfunkbeitrag.de/",
+      "status": 200,
+      "final_url": "https://www.rundfunkbeitrag.de/",
+      "ok": true,
+      "note": "c-link-18.html: Startseite - Der Rundfunkbeitrag. 1/1 cited quotes still on the page (r1)."
+    },
+    {
+      "url": "https://www.rundfunkbeitrag.de/buergerinnen-und-buerger/formulare/anmelden",
+      "status": 200,
+      "final_url": "https://www.rundfunkbeitrag.de/buergerinnen-und-buerger/formulare/anmelden",
+      "ok": true,
+      "note": "c-link-19.html: Wohnung anmelden - Rundfunkbeitrag. 2/2 cited quotes still on the page (r2, r14)."
+    },
+    {
+      "url": "https://www.rundfunkbeitrag.de/pxy/assets/4e51a426980e625defa738110a5aac106c558895/Rundfunkbeitragsstaatsvertrag.pdf",
+      "status": 200,
+      "final_url": "https://www.rundfunkbeitrag.de/pxy/assets/4e51a426980e625defa738110a5aac106c558895/Rundfunkbeitragsstaatsvertrag.pdf",
+      "ok": true,
+      "note": "c-link-20.pdf: (PDF). 9/9 cited quotes still on the page (r3, r4, r5, r6, r7, r8, r9, r16, r18). PDF identical to the morning copy a-rbstv.pdf (same SHA-256)."
+    },
+    {
+      "url": "https://www.rundfunkbeitrag.de/buergerinnen-und-buerger/informationen",
+      "status": 200,
+      "final_url": "https://www.rundfunkbeitrag.de/buergerinnen-und-buerger/informationen",
+      "ok": true,
+      "note": "c-link-21.html: Informationen für Bürgerinnen und Bürger - Rundfunkbeitrag. 4/4 cited quotes still on the page (r10, r13, r19, r20)."
+    },
+    {
+      "url": "https://www.rundfunkbeitrag.de/buergerinnen-und-buerger/informationen/informationen-fuer-studierende",
+      "status": 200,
+      "final_url": "https://www.rundfunkbeitrag.de/buergerinnen-und-buerger/informationen/informationen-fuer-studierende",
+      "ok": true,
+      "note": "c-link-22.html: Informationen für Studierende - Rundfunkbeitrag. 4/4 cited quotes still on the page (r11, r12, r17, r23)."
+    },
+    {
+      "url": "https://www.rundfunkbeitrag.de/buergerinnen-und-buerger/informationen/informationen-zum-meldedatenabgleich",
+      "status": 200,
+      "final_url": "https://www.rundfunkbeitrag.de/buergerinnen-und-buerger/informationen/informationen-zum-meldedatenabgleich",
+      "ok": true,
+      "note": "c-link-23.html: Informationen zum Meldedatenabgleich - Rundfunkbeitrag. 1/1 cited quotes still on the page (r15)."
+    },
+    {
+      "url": "https://www.rundfunkbeitrag.de/buergerinnen-und-buerger/formulare/befreiung-oder-ermaessigung-beantragen",
+      "status": 200,
+      "final_url": "https://www.rundfunkbeitrag.de/buergerinnen-und-buerger/formulare/befreiung-oder-ermaessigung-beantragen",
+      "ok": true,
+      "note": "c-link-24.html: Befreiung oder Ermäßigung beantragen - Rundfunkbeitrag. 1/1 cited quotes still on the page (r21)."
+    },
+    {
+      "url": "https://www.rundfunkbeitrag.de/pxy/assets/1460fd10682581c514f1257031319ce7d338697d/Merkblatt_Befreiung_und_Ermaessigung.pdf",
+      "status": 200,
+      "final_url": "https://www.rundfunkbeitrag.de/pxy/assets/1460fd10682581c514f1257031319ce7d338697d/Merkblatt_Befreiung_und_Ermaessigung.pdf",
+      "ok": true,
+      "note": "c-link-25.pdf: (PDF). 1/1 cited quotes still on the page (r22). PDF identical to the morning copy a-rb-merkblatt-befreiung.pdf (same SHA-256)."
+    },
+    {
+      "url": "https://www.rundfunkbeitrag.de/presse-und-aktuelles/presse",
+      "status": 200,
+      "final_url": "https://www.rundfunkbeitrag.de/presse-und-aktuelles/presse",
+      "ok": true,
+      "note": "c-link-26.html: Presse - Rundfunkbeitrag. 1/1 cited quotes still on the page (r24)."
+    },
+    {
+      "url": "https://www.rundfunkbeitrag.de/welcome/english",
+      "status": 200,
+      "final_url": "https://www.rundfunkbeitrag.de/welcome/english",
+      "ok": true,
+      "note": "c-link-27.html: Welcome! - Rundfunkbeitrag. Shown as a link in a berlin block; no fact cites it."
+    },
+    {
+      "url": "https://www.gesetze-im-internet.de/vvg_2008/__193.html",
+      "status": 200,
+      "final_url": "https://www.gesetze-im-internet.de/vvg_2008/__193.html",
+      "ok": true,
+      "note": "c-link-28.html: § 193 VVG - Einzelnorm. 3/3 cited quotes still on the page (b1, b2, b3)."
+    },
+    {
+      "url": "https://www.gesetze-im-internet.de/sgb_5/__5.html",
+      "status": 200,
+      "final_url": "https://www.gesetze-im-internet.de/sgb_5/__5.html",
+      "ok": true,
+      "note": "c-link-29.html: § 5 SGB 5 - Einzelnorm. 3/3 cited quotes still on the page (b4, b16, b23)."
+    },
+    {
+      "url": "https://www.gesetze-im-internet.de/sgb_5/__6.html",
+      "status": 200,
+      "final_url": "https://www.gesetze-im-internet.de/sgb_5/__6.html",
+      "ok": true,
+      "note": "c-link-30.html: § 6 SGB 5 - Einzelnorm. 1/1 cited quotes still on the page (b5)."
+    },
+    {
+      "url": "https://www.bundesregierung.de/breg-de/aktuelles/beitragsgemessungsgrenzen-2386514",
+      "status": 200,
+      "final_url": "https://www.bundesregierung.de/breg-de/aktuelles/beitragsgemessungsgrenzen-2386514",
+      "ok": true,
+      "note": "c-link-31.html: Beitragsbemessungsgrenzen 2026 | Bundesregierung. 1/1 cited quotes still on the page (b6). Still the 2026 page (title 'Beitragsbemessungsgrenzen 2026')."
+    },
+    {
+      "url": "https://www.gesetze-im-internet.de/sgb_5/__173.html",
+      "status": 200,
+      "final_url": "https://www.gesetze-im-internet.de/sgb_5/__173.html",
+      "ok": true,
+      "note": "c-link-32.html: § 173 SGB 5 - Einzelnorm. 2/2 cited quotes still on the page (b7, b85)."
+    },
+    {
+      "url": "https://www.gesetze-im-internet.de/sgb_5/__175.html",
+      "status": 200,
+      "final_url": "https://www.gesetze-im-internet.de/sgb_5/__175.html",
+      "ok": true,
+      "note": "c-link-33.html: § 175 SGB 5 - Einzelnorm. 6/6 cited quotes still on the page (b8, b9, b10, b12, b13, b22)."
+    },
+    {
+      "url": "https://www.gesetze-im-internet.de/sgb_5/__186.html",
+      "status": 200,
+      "final_url": "https://www.gesetze-im-internet.de/sgb_5/__186.html",
+      "ok": true,
+      "note": "c-link-34.html: § 186 SGB 5 - Einzelnorm. 1/1 cited quotes still on the page (b11)."
+    },
+    {
+      "url": "https://www.gesetze-im-internet.de/sgb_4/__28a.html",
+      "status": 200,
+      "final_url": "https://www.gesetze-im-internet.de/sgb_4/__28a.html",
+      "ok": true,
+      "note": "c-link-35.html: § 28a SGB 4 - Einzelnorm. 1/1 cited quotes still on the page (b14). b14 has an elision […]; both parts are on the page."
+    },
+    {
+      "url": "https://www.gesetze-im-internet.de/sgb_4/__28i.html",
+      "status": 200,
+      "final_url": "https://www.gesetze-im-internet.de/sgb_4/__28i.html",
+      "ok": true,
+      "note": "c-link-36.html: § 28i SGB 4 - Einzelnorm. 1/1 cited quotes still on the page (b15)."
+    },
+    {
+      "url": "https://www.gesetze-im-internet.de/sgb_5/__199a.html",
+      "status": 200,
+      "final_url": "https://www.gesetze-im-internet.de/sgb_5/__199a.html",
+      "ok": true,
+      "note": "c-link-37.html: § 199a SGB 5 - Einzelnorm. 2/2 cited quotes still on the page (b17, b18)."
+    },
+    {
+      "url": "https://www.gesetze-im-internet.de/sgb_5/__8.html",
+      "status": 200,
+      "final_url": "https://www.gesetze-im-internet.de/sgb_5/__8.html",
+      "ok": true,
+      "note": "c-link-38.html: § 8 SGB 5 - Einzelnorm. 1/1 cited quotes still on the page (b19)."
+    },
+    {
+      "url": "https://www.gesetze-im-internet.de/sgb_5/__291.html",
+      "status": 200,
+      "final_url": "https://www.gesetze-im-internet.de/sgb_5/__291.html",
+      "ok": true,
+      "note": "c-link-39.html: § 291 SGB 5 - Einzelnorm. 1/1 cited quotes still on the page (b20)."
+    },
+    {
+      "url": "https://www.bundesgesundheitsministerium.de/themen/krankenversicherung/online-ratgeber-krankenversicherung/krankenversicherung/wahl-und-wechsel-der-krankenkasse",
+      "status": 200,
+      "final_url": "https://www.bundesgesundheitsministerium.de/themen/krankenversicherung/online-ratgeber-krankenversicherung/krankenversicherung/wahl-und-wechsel-der-krankenkasse",
+      "ok": true,
+      "note": "c-link-40.html: Wechsel zwischen Krankenkassen | BMG. 2/2 cited quotes still on the page (b21, b26)."
+    },
+    {
+      "url": "https://www.bmas.de/DE/Service/Gesetze-und-Gesetzesvorhaben/sozialversicherungs-rechengroessenverordnung-2027.html",
+      "status": 200,
+      "final_url": "https://www.bmas.de/DE/Service/Gesetze-und-Gesetzesvorhaben/sozialversicherungs-rechengroessenverordnung-2027.html",
+      "ok": true,
+      "note": "c-link-41.html: Sozialversicherungsrechengrößen-Verordnung 2027 - BMAS. 1/1 cited quotes still on the page (b24). Still shows the draft and 'Abschluss der Verordnung: Noch nicht veröffentlicht.'; the Bundesrat approved the regulation on 20 Nov 2026 (see c1, c3)."
+    },
+    {
+      "url": "https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Meldungen/2025/250910-sv-rechengroessen-vo-2026.html",
+      "status": 200,
+      "final_url": "https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Meldungen/2025/250910-sv-rechengroessen-vo-2026.html",
+      "ok": true,
+      "note": "c-link-42.html: Meldungen | Rechengrößen der Sozialversicherung | Deutsche Rentenversicherung. 1/1 cited quotes still on the page (b25)."
+    },
+    {
+      "url": "https://www.gesetze-im-internet.de/zkg/__31.html",
+      "status": 200,
+      "final_url": "https://www.gesetze-im-internet.de/zkg/__31.html",
+      "ok": true,
+      "note": "c-link-43.html: § 31 ZKG - Einzelnorm. 3/3 cited quotes still on the page (b27, b28, b29)."
+    },
+    {
+      "url": "https://www.gesetze-im-internet.de/zkg/__33.html",
+      "status": 200,
+      "final_url": "https://www.gesetze-im-internet.de/zkg/__33.html",
+      "ok": true,
+      "note": "c-link-44.html: § 33 ZKG - Einzelnorm. 1/1 cited quotes still on the page (b30)."
+    },
+    {
+      "url": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/konten-zahlungen/konten/basiskonto/basiskonto_node.html",
+      "status": 200,
+      "final_url": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/konten-zahlungen/konten/basiskonto/basiskonto_node.html",
+      "ok": true,
+      "note": "c-link-45.html: Basiskonto - Bafin. 8/9 cited quotes still on the page (b31, b32, b36, b39, b40, b42, b47, b48, b49). Not found: b48. b48 is a transcription slip, not a page change: the page (this copy and the morning copy) writes 'Das Verwaltungsverfahren bei der Bafin ist gebührenfrei.' while the quote has 'BaFin'."
+    },
+    {
+      "url": "https://www.gesetze-im-internet.de/zkg/__35.html",
+      "status": 200,
+      "final_url": "https://www.gesetze-im-internet.de/zkg/__35.html",
+      "ok": true,
+      "note": "c-link-46.html: § 35 ZKG - Einzelnorm. 1/1 cited quotes still on the page (b33)."
+    },
+    {
+      "url": "https://www.gesetze-im-internet.de/zkg/__38.html",
+      "status": 200,
+      "final_url": "https://www.gesetze-im-internet.de/zkg/__38.html",
+      "ok": true,
+      "note": "c-link-47.html: § 38 ZKG - Einzelnorm. 1/1 cited quotes still on the page (b34). b34 has an elision […]; both parts are on the page."
+    },
+    {
+      "url": "https://www.gesetze-im-internet.de/gwg_2017/__11.html",
+      "status": 200,
+      "final_url": "https://www.gesetze-im-internet.de/gwg_2017/__11.html",
+      "ok": true,
+      "note": "c-link-48.html: § 11 GwG - Einzelnorm. 2/2 cited quotes still on the page (b35, b37)."
+    },
+    {
+      "url": "https://www.gesetze-im-internet.de/gwg_2017/__12.html",
+      "status": 200,
+      "final_url": "https://www.gesetze-im-internet.de/gwg_2017/__12.html",
+      "ok": true,
+      "note": "c-link-49.html: § 12 GwG - Einzelnorm. 1/1 cited quotes still on the page (b38)."
+    },
+    {
+      "url": "https://www.gesetze-im-internet.de/zidpr_fv/BJNR618800016.html",
+      "status": 200,
+      "final_url": "https://www.gesetze-im-internet.de/zidpr_fv/BJNR618800016.html",
+      "ok": true,
+      "note": "c-link-50.html: ZIdPrüfV - Verordnung über die Bestimmung von Dokumenten, die zur Überprüfung der Identität einer nach dem Geldwäschegesetz zu identifizierenden Person zum Zwecke des Abschlusses eines Zahlungskontovertrags zugelassen werden. 1/1 cited quotes still on the page (b41)."
+    },
+    {
+      "url": "https://www.gesetze-im-internet.de/zkg/__41.html",
+      "status": 200,
+      "final_url": "https://www.gesetze-im-internet.de/zkg/__41.html",
+      "ok": true,
+      "note": "c-link-51.html: § 41 ZKG - Einzelnorm. 1/1 cited quotes still on the page (b43)."
+    },
+    {
+      "url": "https://verwaltung.bund.de/leistungsverzeichnis/DE/leistung/99142052261000",
+      "status": 200,
+      "final_url": "https://verwaltung.bund.de/leistungsverzeichnis/DE/leistung/99142052261000",
+      "ok": true,
+      "note": "c-link-52.html: Bundesportal | Beschwerden rund um das Thema Basiskonto, Kontowechselhilfe und Entgelttransparenz einreichen. 1/1 cited quotes still on the page (b44)."
+    },
+    {
+      "url": "https://www.rundfunkbeitrag.de/buergerinnen-und-buerger/informationen/zahlung",
+      "status": 200,
+      "final_url": "https://www.rundfunkbeitrag.de/buergerinnen-und-buerger/informationen/zahlung",
+      "ok": true,
+      "note": "c-link-53.html: Informationen zur Zahlung - Rundfunkbeitrag. 2/2 cited quotes still on the page (b45, b46)."
+    },
+    {
+      "url": "https://www.gesetze-im-internet.de/gewo/__107.html",
+      "status": 200,
+      "final_url": "https://www.gesetze-im-internet.de/gewo/__107.html",
+      "ok": true,
+      "note": "c-link-54.html: § 107 GewO - Einzelnorm. 1/1 cited quotes still on the page (b50)."
+    },
+    {
+      "url": "https://www.gesetze-im-internet.de/aufenthg_2004/__4.html",
+      "status": 200,
+      "final_url": "https://www.gesetze-im-internet.de/aufenthg_2004/__4.html",
+      "ok": true,
+      "note": "c-link-55.html: § 4 AufenthG - Einzelnorm. 1/1 cited quotes still on the page (b51)."
+    },
+    {
+      "url": "https://www.gesetze-im-internet.de/aufenthg_2004/__81.html",
+      "status": 200,
+      "final_url": "https://www.gesetze-im-internet.de/aufenthg_2004/__81.html",
+      "ok": true,
+      "note": "c-link-56.html: § 81 AufenthG - Einzelnorm. 4/4 cited quotes still on the page (b52, b53, b80, b84)."
+    },
+    {
+      "url": "https://www.berlin.de/einwanderung/termine/termin-vereinbaren/",
+      "status": 200,
+      "final_url": "https://www.berlin.de/einwanderung/termine/termin-vereinbaren/",
+      "ok": true,
+      "note": "c-link-57.html: Termin vereinbaren - Berlin.de. 3/3 cited quotes still on the page (b54, b55, b58)."
+    },
+    {
+      "url": "https://www.berlin.de/einwanderung/aufenthalt/befristet/",
+      "status": 200,
+      "final_url": "https://www.berlin.de/einwanderung/aufenthalt/befristet/",
+      "ok": true,
+      "note": "c-link-58.html: Aufenthaltserlaubnisse und Blaue Karte EU - Berlin.de. 4/4 cited quotes still on the page (b56, b57, b79, b83)."
+    },
+    {
+      "url": "https://www.gesetze-im-internet.de/aufenthv/__41.html",
+      "status": 200,
+      "final_url": "https://www.gesetze-im-internet.de/aufenthv/__41.html",
+      "ok": true,
+      "note": "c-link-59.html: § 41 AufenthV - Einzelnorm. 1/1 cited quotes still on the page (b59)."
+    },
+    {
+      "url": "https://service.berlin.de/dienstleistung/324659/",
+      "status": 200,
+      "final_url": "https://service.berlin.de/dienstleistung/324659/",
+      "ok": true,
+      "note": "c-link-60.html: Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de. 14/14 cited quotes still on the page (b60, b61, b62, b63, b64, b65, b66, b67, b68, b69, b70, b71, b72, b82)."
+    },
+    {
+      "url": "https://service.berlin.de/dienstleistung/305244/",
+      "status": 200,
+      "final_url": "https://service.berlin.de/dienstleistung/305244/",
+      "ok": true,
+      "note": "c-link-61.html: Aufenthaltserlaubnis zum Studium beantragen - Dienstleistungen - Service Berlin - Berlin.de. 2/2 cited quotes still on the page (b73, b74)."
+    },
+    {
+      "url": "https://www.berlin.de/einwanderung/aufenthalt/freizuegigkeit-eu-ewr-schweiz/",
+      "status": 200,
+      "final_url": "https://www.berlin.de/einwanderung/aufenthalt/freizuegigkeit-eu-ewr-schweiz/",
+      "ok": true,
+      "note": "c-link-62.html: Informationen für Staatsangehörige der Europäischen Union, der Staaten des Europäischen Wirtschaftsraums sowie der Schweiz - Berlin.de. 2/2 cited quotes still on the page (b75, b78)."
+    },
+    {
+      "url": "https://www.gesetze-im-internet.de/aufenthg_2004/__1.html",
+      "status": 200,
+      "final_url": "https://www.gesetze-im-internet.de/aufenthg_2004/__1.html",
+      "ok": true,
+      "note": "c-link-63.html: § 1 AufenthG - Einzelnorm. 1/1 cited quotes still on the page (b76)."
+    },
+    {
+      "url": "https://www.gesetze-im-internet.de/freiz_gg_eu_2004/__2.html",
+      "status": 200,
+      "final_url": "https://www.gesetze-im-internet.de/freiz_gg_eu_2004/__2.html",
+      "ok": true,
+      "note": "c-link-64.html: § 2 FreizügG/EU - Einzelnorm. 1/1 cited quotes still on the page (b77)."
+    },
+    {
+      "url": "https://www.gesetze-im-internet.de/aufenthv/__39.html",
+      "status": 200,
+      "final_url": "https://www.gesetze-im-internet.de/aufenthv/__39.html",
+      "ok": true,
+      "note": "c-link-65.html: § 39 AufenthV - Einzelnorm. 1/1 cited quotes still on the page (b81)."
+    }
+  ],
+  "unverified": [
+    {
+      "claim": "The Sozialversicherungsrechengrößen-Verordnung 2027 (Versicherungspflichtgrenze EUR 84,150) is published in the Bundesgesetzblatt.",
+      "why": "Not yet promulgated on 2 Dec 2026: the recht.bund.de search showed only the 2024-2026 regulations and the newest BGBl. I issues (to Nr. 364 of 2 Dec 2026) do not include it. Bundesrat consent (20 Nov 2026) is verified (c1, c3). Re-check before 1 Jan 2027."
+    },
+    {
+      "claim": "Official EU Blue Card minimum salaries for 2027 (general and reduced).",
+      "why": "The BMI notice for 2027 was not in the Bundesanzeiger on 2 Dec 2026 (newest: BAnz AT 18.12.2025 B3 for 2026); it is due by 31 Dec 2026 (c4). The figures EUR 4,425.00 / EUR 4,009.05 a month are derived from § 18g and the 2027 ceiling, not published by an authority."
+    },
+    {
+      "claim": "The Rundfunkbeitrag amount from 1 January 2027.",
+      "why": "No enacted change was found (Beitragsservice, KEF, Rundfunkkommission, Federal Constitutional Court press releases), but the 16 state parliaments' ratification records were not checked and the Constitutional Court has not ruled on 'Rundfunkfinanzierung II'. The KEF's EUR 18.64 is a recommendation only (c11)."
+    },
+    {
+      "claim": "make-it-in-germany.com Blue Card page (https://www.make-it-in-germany.com/de/visum-aufenthalt/arten/blaue-karte-eu).",
+      "why": "Returned a 'Radware Page' bot challenge (HTTP 200, 97 characters of text); treated as unread."
+    },
+    {
+      "claim": "BAMF page on the EU Blue Card.",
+      "why": "The URL tried (bamf.de/.../BlaueKarteEU/blauekarteeu-node.html) returned HTTP 404; no BAMF text was used."
+    }
+  ]
+}

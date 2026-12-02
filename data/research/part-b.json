@@ -31,10 +31,30 @@
         "fact": "b9"
       },
       "documents": [
-        {"en": "Confirmation of membership from the Krankenkasse; it also reports your membership to the employer electronically", "de": "Mitgliedschaftsbestätigung der Krankenkasse (Rückmeldung im elektronischen Meldeverfahren)", "who": "employee", "fact": "b12"},
-        {"en": "Electronic health card (eGK), issued by the Krankenkasse to every insured person", "de": "Elektronische Gesundheitskarte (eGK)", "who": "everyone in statutory insurance", "fact": "b20"},
-        {"en": "Insurance status reported by the Krankenkasse to the university before enrolment", "de": "Meldung des Versichertenstatus an die Hochschule", "who": "student", "fact": "b18"},
-        {"en": "Private insurance: certificate from the insurer about the scope and cost of the cover (§257(2a) SGB V), as required by the Berlin LEA", "de": "Bescheinigung des Versicherers über Umfang und Kosten der Versicherung nach § 257 Abs. 2a SGB V", "who": "non_eu", "fact": "b63"}
+        {
+          "en": "Confirmation of membership from the Krankenkasse; it also reports your membership to the employer electronically",
+          "de": "Mitgliedschaftsbestätigung der Krankenkasse (Rückmeldung im elektronischen Meldeverfahren)",
+          "who": "employee",
+          "fact": "b12"
+        },
+        {
+          "en": "Electronic health card (eGK), issued by the Krankenkasse to every insured person",
+          "de": "Elektronische Gesundheitskarte (eGK)",
+          "who": "everyone in statutory insurance",
+          "fact": "b20"
+        },
+        {
+          "en": "Insurance status reported by the Krankenkasse to the university before enrolment",
+          "de": "Meldung des Versichertenstatus an die Hochschule",
+          "who": "student",
+          "fact": "b18"
+        },
+        {
+          "en": "Private insurance: certificate from the insurer about the scope and cost of the cover (§257(2a) SGB V), as required by the Berlin LEA",
+          "de": "Bescheinigung des Versicherers über Umfang und Kosten der Versicherung nach § 257 Abs. 2a SGB V",
+          "who": "non_eu",
+          "fact": "b63"
+        }
       ],
       "cost_en": "Contribution rates were not checked in this pass (see unverified). For private cover under VVG §193, applying more than one month after the duty arises costs a one-off premium surcharge of one monthly premium for each further started month uninsured (fact b3).",
       "how_en": [
@@ -51,38 +71,233 @@
           "If you need a residence permit, keep a copy of your eGK (front and back) or a current confirmation from the Krankenkasse for the LEA (fact b63)."
         ],
         "links": [
-          {"label": "BMG: Choosing and changing Krankenkasse", "url": "https://www.bundesgesundheitsministerium.de/themen/krankenversicherung/online-ratgeber-krankenversicherung/krankenversicherung/wahl-und-wechsel-der-krankenkasse"},
-          {"label": "SGB V §175 (choice of Krankenkasse)", "url": "https://www.gesetze-im-internet.de/sgb_5/__175.html"}
+          {
+            "label": "BMG: Choosing and changing Krankenkasse",
+            "url": "https://www.bundesgesundheitsministerium.de/themen/krankenversicherung/online-ratgeber-krankenversicherung/krankenversicherung/wahl-und-wechsel-der-krankenkasse"
+          },
+          {
+            "label": "SGB V §175 (choice of Krankenkasse)",
+            "url": "https://www.gesetze-im-internet.de/sgb_5/__175.html"
+          }
         ]
       },
       "facts": [
-        {"id": "b1", "claim_en": "Everyone resident in Germany must take out and keep health cost insurance covering at least outpatient and inpatient treatment, for themselves and for dependants they legally represent.", "quote_de": "Jede Person mit Wohnsitz im Inland ist verpflichtet, bei einem in Deutschland zum Geschäftsbetrieb zugelassenen Versicherungsunternehmen für sich selbst", "source_url": "https://www.gesetze-im-internet.de/vvg_2008/__193.html", "source_title": "§ 193 VVG - Einzelnorm", "checked": "2026-12-02"},
-        {"id": "b2", "claim_en": "The private insurance duty does not apply to people who are insured, or compulsorily insurable, in statutory health insurance.", "quote_de": "Die Pflicht nach Satz 1 besteht nicht für Personen, die 1. in der gesetzlichen Krankenversicherung versichert oder versicherungspflichtig sind", "source_url": "https://www.gesetze-im-internet.de/vvg_2008/__193.html", "source_title": "§ 193 VVG - Einzelnorm", "checked": "2026-12-02"},
-        {"id": "b3", "claim_en": "Applying for private health cover more than one month after the duty arises costs a one-off premium surcharge: one monthly premium for each further started month uninsured, and one sixth of a monthly premium per month from the sixth month.", "quote_de": "Wird der Vertragsabschluss später als einen Monat nach Entstehen der Pflicht nach Absatz 3 Satz 1 beantragt, ist ein Prämienzuschlag zu entrichten.", "source_url": "https://www.gesetze-im-internet.de/vvg_2008/__193.html", "source_title": "§ 193 VVG - Einzelnorm", "checked": "2026-12-02"},
-        {"id": "b4", "claim_en": "Workers, salaried employees and trainees employed for pay are compulsorily insured in statutory health insurance.", "quote_de": "Versicherungspflichtig sind 1. Arbeiter, Angestellte und zu ihrer Berufsausbildung Beschäftigte, die gegen Arbeitsentgelt beschäftigt sind", "source_url": "https://www.gesetze-im-internet.de/sgb_5/__5.html", "source_title": "§ 5 SGB 5 - Einzelnorm", "checked": "2026-12-02"},
-        {"id": "b5", "claim_en": "Employees whose regular annual pay is above the annual earnings limit (Jahresarbeitsentgeltgrenze, also called Versicherungspflichtgrenze) are exempt from compulsory statutory insurance.", "quote_de": "Arbeiter und Angestellte, deren regelmäßiges Jahresarbeitsentgelt die Jahresarbeitsentgeltgrenze nach den Absätzen 6 oder 7 übersteigt", "source_url": "https://www.gesetze-im-internet.de/sgb_5/__6.html", "source_title": "§ 6 SGB 5 - Einzelnorm", "checked": "2026-12-02"},
-        {"id": "b6", "claim_en": "In 2026 the Versicherungspflichtgrenze in statutory health insurance is EUR 77,400 a year, or EUR 6,450 a month. In 2025 it was EUR 73,800. The Deutsche Rentenversicherung table gives the same figures.", "quote_de": "Die Versicherungspflichtgrenze in der gesetzlichen Krankenversicherung beläuft sich 2026 auf jährlich 77.400 Euro beziehungsweise monatlich 6.450 Euro.", "source_url": "https://www.bundesregierung.de/breg-de/aktuelles/beitragsgemessungsgrenzen-2386514", "source_title": "Beitragsbemessungsgrenzen 2026 | Bundesregierung", "checked": "2026-12-02"},
-        {"id": "b7", "claim_en": "People who are compulsorily insured become members of the Krankenkasse they choose.", "quote_de": "Versicherungspflichtige (§ 5) und Versicherungsberechtigte (§ 9) sind Mitglied der von ihnen gewählten Krankenkasse", "source_url": "https://www.gesetze-im-internet.de/sgb_5/__173.html", "source_title": "§ 173 SGB 5 - Einzelnorm", "checked": "2026-12-02"},
-        {"id": "b8", "claim_en": "You make your choice by declaring it to the chosen Krankenkasse, which may not refuse membership.", "quote_de": "Die Ausübung des Wahlrechts ist gegenüber der gewählten Krankenkasse zu erklären. Diese darf die Mitgliedschaft nicht ablehnen", "source_url": "https://www.gesetze-im-internet.de/sgb_5/__175.html", "source_title": "§ 175 SGB 5 - Einzelnorm", "checked": "2026-12-02"},
-        {"id": "b9", "claim_en": "If you have not told your employer (the body obliged to register you) your chosen Krankenkasse within two weeks of compulsory insurance starting, the employer registers you: with your last Krankenkasse, or if you had none, with an eligible Krankenkasse it chooses. It must then inform you in text form.", "quote_de": "Hat der Versicherungspflichtige der zur Meldung verpflichteten Stelle nicht spätestens zwei Wochen nach Eintritt der Versicherungspflicht Angaben über die gewählte Krankenkasse gemacht", "source_url": "https://www.gesetze-im-internet.de/sgb_5/__175.html", "source_title": "§ 175 SGB 5 - Einzelnorm", "checked": "2026-12-02"},
-        {"id": "b10", "claim_en": "People who are compulsorily insured must tell the body obliged to register them (for employees, the employer) their chosen Krankenkasse without delay.", "quote_de": "Versicherungspflichtige haben der zur Meldung verpflichteten Stelle unverzüglich Angaben über die gewählte Krankenkasse zu machen.", "source_url": "https://www.gesetze-im-internet.de/sgb_5/__175.html", "source_title": "§ 175 SGB 5 - Einzelnorm", "checked": "2026-12-02"},
-        {"id": "b11", "claim_en": "Membership of an employee who is compulsorily insured starts on the day the employment begins.", "quote_de": "Die Mitgliedschaft versicherungspflichtig Beschäftigter beginnt mit dem Tag des Eintritts in das Beschäftigungsverhältnis.", "source_url": "https://www.gesetze-im-internet.de/sgb_5/__186.html", "source_title": "§ 186 SGB 5 - Einzelnorm", "checked": "2026-12-02"},
-        {"id": "b12", "claim_en": "After the registration, the Krankenkasse reports back to the employer electronically whether the membership exists.", "quote_de": "Nach Eingang der Anmeldung hat die Krankenkasse der zur Meldung verpflichteten Stelle im elektronischen Meldeverfahren das Bestehen oder Nichtbestehen der Mitgliedschaft zurückzumelden.", "source_url": "https://www.gesetze-im-internet.de/sgb_5/__175.html", "source_title": "§ 175 SGB 5 - Einzelnorm", "checked": "2026-12-02"},
-        {"id": "b13", "claim_en": "If you have not told your employer a choice, the employer registers you with an eligible Krankenkasse.", "quote_de": "hat die zur Meldung verpflichtete Stelle den Versicherungspflichtigen bei einer nach § 173 wählbaren Krankenkasse anzumelden", "source_url": "https://www.gesetze-im-internet.de/sgb_5/__175.html", "source_title": "§ 175 SGB 5 - Einzelnorm", "checked": "2026-12-02"},
-        {"id": "b14", "claim_en": "The employer must report every employee who is compulsorily insured to the collecting agency (Einzugsstelle) when the employment begins.", "quote_de": "Der Arbeitgeber oder ein anderer Meldepflichtiger hat der Einzugsstelle für jeden […] kraft Gesetzes Versicherten 1. bei Beginn der versicherungspflichtigen Beschäftigung", "source_url": "https://www.gesetze-im-internet.de/sgb_4/__28a.html", "source_title": "§ 28a SGB 4 - Einzelnorm", "checked": "2026-12-02"},
-        {"id": "b15", "claim_en": "The collecting agency for the total social insurance contribution is the employee's Krankenkasse. This is why the employer needs to know which Krankenkasse you chose.", "quote_de": "Zuständige Einzugsstelle für den Gesamtsozialversicherungsbeitrag ist die Krankenkasse, von der die Krankenversicherung durchgeführt wird.", "source_url": "https://www.gesetze-im-internet.de/sgb_4/__28i.html", "source_title": "§ 28i SGB 4 - Einzelnorm", "checked": "2026-12-02"},
-        {"id": "b16", "claim_en": "Students enrolled at state or state-recognised universities are compulsorily insured, whether or not they live in Germany. This applies only if they have no claim to benefits in kind under supranational or international law, and generally only up to age 30.", "quote_de": "Studenten, die an staatlichen oder staatlich anerkannten Hochschulen eingeschrieben sind, unabhängig davon, ob sie ihren Wohnsitz oder gewöhnlichen Aufenthalt im Inland haben", "source_url": "https://www.gesetze-im-internet.de/sgb_5/__5.html", "source_title": "§ 5 SGB 5 - Einzelnorm", "checked": "2026-12-02"},
-        {"id": "b17", "claim_en": "Before enrolment, every prospective student must prove to the university that they are (or will be) in statutory health insurance, or that they are not, because they are exempt or not subject to compulsory insurance.", "quote_de": "Jeder Studieninteressierte hat gegenüber der staatlichen oder staatlich anerkannten Hochschule vor der Einschreibung nachzuweisen, dass er in der gesetzlichen Krankenversicherung versichert ist", "source_url": "https://www.gesetze-im-internet.de/sgb_5/__199a.html", "source_title": "§ 199a SGB 5 - Einzelnorm", "checked": "2026-12-02"},
-        {"id": "b18", "claim_en": "The student asks the Krankenkasse to report their insurance status directly to the university.", "quote_de": "Der Studieninteressierte fordert bei der Krankenkasse an, dass die Krankenkasse den Nachweis über seinen Versichertenstatus nach Satz 1 an die staatliche oder staatlich anerkannte Hochschule meldet.", "source_url": "https://www.gesetze-im-internet.de/sgb_5/__199a.html", "source_title": "§ 199a SGB 5 - Einzelnorm", "checked": "2026-12-02"},
-        {"id": "b19", "claim_en": "Students can apply to be exempted from compulsory insurance. The application must reach the Krankenkasse within three months of the compulsory insurance starting, and the exemption cannot be revoked.", "quote_de": "Der Antrag ist innerhalb von drei Monaten nach Beginn der Versicherungspflicht bei der Krankenkasse zu stellen.", "source_url": "https://www.gesetze-im-internet.de/sgb_5/__8.html", "source_title": "§ 8 SGB 5 - Einzelnorm", "checked": "2026-12-02"},
-        {"id": "b20", "claim_en": "The Krankenkasse issues an electronic health card (eGK) to every insured person.", "quote_de": "Die Krankenkasse stellt für jeden Versicherten eine elektronische Gesundheitskarte aus.", "source_url": "https://www.gesetze-im-internet.de/sgb_5/__291.html", "source_title": "§ 291 SGB 5 - Einzelnorm", "checked": "2026-12-02"},
-        {"id": "b21", "claim_en": "Students can additionally choose the local AOK (Ortskrankenkasse) at their university's location.", "quote_de": "Studentinnen und Studenten können zusätzlich die Ortskrankenkassen am Hochschulort wählen.", "source_url": "https://www.bundesgesundheitsministerium.de/themen/krankenversicherung/online-ratgeber-krankenversicherung/krankenversicherung/wahl-und-wechsel-der-krankenkasse", "source_title": "Wechsel zwischen Krankenkassen | BMG", "checked": "2026-12-02"},
-        {"id": "b22", "claim_en": "Members are bound to the Krankenkasse they chose for at least twelve months.", "quote_de": "Versicherungspflichtige und Versicherungsberechtigte sind an die von ihnen gewählte Krankenkasse mindestens zwölf Monate gebunden.", "source_url": "https://www.gesetze-im-internet.de/sgb_5/__175.html", "source_title": "§ 175 SGB 5 - Einzelnorm", "checked": "2026-12-02"},
-        {"id": "b23", "claim_en": "People whose main occupation is self-employment are not compulsorily insured under the employee and student categories (§5(1) nos. 1 and 5 to 12).", "quote_de": "Nach Absatz 1 Nr. 1 oder 5 bis 12 ist nicht versicherungspflichtig, wer hauptberuflich selbständig erwerbstätig ist.", "source_url": "https://www.gesetze-im-internet.de/sgb_5/__5.html", "source_title": "§ 5 SGB 5 - Einzelnorm", "checked": "2026-12-02"},
-        {"id": "b24", "claim_en": "The 2027 values are planned but not final. The draft regulation sets the 2027 Versicherungspflichtgrenze at EUR 84,150 a year / EUR 7,012.50 a month. The BMAS lists the cabinet decision as 7 October 2026, says the regulation still needs Bundesrat approval, and shows the final regulation as 'not yet published'. It is due to take effect on 1 January 2027.", "quote_de": "Jahresarbeitsentgeltgrenze in der Krankenversicherung nach § 6 Absatz 6 SGB V 7.012,50 84.150", "source_url": "https://www.bmas.de/DE/Service/Gesetze-und-Gesetzesvorhaben/sozialversicherungs-rechengroessenverordnung-2027.html", "source_title": "Sozialversicherungsrechengrößen-Verordnung 2027 - BMAS", "checked": "2026-12-02"},
-        {"id": "b25", "claim_en": "The Deutsche Rentenversicherung's table of 2026 social insurance values confirms the Versicherungspflichtgrenze of EUR 6,450 a month / EUR 77,400 a year.", "quote_de": "Jahresarbeitsentgeltgrenze nach § 6 Absatz 6 SGB V (Versicherungspflichtgrenze) in der Kranken- und Pflegeversicherung 6.450,0 77.400", "source_url": "https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Meldungen/2025/250910-sv-rechengroessen-vo-2026.html", "source_title": "Meldungen | Rechengrößen der Sozialversicherung | Deutsche Rentenversicherung", "checked": "2026-12-02"},
-        {"id": "b85", "claim_en": "Compulsorily insured people can choose the local AOK (Ortskrankenkasse) of their place of work or residence, any Ersatzkasse, or, among other options, their company's BKK if they work for that company.", "quote_de": "die Ortskrankenkasse des Beschäftigungs- oder Wohnorts, 2. jede Ersatzkasse", "source_url": "https://www.gesetze-im-internet.de/sgb_5/__173.html", "source_title": "§ 173 SGB 5 - Einzelnorm", "checked": "2026-12-02"},
-        {"id": "b26", "claim_en": "Your employer must be told about every change of Krankenkasse as soon as possible.", "quote_de": "Über jeden Krankenkassenwechsel muss Ihr Arbeitgeber schnellstmöglich informiert werden.", "source_url": "https://www.bundesgesundheitsministerium.de/themen/krankenversicherung/online-ratgeber-krankenversicherung/krankenversicherung/wahl-und-wechsel-der-krankenkasse", "source_title": "Wechsel zwischen Krankenkassen | BMG", "checked": "2026-12-02"}
+        {
+          "id": "b1",
+          "claim_en": "Everyone resident in Germany must take out and keep health cost insurance covering at least outpatient and inpatient treatment, for themselves and for dependants they legally represent.",
+          "quote_de": "Jede Person mit Wohnsitz im Inland ist verpflichtet, bei einem in Deutschland zum Geschäftsbetrieb zugelassenen Versicherungsunternehmen für sich selbst",
+          "source_url": "https://www.gesetze-im-internet.de/vvg_2008/__193.html",
+          "source_title": "§ 193 VVG - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b2",
+          "claim_en": "The private insurance duty does not apply to people who are insured, or compulsorily insurable, in statutory health insurance.",
+          "quote_de": "Die Pflicht nach Satz 1 besteht nicht für Personen, die 1. in der gesetzlichen Krankenversicherung versichert oder versicherungspflichtig sind",
+          "source_url": "https://www.gesetze-im-internet.de/vvg_2008/__193.html",
+          "source_title": "§ 193 VVG - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b3",
+          "claim_en": "Applying for private health cover more than one month after the duty arises costs a one-off premium surcharge: one monthly premium for each further started month uninsured, and one sixth of a monthly premium per month from the sixth month.",
+          "quote_de": "Wird der Vertragsabschluss später als einen Monat nach Entstehen der Pflicht nach Absatz 3 Satz 1 beantragt, ist ein Prämienzuschlag zu entrichten.",
+          "source_url": "https://www.gesetze-im-internet.de/vvg_2008/__193.html",
+          "source_title": "§ 193 VVG - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b4",
+          "claim_en": "Workers, salaried employees and trainees employed for pay are compulsorily insured in statutory health insurance.",
+          "quote_de": "Versicherungspflichtig sind 1. Arbeiter, Angestellte und zu ihrer Berufsausbildung Beschäftigte, die gegen Arbeitsentgelt beschäftigt sind",
+          "source_url": "https://www.gesetze-im-internet.de/sgb_5/__5.html",
+          "source_title": "§ 5 SGB 5 - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b5",
+          "claim_en": "Employees whose regular annual pay is above the annual earnings limit (Jahresarbeitsentgeltgrenze, also called Versicherungspflichtgrenze) are exempt from compulsory statutory insurance.",
+          "quote_de": "Arbeiter und Angestellte, deren regelmäßiges Jahresarbeitsentgelt die Jahresarbeitsentgeltgrenze nach den Absätzen 6 oder 7 übersteigt",
+          "source_url": "https://www.gesetze-im-internet.de/sgb_5/__6.html",
+          "source_title": "§ 6 SGB 5 - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b6",
+          "claim_en": "In 2026 the Versicherungspflichtgrenze in statutory health insurance is EUR 77,400 a year, or EUR 6,450 a month. In 2025 it was EUR 73,800. The Deutsche Rentenversicherung table gives the same figures.",
+          "quote_de": "Die Versicherungspflichtgrenze in der gesetzlichen Krankenversicherung beläuft sich 2026 auf jährlich 77.400 Euro beziehungsweise monatlich 6.450 Euro.",
+          "source_url": "https://www.bundesregierung.de/breg-de/aktuelles/beitragsgemessungsgrenzen-2386514",
+          "source_title": "Beitragsbemessungsgrenzen 2026 | Bundesregierung",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b7",
+          "claim_en": "People who are compulsorily insured become members of the Krankenkasse they choose.",
+          "quote_de": "Versicherungspflichtige (§ 5) und Versicherungsberechtigte (§ 9) sind Mitglied der von ihnen gewählten Krankenkasse",
+          "source_url": "https://www.gesetze-im-internet.de/sgb_5/__173.html",
+          "source_title": "§ 173 SGB 5 - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b8",
+          "claim_en": "You make your choice by declaring it to the chosen Krankenkasse, which may not refuse membership.",
+          "quote_de": "Die Ausübung des Wahlrechts ist gegenüber der gewählten Krankenkasse zu erklären. Diese darf die Mitgliedschaft nicht ablehnen",
+          "source_url": "https://www.gesetze-im-internet.de/sgb_5/__175.html",
+          "source_title": "§ 175 SGB 5 - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b9",
+          "claim_en": "If you have not told your employer (the body obliged to register you) your chosen Krankenkasse within two weeks of compulsory insurance starting, the employer registers you: with your last Krankenkasse, or if you had none, with an eligible Krankenkasse it chooses. It must then inform you in text form.",
+          "quote_de": "Hat der Versicherungspflichtige der zur Meldung verpflichteten Stelle nicht spätestens zwei Wochen nach Eintritt der Versicherungspflicht Angaben über die gewählte Krankenkasse gemacht",
+          "source_url": "https://www.gesetze-im-internet.de/sgb_5/__175.html",
+          "source_title": "§ 175 SGB 5 - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b10",
+          "claim_en": "People who are compulsorily insured must tell the body obliged to register them (for employees, the employer) their chosen Krankenkasse without delay.",
+          "quote_de": "Versicherungspflichtige haben der zur Meldung verpflichteten Stelle unverzüglich Angaben über die gewählte Krankenkasse zu machen.",
+          "source_url": "https://www.gesetze-im-internet.de/sgb_5/__175.html",
+          "source_title": "§ 175 SGB 5 - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b11",
+          "claim_en": "Membership of an employee who is compulsorily insured starts on the day the employment begins.",
+          "quote_de": "Die Mitgliedschaft versicherungspflichtig Beschäftigter beginnt mit dem Tag des Eintritts in das Beschäftigungsverhältnis.",
+          "source_url": "https://www.gesetze-im-internet.de/sgb_5/__186.html",
+          "source_title": "§ 186 SGB 5 - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b12",
+          "claim_en": "After the registration, the Krankenkasse reports back to the employer electronically whether the membership exists.",
+          "quote_de": "Nach Eingang der Anmeldung hat die Krankenkasse der zur Meldung verpflichteten Stelle im elektronischen Meldeverfahren das Bestehen oder Nichtbestehen der Mitgliedschaft zurückzumelden.",
+          "source_url": "https://www.gesetze-im-internet.de/sgb_5/__175.html",
+          "source_title": "§ 175 SGB 5 - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b13",
+          "claim_en": "If you have not told your employer a choice, the employer registers you with an eligible Krankenkasse.",
+          "quote_de": "hat die zur Meldung verpflichtete Stelle den Versicherungspflichtigen bei einer nach § 173 wählbaren Krankenkasse anzumelden",
+          "source_url": "https://www.gesetze-im-internet.de/sgb_5/__175.html",
+          "source_title": "§ 175 SGB 5 - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b14",
+          "claim_en": "The employer must report every employee who is compulsorily insured to the collecting agency (Einzugsstelle) when the employment begins.",
+          "quote_de": "Der Arbeitgeber oder ein anderer Meldepflichtiger hat der Einzugsstelle für jeden […] kraft Gesetzes Versicherten 1. bei Beginn der versicherungspflichtigen Beschäftigung",
+          "source_url": "https://www.gesetze-im-internet.de/sgb_4/__28a.html",
+          "source_title": "§ 28a SGB 4 - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b15",
+          "claim_en": "The collecting agency for the total social insurance contribution is the employee's Krankenkasse. This is why the employer needs to know which Krankenkasse you chose.",
+          "quote_de": "Zuständige Einzugsstelle für den Gesamtsozialversicherungsbeitrag ist die Krankenkasse, von der die Krankenversicherung durchgeführt wird.",
+          "source_url": "https://www.gesetze-im-internet.de/sgb_4/__28i.html",
+          "source_title": "§ 28i SGB 4 - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b16",
+          "claim_en": "Students enrolled at state or state-recognised universities are compulsorily insured, whether or not they live in Germany. This applies only if they have no claim to benefits in kind under supranational or international law, and generally only up to age 30.",
+          "quote_de": "Studenten, die an staatlichen oder staatlich anerkannten Hochschulen eingeschrieben sind, unabhängig davon, ob sie ihren Wohnsitz oder gewöhnlichen Aufenthalt im Inland haben",
+          "source_url": "https://www.gesetze-im-internet.de/sgb_5/__5.html",
+          "source_title": "§ 5 SGB 5 - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b17",
+          "claim_en": "Before enrolment, every prospective student must prove to the university that they are (or will be) in statutory health insurance, or that they are not, because they are exempt or not subject to compulsory insurance.",
+          "quote_de": "Jeder Studieninteressierte hat gegenüber der staatlichen oder staatlich anerkannten Hochschule vor der Einschreibung nachzuweisen, dass er in der gesetzlichen Krankenversicherung versichert ist",
+          "source_url": "https://www.gesetze-im-internet.de/sgb_5/__199a.html",
+          "source_title": "§ 199a SGB 5 - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b18",
+          "claim_en": "The student asks the Krankenkasse to report their insurance status directly to the university.",
+          "quote_de": "Der Studieninteressierte fordert bei der Krankenkasse an, dass die Krankenkasse den Nachweis über seinen Versichertenstatus nach Satz 1 an die staatliche oder staatlich anerkannte Hochschule meldet.",
+          "source_url": "https://www.gesetze-im-internet.de/sgb_5/__199a.html",
+          "source_title": "§ 199a SGB 5 - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b19",
+          "claim_en": "Students can apply to be exempted from compulsory insurance. The application must reach the Krankenkasse within three months of the compulsory insurance starting, and the exemption cannot be revoked.",
+          "quote_de": "Der Antrag ist innerhalb von drei Monaten nach Beginn der Versicherungspflicht bei der Krankenkasse zu stellen.",
+          "source_url": "https://www.gesetze-im-internet.de/sgb_5/__8.html",
+          "source_title": "§ 8 SGB 5 - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b20",
+          "claim_en": "The Krankenkasse issues an electronic health card (eGK) to every insured person.",
+          "quote_de": "Die Krankenkasse stellt für jeden Versicherten eine elektronische Gesundheitskarte aus.",
+          "source_url": "https://www.gesetze-im-internet.de/sgb_5/__291.html",
+          "source_title": "§ 291 SGB 5 - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b21",
+          "claim_en": "Students can additionally choose the local AOK (Ortskrankenkasse) at their university's location.",
+          "quote_de": "Studentinnen und Studenten können zusätzlich die Ortskrankenkassen am Hochschulort wählen.",
+          "source_url": "https://www.bundesgesundheitsministerium.de/themen/krankenversicherung/online-ratgeber-krankenversicherung/krankenversicherung/wahl-und-wechsel-der-krankenkasse",
+          "source_title": "Wechsel zwischen Krankenkassen | BMG",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b22",
+          "claim_en": "Members are bound to the Krankenkasse they chose for at least twelve months.",
+          "quote_de": "Versicherungspflichtige und Versicherungsberechtigte sind an die von ihnen gewählte Krankenkasse mindestens zwölf Monate gebunden.",
+          "source_url": "https://www.gesetze-im-internet.de/sgb_5/__175.html",
+          "source_title": "§ 175 SGB 5 - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b23",
+          "claim_en": "People whose main occupation is self-employment are not compulsorily insured under the employee and student categories (§5(1) nos. 1 and 5 to 12).",
+          "quote_de": "Nach Absatz 1 Nr. 1 oder 5 bis 12 ist nicht versicherungspflichtig, wer hauptberuflich selbständig erwerbstätig ist.",
+          "source_url": "https://www.gesetze-im-internet.de/sgb_5/__5.html",
+          "source_title": "§ 5 SGB 5 - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b24",
+          "claim_en": "The 2027 values are planned but not final. The draft regulation sets the 2027 Versicherungspflichtgrenze at EUR 84,150 a year / EUR 7,012.50 a month. The BMAS lists the cabinet decision as 7 October 2026, says the regulation still needs Bundesrat approval, and shows the final regulation as 'not yet published'. It is due to take effect on 1 January 2027.",
+          "quote_de": "Jahresarbeitsentgeltgrenze in der Krankenversicherung nach § 6 Absatz 6 SGB V 7.012,50 84.150",
+          "source_url": "https://www.bmas.de/DE/Service/Gesetze-und-Gesetzesvorhaben/sozialversicherungs-rechengroessenverordnung-2027.html",
+          "source_title": "Sozialversicherungsrechengrößen-Verordnung 2027 - BMAS",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b25",
+          "claim_en": "The Deutsche Rentenversicherung's table of 2026 social insurance values confirms the Versicherungspflichtgrenze of EUR 6,450 a month / EUR 77,400 a year.",
+          "quote_de": "Jahresarbeitsentgeltgrenze nach § 6 Absatz 6 SGB V (Versicherungspflichtgrenze) in der Kranken- und Pflegeversicherung 6.450,0 77.400",
+          "source_url": "https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Meldungen/2025/250910-sv-rechengroessen-vo-2026.html",
+          "source_title": "Meldungen | Rechengrößen der Sozialversicherung | Deutsche Rentenversicherung",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b85",
+          "claim_en": "Compulsorily insured people can choose the local AOK (Ortskrankenkasse) of their place of work or residence, any Ersatzkasse, or, among other options, their company's BKK if they work for that company.",
+          "quote_de": "die Ortskrankenkasse des Beschäftigungs- oder Wohnorts, 2. jede Ersatzkasse",
+          "source_url": "https://www.gesetze-im-internet.de/sgb_5/__173.html",
+          "source_title": "§ 173 SGB 5 - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b26",
+          "claim_en": "Your employer must be told about every change of Krankenkasse as soon as possible.",
+          "quote_de": "Über jeden Krankenkassenwechsel muss Ihr Arbeitgeber schnellstmöglich informiert werden.",
+          "source_url": "https://www.bundesgesundheitsministerium.de/themen/krankenversicherung/online-ratgeber-krankenversicherung/krankenversicherung/wahl-und-wechsel-der-krankenkasse",
+          "source_title": "Wechsel zwischen Krankenkassen | BMG",
+          "checked": "2026-12-02"
+        }
       ]
     },
     {
@@ -112,10 +327,30 @@
         "fact": "b29"
       },
       "documents": [
-        {"en": "Valid passport or national ID card (official photo ID that fulfils the German passport/ID duty)", "de": "Gültiger amtlicher Ausweis mit Lichtbild (z. B. Pass, Personalausweis, Pass- oder Ausweisersatz)", "who": "everyone", "fact": "b38"},
-        {"en": "Duldung certificate (§60a(4) AufenthG) or arrival certificate (§63a AsylG), accepted for a Basiskonto if you have no passport/ID", "de": "Duldungsbescheinigung oder Ankunftsnachweis", "who": "non_eu (asylum seekers, people with a Duldung)", "fact": "b41"},
-        {"en": "Your details: first and last name, place and date of birth, nationality, and home address (or a postal address if you have no fixed home)", "de": "Angaben: Vor- und Nachname, Geburtsort, Geburtsdatum, Staatsangehörigkeit, Wohnanschrift", "who": "everyone", "fact": "b37"},
-        {"en": "Basiskonto application form (Annex 3 ZKG). The bank must give it to you free of charge.", "de": "Antragsformular nach Anlage 3 ZKG", "who": "everyone applying for a Basiskonto", "fact": "b30"}
+        {
+          "en": "Valid passport or national ID card (official photo ID that fulfils the German passport/ID duty)",
+          "de": "Gültiger amtlicher Ausweis mit Lichtbild (z. B. Pass, Personalausweis, Pass- oder Ausweisersatz)",
+          "who": "everyone",
+          "fact": "b38"
+        },
+        {
+          "en": "Duldung certificate (§60a(4) AufenthG) or arrival certificate (§63a AsylG), accepted for a Basiskonto if you have no passport/ID",
+          "de": "Duldungsbescheinigung oder Ankunftsnachweis",
+          "who": "non_eu (asylum seekers, people with a Duldung)",
+          "fact": "b41"
+        },
+        {
+          "en": "Your details: first and last name, place and date of birth, nationality, and home address (or a postal address if you have no fixed home)",
+          "de": "Angaben: Vor- und Nachname, Geburtsort, Geburtsdatum, Staatsangehörigkeit, Wohnanschrift",
+          "who": "everyone",
+          "fact": "b37"
+        },
+        {
+          "en": "Basiskonto application form (Annex 3 ZKG). The bank must give it to you free of charge.",
+          "de": "Antragsformular nach Anlage 3 ZKG",
+          "who": "everyone applying for a Basiskonto",
+          "fact": "b30"
+        }
       ],
       "cost_en": "No fixed price. Banks may charge only 'appropriate' fees for a Basiskonto (ZKG §41), judged by usual market fees and how the account is used. The legislature set no maximum, so prices vary a lot (facts b43, b44). A BaFin administrative procedure after a refusal is free of charge (fact b48).",
       "how_en": [
@@ -130,35 +365,209 @@
           "No Berlin-specific procedure. The Basiskonto right and identification rules are federal."
         ],
         "links": [
-          {"label": "BaFin: Basiskonto", "url": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/konten-zahlungen/konten/basiskonto/basiskonto_node.html"},
-          {"label": "Bundesportal: Complaints about Basiskonto", "url": "https://verwaltung.bund.de/leistungsverzeichnis/DE/leistung/99142052261000"}
+          {
+            "label": "BaFin: Basiskonto",
+            "url": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/konten-zahlungen/konten/basiskonto/basiskonto_node.html"
+          },
+          {
+            "label": "Bundesportal: Complaints about Basiskonto",
+            "url": "https://verwaltung.bund.de/leistungsverzeichnis/DE/leistung/99142052261000"
+          }
         ]
       },
       "facts": [
-        {"id": "b27", "claim_en": "Every consumer lawfully resident in the EU is entitled to a Basiskonto. This includes people without a fixed address, asylum seekers, and people without a residence title who cannot be deported for legal or factual reasons.", "quote_de": "Berechtigter ist jeder Verbraucher mit rechtmäßigem Aufenthalt in der Europäischen Union einschließlich Personen ohne festen Wohnsitz und Asylsuchende", "source_url": "https://www.gesetze-im-internet.de/zkg/__31.html", "source_title": "§ 31 ZKG - Einzelnorm", "checked": "2026-12-02"},
-        {"id": "b28", "claim_en": "Every bank that offers payment accounts to consumers must conclude a Basiskonto contract with an entitled person whose application meets §33.", "quote_de": "Ein Institut, das Zahlungskonten für Verbraucher anbietet (Verpflichteter), hat mit einem Berechtigten einen Basiskontovertrag zu schließen", "source_url": "https://www.gesetze-im-internet.de/zkg/__31.html", "source_title": "§ 31 ZKG - Einzelnorm", "checked": "2026-12-02"},
-        {"id": "b29", "claim_en": "The bank must offer the Basiskonto without delay, and no later than ten business days after receiving the application. It must confirm receipt and enclose a copy of the application.", "quote_de": "spätestens jedoch innerhalb von zehn Geschäftstagen nach Eingang des in Absatz 1 genannten Antrags, anzubieten", "source_url": "https://www.gesetze-im-internet.de/zkg/__31.html", "source_title": "§ 31 ZKG - Einzelnorm", "checked": "2026-12-02"},
-        {"id": "b30", "claim_en": "The bank must give you the official application form (Annex 3) free of charge. If you complete it fully, the bank cannot claim the application is incomplete.", "quote_de": "so hat der Verpflichtete dem Berechtigten das Formular nach Anlage 3 unentgeltlich zu übermitteln", "source_url": "https://www.gesetze-im-internet.de/zkg/__33.html", "source_title": "§ 33 ZKG - Einzelnorm", "checked": "2026-12-02"},
-        {"id": "b31", "claim_en": "BaFin confirms that people without a fixed address, asylum seekers and people with a Duldung are entitled to a Basiskonto.", "quote_de": "Auch Geduldete, also Personen ohne Aufenthaltstitel, die aus rechtlichen oder tatsächlichen Gründen nicht abgeschoben werden können, dürfen ein Basiskonto beantragen.", "source_url": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/konten-zahlungen/konten/basiskonto/basiskonto_node.html", "source_title": "Basiskonto - BaFin", "checked": "2026-12-02"},
-        {"id": "b32", "claim_en": "The Basiskonto protections apply only if you explicitly apply for the account as a Basiskonto under the ZKG, or agree on this with your bank.", "quote_de": "Voraussetzung ist, dass Sie das Konto ausdrücklich als Basiskonto nach dem Zahlungskontengesetz (ZKG) beantragen oder dies mit Ihrer Bank vereinbaren.", "source_url": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/konten-zahlungen/konten/basiskonto/basiskonto_node.html", "source_title": "Basiskonto - BaFin", "checked": "2026-12-02"},
-        {"id": "b33", "claim_en": "A bank may refuse a Basiskonto if the applicant already holds a payment account at a bank in Germany that they can actually use for the basic services.", "quote_de": "Ein Verpflichteter kann den Antrag auf Abschluss eines Basiskontovertrags ablehnen, wenn der Berechtigte bereits Inhaber eines Zahlungskontos bei einem im Geltungsbereich dieses Gesetzes ansässigen Institut ist", "source_url": "https://www.gesetze-im-internet.de/zkg/__35.html", "source_title": "§ 35 ZKG - Einzelnorm", "checked": "2026-12-02"},
-        {"id": "b34", "claim_en": "A Basiskonto must allow cash deposits and withdrawals, direct debits, transfers including standing orders, and card payments.", "quote_de": "die Ausführung von Lastschriften einschließlich einmaliger Lastschriften (Lastschriftgeschäft), […] die Ausführung von Überweisungen einschließlich Daueraufträgen (Überweisungsgeschäft)", "source_url": "https://www.gesetze-im-internet.de/zkg/__38.html", "source_title": "§ 38 ZKG - Einzelnorm", "checked": "2026-12-02"},
-        {"id": "b35", "claim_en": "Banks must identify contract partners before starting the business relationship.", "quote_de": "Verpflichtete haben Vertragspartner, gegebenenfalls für diese auftretende Personen und wirtschaftlich Berechtigte vor Begründung der Geschäftsbeziehung oder vor Durchführung der Transaktion zu identifizieren", "source_url": "https://www.gesetze-im-internet.de/gwg_2017/__11.html", "source_title": "§ 11 GwG - Einzelnorm", "checked": "2026-12-02"},
-        {"id": "b36", "claim_en": "BaFin: the bank is legally required to verify your identity, and you must show a valid identity document.", "quote_de": "Die Bank ist gesetzlich verpflichtet, Ihre Identität zu überprüfen. Dafür müssen Sie ein gültiges Ausweisdokument vorlegen.", "source_url": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/konten-zahlungen/konten/basiskonto/basiskonto_node.html", "source_title": "Basiskonto - BaFin", "checked": "2026-12-02"},
-        {"id": "b37", "claim_en": "For a natural person the bank must collect: first and last name, place of birth, date of birth, nationality, and a home address. For a Basiskonto applicant with no fixed home, a postal address where they can be reached is enough.", "quote_de": "a) Vorname und Nachname, b) Geburtsort, c) Geburtsdatum, d) Staatsangehörigkeit und e) eine Wohnanschrift", "source_url": "https://www.gesetze-im-internet.de/gwg_2017/__11.html", "source_title": "§ 11 GwG - Einzelnorm", "checked": "2026-12-02"},
-        {"id": "b38", "claim_en": "Identity is verified against a valid official ID with a photo that fulfils the German passport/ID duty. Examples are a German passport or ID card, a passport recognised under foreign-nationals law, or a passport/ID substitute.", "quote_de": "eines gültigen amtlichen Ausweises, der ein Lichtbild des Inhabers enthält und mit dem die Pass- und Ausweispflicht im Inland erfüllt wird", "source_url": "https://www.gesetze-im-internet.de/gwg_2017/__12.html", "source_title": "§ 12 GwG - Einzelnorm", "checked": "2026-12-02"},
-        {"id": "b39", "claim_en": "BaFin: a residence registered under registration law (Meldegesetz) is not required to open the account. If you have a fixed home, you must give that address.", "quote_de": "Ein Wohnsitz im Sinne des Meldegesetzes ist nicht erforderlich. Wer einen festen Wohnsitz hat, muss die Wohnanschrift angeben.", "source_url": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/konten-zahlungen/konten/basiskonto/basiskonto_node.html", "source_title": "Basiskonto - BaFin", "checked": "2026-12-02"},
-        {"id": "b40", "claim_en": "BaFin: people without a fixed home only need a postal address, for example of relatives, friends or an advice centre.", "quote_de": "Für die Kontoeröffnung genügt bei Personen ohne festen Wohnsitz eine postalische Anschrift.", "source_url": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/konten-zahlungen/konten/basiskonto/basiskonto_node.html", "source_title": "Basiskonto - BaFin", "checked": "2026-12-02"},
-        {"id": "b41", "claim_en": "For a Basiskonto, an asylum seeker without a passport/ID can be identified with an arrival certificate (§63a AsylG). A foreign national without one can use a Duldung certificate (§60a(4) AufenthG).", "quote_de": "bei einem Asylsuchenden, der nicht im Besitz eines der in § 12 Absatz 1 Satz 1 Nummer 1 des Geldwäschegesetzes genannten Dokumente ist, ein Ankunftsnachweis nach § 63a des Asylgesetzes", "source_url": "https://www.gesetze-im-internet.de/zidpr_fv/BJNR618800016.html", "source_title": "ZIdPrüfV - Verordnung über die Bestimmung von Dokumenten, die zur Überprüfung der Identität einer nach dem Geldwäschegesetz zu identifizierenden Person zum Zwecke des Abschlusses eines Zahlungskontovertrags zugelassen werden", "checked": "2026-12-02"},
-        {"id": "b42", "claim_en": "BaFin: with a Basiskonto you can deposit and withdraw money, make transfers, set up direct debits and pay by card. The bank need not grant an overdraft.", "quote_de": "Mit einem Basiskonto können Sie Geld einzahlen, abheben, Überweisungen tätigen, Lastschriften einrichten und Zahlungskartengeschäfte abwickeln.", "source_url": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/konten-zahlungen/konten/basiskonto/basiskonto_node.html", "source_title": "Basiskonto - BaFin", "checked": "2026-12-02"},
-        {"id": "b43", "claim_en": "Fees for a Basiskonto must be appropriate, judged especially by usual market fees and how the account is used.", "quote_de": "Das Entgelt für die von § 38 erfassten Dienste muss angemessen sein.", "source_url": "https://www.gesetze-im-internet.de/zkg/__41.html", "source_title": "§ 41 ZKG - Einzelnorm", "checked": "2026-12-02"},
-        {"id": "b44", "claim_en": "The legislature set no maximum price for a Basiskonto, so prices vary a lot.", "quote_de": "Da der Gesetzgeber keine Höchstgrenze für die Kosten für ein Basiskonto festgelegt hat, variieren die Preise für ein Basiskonto stark.", "source_url": "https://verwaltung.bund.de/leistungsverzeichnis/DE/leistung/99142052261000", "source_title": "Bundesportal | Beschwerden rund um das Thema Basiskonto, Kontowechselhilfe und Entgelttransparenz einreichen", "checked": "2026-12-02"},
-        {"id": "b45", "claim_en": "The Rundfunkbeitrag must, as a rule, be paid cashless. Only people who can prove they have no access to a current account may pay in cash. Proof is at least two refusal letters from two banks saying they cannot open a Basiskonto.", "quote_de": "Der Rundfunkbeitrag muss grundsätzlich bargeldlos gezahlt werden.", "source_url": "https://www.rundfunkbeitrag.de/buergerinnen-und-buerger/informationen/zahlung", "source_title": "Informationen zur Zahlung - Rundfunkbeitrag", "checked": "2026-12-02"},
-        {"id": "b46", "claim_en": "If you pay the Rundfunkbeitrag by SEPA direct debit you receive no payment requests, and your bank statement serves as proof of payment.", "quote_de": "Falls Sie sich für das SEPA-Lastschriftverfahren entscheiden, erhalten Sie keine Zahlungsaufforderungen.", "source_url": "https://www.rundfunkbeitrag.de/buergerinnen-und-buerger/informationen/zahlung", "source_title": "Informationen zur Zahlung - Rundfunkbeitrag", "checked": "2026-12-02"},
-        {"id": "b47", "claim_en": "If the bank refuses, you can apply to BaFin for an administrative procedure, sue in a civil court, or contact the consumer arbitration body.", "quote_de": "Wurde Ihr Antrag abgelehnt, haben Sie drei Möglichkeiten, dagegen vorzugehen:", "source_url": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/konten-zahlungen/konten/basiskonto/basiskonto_node.html", "source_title": "Basiskonto - BaFin", "checked": "2026-12-02"},
-        {"id": "b48", "claim_en": "The BaFin administrative procedure is free of charge. You pay your own postage, lawyer or advice costs.", "quote_de": "Das Verwaltungsverfahren bei der BaFin ist gebührenfrei.", "source_url": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/konten-zahlungen/konten/basiskonto/basiskonto_node.html", "source_title": "Basiskonto - BaFin", "checked": "2026-12-02"},
-        {"id": "b49", "claim_en": "BaFin: a Fiktionsbescheinigung (§81(5) AufenthG) is not enough to verify identity for account opening.", "quote_de": "Eine Fiktionsbescheinigung nach § 81 Absatz 5 Aufenthaltsgesetz reicht hingegen nicht aus.", "source_url": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/konten-zahlungen/konten/basiskonto/basiskonto_node.html", "source_title": "Basiskonto - BaFin", "checked": "2026-12-02"},
-        {"id": "b50", "claim_en": "The law requires wages to be calculated and paid in euros. The checked provision does not require payment into a bank account.", "quote_de": "Das Arbeitsentgelt ist in Euro zu berechnen und auszuzahlen.", "source_url": "https://www.gesetze-im-internet.de/gewo/__107.html", "source_title": "§ 107 GewO - Einzelnorm", "checked": "2026-12-02"}
+        {
+          "id": "b27",
+          "claim_en": "Every consumer lawfully resident in the EU is entitled to a Basiskonto. This includes people without a fixed address, asylum seekers, and people without a residence title who cannot be deported for legal or factual reasons.",
+          "quote_de": "Berechtigter ist jeder Verbraucher mit rechtmäßigem Aufenthalt in der Europäischen Union einschließlich Personen ohne festen Wohnsitz und Asylsuchende",
+          "source_url": "https://www.gesetze-im-internet.de/zkg/__31.html",
+          "source_title": "§ 31 ZKG - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b28",
+          "claim_en": "Every bank that offers payment accounts to consumers must conclude a Basiskonto contract with an entitled person whose application meets §33.",
+          "quote_de": "Ein Institut, das Zahlungskonten für Verbraucher anbietet (Verpflichteter), hat mit einem Berechtigten einen Basiskontovertrag zu schließen",
+          "source_url": "https://www.gesetze-im-internet.de/zkg/__31.html",
+          "source_title": "§ 31 ZKG - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b29",
+          "claim_en": "The bank must offer the Basiskonto without delay, and no later than ten business days after receiving the application. It must confirm receipt and enclose a copy of the application.",
+          "quote_de": "spätestens jedoch innerhalb von zehn Geschäftstagen nach Eingang des in Absatz 1 genannten Antrags, anzubieten",
+          "source_url": "https://www.gesetze-im-internet.de/zkg/__31.html",
+          "source_title": "§ 31 ZKG - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b30",
+          "claim_en": "The bank must give you the official application form (Annex 3) free of charge. If you complete it fully, the bank cannot claim the application is incomplete.",
+          "quote_de": "so hat der Verpflichtete dem Berechtigten das Formular nach Anlage 3 unentgeltlich zu übermitteln",
+          "source_url": "https://www.gesetze-im-internet.de/zkg/__33.html",
+          "source_title": "§ 33 ZKG - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b31",
+          "claim_en": "BaFin confirms that people without a fixed address, asylum seekers and people with a Duldung are entitled to a Basiskonto.",
+          "quote_de": "Auch Geduldete, also Personen ohne Aufenthaltstitel, die aus rechtlichen oder tatsächlichen Gründen nicht abgeschoben werden können, dürfen ein Basiskonto beantragen.",
+          "source_url": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/konten-zahlungen/konten/basiskonto/basiskonto_node.html",
+          "source_title": "Basiskonto - BaFin",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b32",
+          "claim_en": "The Basiskonto protections apply only if you explicitly apply for the account as a Basiskonto under the ZKG, or agree on this with your bank.",
+          "quote_de": "Voraussetzung ist, dass Sie das Konto ausdrücklich als Basiskonto nach dem Zahlungskontengesetz (ZKG) beantragen oder dies mit Ihrer Bank vereinbaren.",
+          "source_url": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/konten-zahlungen/konten/basiskonto/basiskonto_node.html",
+          "source_title": "Basiskonto - BaFin",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b33",
+          "claim_en": "A bank may refuse a Basiskonto if the applicant already holds a payment account at a bank in Germany that they can actually use for the basic services.",
+          "quote_de": "Ein Verpflichteter kann den Antrag auf Abschluss eines Basiskontovertrags ablehnen, wenn der Berechtigte bereits Inhaber eines Zahlungskontos bei einem im Geltungsbereich dieses Gesetzes ansässigen Institut ist",
+          "source_url": "https://www.gesetze-im-internet.de/zkg/__35.html",
+          "source_title": "§ 35 ZKG - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b34",
+          "claim_en": "A Basiskonto must allow cash deposits and withdrawals, direct debits, transfers including standing orders, and card payments.",
+          "quote_de": "die Ausführung von Lastschriften einschließlich einmaliger Lastschriften (Lastschriftgeschäft), […] die Ausführung von Überweisungen einschließlich Daueraufträgen (Überweisungsgeschäft)",
+          "source_url": "https://www.gesetze-im-internet.de/zkg/__38.html",
+          "source_title": "§ 38 ZKG - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b35",
+          "claim_en": "Banks must identify contract partners before starting the business relationship.",
+          "quote_de": "Verpflichtete haben Vertragspartner, gegebenenfalls für diese auftretende Personen und wirtschaftlich Berechtigte vor Begründung der Geschäftsbeziehung oder vor Durchführung der Transaktion zu identifizieren",
+          "source_url": "https://www.gesetze-im-internet.de/gwg_2017/__11.html",
+          "source_title": "§ 11 GwG - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b36",
+          "claim_en": "BaFin: the bank is legally required to verify your identity, and you must show a valid identity document.",
+          "quote_de": "Die Bank ist gesetzlich verpflichtet, Ihre Identität zu überprüfen. Dafür müssen Sie ein gültiges Ausweisdokument vorlegen.",
+          "source_url": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/konten-zahlungen/konten/basiskonto/basiskonto_node.html",
+          "source_title": "Basiskonto - BaFin",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b37",
+          "claim_en": "For a natural person the bank must collect: first and last name, place of birth, date of birth, nationality, and a home address. For a Basiskonto applicant with no fixed home, a postal address where they can be reached is enough.",
+          "quote_de": "a) Vorname und Nachname, b) Geburtsort, c) Geburtsdatum, d) Staatsangehörigkeit und e) eine Wohnanschrift",
+          "source_url": "https://www.gesetze-im-internet.de/gwg_2017/__11.html",
+          "source_title": "§ 11 GwG - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b38",
+          "claim_en": "Identity is verified against a valid official ID with a photo that fulfils the German passport/ID duty. Examples are a German passport or ID card, a passport recognised under foreign-nationals law, or a passport/ID substitute.",
+          "quote_de": "eines gültigen amtlichen Ausweises, der ein Lichtbild des Inhabers enthält und mit dem die Pass- und Ausweispflicht im Inland erfüllt wird",
+          "source_url": "https://www.gesetze-im-internet.de/gwg_2017/__12.html",
+          "source_title": "§ 12 GwG - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b39",
+          "claim_en": "BaFin: a residence registered under registration law (Meldegesetz) is not required to open the account. If you have a fixed home, you must give that address.",
+          "quote_de": "Ein Wohnsitz im Sinne des Meldegesetzes ist nicht erforderlich. Wer einen festen Wohnsitz hat, muss die Wohnanschrift angeben.",
+          "source_url": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/konten-zahlungen/konten/basiskonto/basiskonto_node.html",
+          "source_title": "Basiskonto - BaFin",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b40",
+          "claim_en": "BaFin: people without a fixed home only need a postal address, for example of relatives, friends or an advice centre.",
+          "quote_de": "Für die Kontoeröffnung genügt bei Personen ohne festen Wohnsitz eine postalische Anschrift.",
+          "source_url": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/konten-zahlungen/konten/basiskonto/basiskonto_node.html",
+          "source_title": "Basiskonto - BaFin",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b41",
+          "claim_en": "For a Basiskonto, an asylum seeker without a passport/ID can be identified with an arrival certificate (§63a AsylG). A foreign national without one can use a Duldung certificate (§60a(4) AufenthG).",
+          "quote_de": "bei einem Asylsuchenden, der nicht im Besitz eines der in § 12 Absatz 1 Satz 1 Nummer 1 des Geldwäschegesetzes genannten Dokumente ist, ein Ankunftsnachweis nach § 63a des Asylgesetzes",
+          "source_url": "https://www.gesetze-im-internet.de/zidpr_fv/BJNR618800016.html",
+          "source_title": "ZIdPrüfV - Verordnung über die Bestimmung von Dokumenten, die zur Überprüfung der Identität einer nach dem Geldwäschegesetz zu identifizierenden Person zum Zwecke des Abschlusses eines Zahlungskontovertrags zugelassen werden",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b42",
+          "claim_en": "BaFin: with a Basiskonto you can deposit and withdraw money, make transfers, set up direct debits and pay by card. The bank need not grant an overdraft.",
+          "quote_de": "Mit einem Basiskonto können Sie Geld einzahlen, abheben, Überweisungen tätigen, Lastschriften einrichten und Zahlungskartengeschäfte abwickeln.",
+          "source_url": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/konten-zahlungen/konten/basiskonto/basiskonto_node.html",
+          "source_title": "Basiskonto - BaFin",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b43",
+          "claim_en": "Fees for a Basiskonto must be appropriate, judged especially by usual market fees and how the account is used.",
+          "quote_de": "Das Entgelt für die von § 38 erfassten Dienste muss angemessen sein.",
+          "source_url": "https://www.gesetze-im-internet.de/zkg/__41.html",
+          "source_title": "§ 41 ZKG - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b44",
+          "claim_en": "The legislature set no maximum price for a Basiskonto, so prices vary a lot.",
+          "quote_de": "Da der Gesetzgeber keine Höchstgrenze für die Kosten für ein Basiskonto festgelegt hat, variieren die Preise für ein Basiskonto stark.",
+          "source_url": "https://verwaltung.bund.de/leistungsverzeichnis/DE/leistung/99142052261000",
+          "source_title": "Bundesportal | Beschwerden rund um das Thema Basiskonto, Kontowechselhilfe und Entgelttransparenz einreichen",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b45",
+          "claim_en": "The Rundfunkbeitrag must, as a rule, be paid cashless. Only people who can prove they have no access to a current account may pay in cash. Proof is at least two refusal letters from two banks saying they cannot open a Basiskonto.",
+          "quote_de": "Der Rundfunkbeitrag muss grundsätzlich bargeldlos gezahlt werden.",
+          "source_url": "https://www.rundfunkbeitrag.de/buergerinnen-und-buerger/informationen/zahlung",
+          "source_title": "Informationen zur Zahlung - Rundfunkbeitrag",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b46",
+          "claim_en": "If you pay the Rundfunkbeitrag by SEPA direct debit you receive no payment requests, and your bank statement serves as proof of payment.",
+          "quote_de": "Falls Sie sich für das SEPA-Lastschriftverfahren entscheiden, erhalten Sie keine Zahlungsaufforderungen.",
+          "source_url": "https://www.rundfunkbeitrag.de/buergerinnen-und-buerger/informationen/zahlung",
+          "source_title": "Informationen zur Zahlung - Rundfunkbeitrag",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b47",
+          "claim_en": "If the bank refuses, you can apply to BaFin for an administrative procedure, sue in a civil court, or contact the consumer arbitration body.",
+          "quote_de": "Wurde Ihr Antrag abgelehnt, haben Sie drei Möglichkeiten, dagegen vorzugehen:",
+          "source_url": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/konten-zahlungen/konten/basiskonto/basiskonto_node.html",
+          "source_title": "Basiskonto - BaFin",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b48",
+          "claim_en": "The BaFin administrative procedure is free of charge. You pay your own postage, lawyer or advice costs.",
+          "quote_de": "Das Verwaltungsverfahren bei der Bafin ist gebührenfrei.",
+          "source_url": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/konten-zahlungen/konten/basiskonto/basiskonto_node.html",
+          "source_title": "Basiskonto - BaFin",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b49",
+          "claim_en": "BaFin: a Fiktionsbescheinigung (§81(5) AufenthG) is not enough to verify identity for account opening.",
+          "quote_de": "Eine Fiktionsbescheinigung nach § 81 Absatz 5 Aufenthaltsgesetz reicht hingegen nicht aus.",
+          "source_url": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/konten-zahlungen/konten/basiskonto/basiskonto_node.html",
+          "source_title": "Basiskonto - BaFin",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b50",
+          "claim_en": "The law requires wages to be calculated and paid in euros. The checked provision does not require payment into a bank account.",
+          "quote_de": "Das Arbeitsentgelt ist in Euro zu berechnen und auszuzahlen.",
+          "source_url": "https://www.gesetze-im-internet.de/gewo/__107.html",
+          "source_title": "§ 107 GewO - Einzelnorm",
+          "checked": "2026-12-02"
+        }
       ]
     },
     {
@@ -192,16 +601,66 @@
         "fact": "b58"
       },
       "documents": [
-        {"en": "Online application (the form generates a PDF confirmation; save and print it)", "de": "Online-Antrag (z. B. „Befristeter Aufenthaltstitel zur Beschäftigung“)", "who": "non_eu", "fact": "b60"},
-        {"en": "Colour copies of passport data pages; on a first application also the entry stamp and entry visa", "de": "Passkopien (in Farbe)", "who": "non_eu", "fact": "b65"},
-        {"en": "Employment contract or job offer", "de": "Arbeitsvertrag oder Arbeitsplatz-Angebot", "who": "employee", "fact": "b66"},
-        {"en": "Form 'Erklärung zum Beschäftigungsverhältnis', filled in and signed by the employer", "de": "Formular „Erklärung zum Beschäftigungsverhältnis“", "who": "employee", "fact": "b66"},
-        {"en": "University degree certificate (Blue Card)", "de": "Hochschulzeugnis", "who": "employee", "fact": "b66"},
-        {"en": "Proof of residence: registration certificate (Meldebestätigung) OR tenancy agreement plus landlord's move-in confirmation (Wohnungsgeberbestätigung)", "de": "Meldebestätigung oder Mietvertrag und Einzugsbestätigung des Vermieters", "who": "non_eu", "fact": "b64"},
-        {"en": "Proof of size and cost of your housing (tenancy agreement and current warm rent, e.g. bank statements)", "de": "Nachweise über Größe und Kosten des Wohnraums", "who": "employee", "fact": "b67"},
-        {"en": "Proof of health insurance: copy of the eGK (front and back) or a current confirmation (statutory), or the insurer's §257(2a) SGB V certificate (private)", "de": "Nachweis über Ihre Krankenversicherung", "who": "non_eu", "fact": "b63"},
-        {"en": "Enrolment certificate or university admission", "de": "Immatrikulationsbescheinigung oder Zulassung zum Studium", "who": "student", "fact": "b73"},
-        {"en": "Proof of funds, e.g. a blocked account, a formal declaration of commitment (Verpflichtungserklärung), a scholarship or a job contract", "de": "Nachweise zum Lebensunterhalt (z. B. Sperrkonto)", "who": "student", "fact": "b74"}
+        {
+          "en": "Online application (the form generates a PDF confirmation; save and print it)",
+          "de": "Online-Antrag (z. B. „Befristeter Aufenthaltstitel zur Beschäftigung“)",
+          "who": "non_eu",
+          "fact": "b60"
+        },
+        {
+          "en": "Colour copies of passport data pages; on a first application also the entry stamp and entry visa",
+          "de": "Passkopien (in Farbe)",
+          "who": "non_eu",
+          "fact": "b65"
+        },
+        {
+          "en": "Employment contract or job offer",
+          "de": "Arbeitsvertrag oder Arbeitsplatz-Angebot",
+          "who": "employee",
+          "fact": "b66"
+        },
+        {
+          "en": "Form 'Erklärung zum Beschäftigungsverhältnis', filled in and signed by the employer",
+          "de": "Formular „Erklärung zum Beschäftigungsverhältnis“",
+          "who": "employee",
+          "fact": "b66"
+        },
+        {
+          "en": "University degree certificate (Blue Card)",
+          "de": "Hochschulzeugnis",
+          "who": "employee",
+          "fact": "b66"
+        },
+        {
+          "en": "Proof of residence: registration certificate (Meldebestätigung) OR tenancy agreement plus landlord's move-in confirmation (Wohnungsgeberbestätigung)",
+          "de": "Meldebestätigung oder Mietvertrag und Einzugsbestätigung des Vermieters",
+          "who": "non_eu",
+          "fact": "b64"
+        },
+        {
+          "en": "Proof of size and cost of your housing (tenancy agreement and current warm rent, e.g. bank statements)",
+          "de": "Nachweise über Größe und Kosten des Wohnraums",
+          "who": "employee",
+          "fact": "b67"
+        },
+        {
+          "en": "Proof of health insurance: copy of the eGK (front and back) or a current confirmation (statutory), or the insurer's §257(2a) SGB V certificate (private)",
+          "de": "Nachweis über Ihre Krankenversicherung",
+          "who": "non_eu",
+          "fact": "b63"
+        },
+        {
+          "en": "Enrolment certificate or university admission",
+          "de": "Immatrikulationsbescheinigung oder Zulassung zum Studium",
+          "who": "student",
+          "fact": "b73"
+        },
+        {
+          "en": "Proof of funds, e.g. a blocked account, a formal declaration of commitment (Verpflichtungserklärung), a scholarship or a job contract",
+          "de": "Nachweise zum Lebensunterhalt (z. B. Sperrkonto)",
+          "who": "student",
+          "fact": "b74"
+        }
       ],
       "cost_en": "Berlin LEA fees: EUR 100 for a first Blue Card or residence permit issued as an electronic card (eAT), or EUR 56 as a sticker (Etikett). Extensions cost EUR 93 (eAT) or EUR 49 (sticker). Turkish nationals pay EUR 27.60 up to age 24 and EUR 46 from 24. A digital passport photo at the on-site terminal costs EUR 6 extra. Pay online by credit card or PayPal before submitting (facts b68, b69).",
       "how_en": [
@@ -220,59 +679,336 @@
           "In proven emergencies (urgent travel within 4 weeks, threatened job loss, threatened stop of benefits), the LEA can send a Fiktionsbescheinigung or give a short-notice appointment (fact b54)."
         ],
         "links": [
-          {"label": "LEA Berlin: Residence permits and Blue Card", "url": "https://www.berlin.de/einwanderung/aufenthalt/befristet/"},
-          {"label": "Service Berlin: Apply for a Blue Card EU", "url": "https://service.berlin.de/dienstleistung/324659/"},
-          {"label": "Service Berlin: Residence permit for study", "url": "https://service.berlin.de/dienstleistung/305244/"},
-          {"label": "LEA Berlin: Appointments FAQ", "url": "https://www.berlin.de/einwanderung/termine/termin-vereinbaren/"},
-          {"label": "LEA Berlin: EU/EEA/Swiss citizens", "url": "https://www.berlin.de/einwanderung/aufenthalt/freizuegigkeit-eu-ewr-schweiz/"}
+          {
+            "label": "LEA Berlin: Residence permits and Blue Card",
+            "url": "https://www.berlin.de/einwanderung/aufenthalt/befristet/"
+          },
+          {
+            "label": "Service Berlin: Apply for a Blue Card EU",
+            "url": "https://service.berlin.de/dienstleistung/324659/"
+          },
+          {
+            "label": "Service Berlin: Residence permit for study",
+            "url": "https://service.berlin.de/dienstleistung/305244/"
+          },
+          {
+            "label": "LEA Berlin: Appointments FAQ",
+            "url": "https://www.berlin.de/einwanderung/termine/termin-vereinbaren/"
+          },
+          {
+            "label": "LEA Berlin: EU/EEA/Swiss citizens",
+            "url": "https://www.berlin.de/einwanderung/aufenthalt/freizuegigkeit-eu-ewr-schweiz/"
+          }
         ]
       },
       "facts": [
-        {"id": "b51", "claim_en": "Foreign nationals need a residence title to enter and stay in Germany, unless EU law or a regulation provides otherwise. The Blue Card EU is one type of residence title.", "quote_de": "Ausländer bedürfen für die Einreise und den Aufenthalt im Bundesgebiet eines Aufenthaltstitels, sofern nicht durch Recht der Europäischen Union oder durch Rechtsverordnung etwas anderes bestimmt ist", "source_url": "https://www.gesetze-im-internet.de/aufenthg_2004/__4.html", "source_title": "§ 4 AufenthG - Einzelnorm", "checked": "2026-12-02"},
-        {"id": "b52", "claim_en": "If you apply to extend your title, or for a different one, before it expires, the previous title counts as continuing until the authority decides. This does not apply to a Schengen visa (§6(1)).", "quote_de": "gilt der bisherige Aufenthaltstitel vom Zeitpunkt seines Ablaufs bis zur Entscheidung der Ausländerbehörde als fortbestehend. Dies gilt nicht für ein Visum nach § 6 Absatz 1.", "source_url": "https://www.gesetze-im-internet.de/aufenthg_2004/__81.html", "source_title": "§ 81 AufenthG - Einzelnorm", "checked": "2026-12-02"},
-        {"id": "b53", "claim_en": "The foreign national must be given a certificate on the effect of the application, called a Fiktionsbescheinigung.", "quote_de": "Dem Ausländer ist eine Bescheinigung über die Wirkung seiner Antragstellung (Fiktionsbescheinigung) auszustellen.", "source_url": "https://www.gesetze-im-internet.de/aufenthg_2004/__81.html", "source_title": "§ 81 AufenthG - Einzelnorm", "checked": "2026-12-02"},
-        {"id": "b54", "claim_en": "Berlin LEA: in proven emergencies it helps by sending a Fiktionsbescheinigung or giving a short-notice appointment.", "quote_de": "Im Notfall bieten wir durch Übersendung einer Fiktionsbescheinigung oder durch einen zeitnahen Termin Hilfe an.", "source_url": "https://www.berlin.de/einwanderung/termine/termin-vereinbaren/", "source_title": "Termin vereinbaren - Berlin.de", "checked": "2026-12-02"},
-        {"id": "b55", "claim_en": "Berlin LEA: a Schengen visa can generally not be converted into a residence permit, and booking an appointment does not extend a Schengen stay.", "quote_de": "Schengen-Visa können in der Regel nicht in eine Aufenthaltserlaubnis umgewandelt werden.", "source_url": "https://www.berlin.de/einwanderung/termine/termin-vereinbaren/", "source_title": "Termin vereinbaren - Berlin.de", "checked": "2026-12-02"},
-        {"id": "b56", "claim_en": "Berlin LEA: register your Berlin flat (at any Bürgeramt) before the appointment if possible.", "quote_de": "Melden Sie bitte möglichst vor dem Termin Ihre Berliner Wohnung an.", "source_url": "https://www.berlin.de/einwanderung/aufenthalt/befristet/", "source_title": "Aufenthaltserlaubnisse und Blaue Karte EU - Berlin.de", "checked": "2026-12-02"},
-        {"id": "b57", "claim_en": "Berlin LEA: if you could not register before the appointment, bring proof of your main residence in Berlin (tenancy agreement and the landlord's move-in confirmation).", "quote_de": "Falls Ihnen die Anmeldung der Wohnung vor dem Termin bei der Ausländerbehörde nicht möglich ist, bringen Sie bitte Nachweise über Ihren Hauptwohnsitz in Berlin mit", "source_url": "https://www.berlin.de/einwanderung/aufenthalt/befristet/", "source_title": "Aufenthaltserlaubnisse und Blaue Karte EU - Berlin.de", "checked": "2026-12-02"},
-        {"id": "b58", "claim_en": "Berlin LEA: if you will stay longer than your D-visa is valid, apply for the residence title within the visa's validity, ideally six to eight weeks before it expires.", "quote_de": "Dann beantragen Sie innerhalb der Gültigkeit Ihres Visums die Erteilung des Aufenthaltstitels. Dieser Antrag sollte sechs bis acht Wochen vor Ablauf des Visums gestellt werden.", "source_url": "https://www.berlin.de/einwanderung/termine/termin-vereinbaren/", "source_title": "Termin vereinbaren - Berlin.de", "checked": "2026-12-02"},
-        {"id": "b59", "claim_en": "Nationals of Australia, Israel, Japan, Canada, the Republic of Korea, New Zealand, the UK (as defined) and the USA may enter visa-free for longer stays and obtain the title in Germany. They must apply within 90 days of entry.", "quote_de": "Ein erforderlicher Aufenthaltstitel ist innerhalb von 90 Tagen nach der Einreise zu beantragen.", "source_url": "https://www.gesetze-im-internet.de/aufenthv/__41.html", "source_title": "§ 41 AufenthV - Einzelnorm", "checked": "2026-12-02"},
-        {"id": "b60", "claim_en": "Berlin: the online application ends with a PDF confirmation. It certifies that your current D-visa, residence permit or Blue Card stays valid in Germany beyond its expiry date. This does not apply to a Schengen C visa, or if the title had already expired on the day you applied.", "quote_de": "Damit wird bescheinigt, dass Ihr aktueller Aufenthaltstitel (nationales D-Visum, Aufenthaltserlaubnis oder Blaue Karte EU) über das bisherige Gültigkeitsdatum hinaus im Bundesgebiet weiter gültig bleibt.", "source_url": "https://service.berlin.de/dienstleistung/324659/", "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de", "checked": "2026-12-02"},
-        {"id": "b61", "claim_en": "Berlin: if the application is positively checked you get an appointment, and you must bring all required documents in original.", "quote_de": "Wenn Ihr Antrag positiv geprüft wurde, erhalten Sie einen Termin zur Vorsprache. Bringen Sie bitte zum Termin vor Ort alle erforderlichen Unterlagen im Original mit.", "source_url": "https://service.berlin.de/dienstleistung/324659/", "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de", "checked": "2026-12-02"},
-        {"id": "b62", "claim_en": "Berlin Blue Card requirement: you must have German statutory or comparable private health insurance; foreign insurance is generally not enough.", "quote_de": "Sie sind in Deutschland krankenversichert, entweder in der gesetzlichen Krankenversicherung oder in einer vergleichbaren privaten Krankenversicherung. Eine ausländische Krankenversicherung genügt grundsätzlich nicht.", "source_url": "https://service.berlin.de/dienstleistung/324659/", "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de", "checked": "2026-12-02"},
-        {"id": "b63", "claim_en": "Berlin proof of health insurance: for statutory insurance, a copy of the eGK (front and back) or a current confirmation; for private insurance, the insurer's certificate under §257(2a) SGB V.", "quote_de": "bei einer gesetzlichen Krankenversicherung: elektronische Gesundheitskarte (Kopie Vorder- und Rückseite) oder eine aktuelle Bestätigung der Krankenversicherung", "source_url": "https://service.berlin.de/dienstleistung/324659/", "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de", "checked": "2026-12-02"},
-        {"id": "b64", "claim_en": "Berlin proof of residence: a registration certificate, OR a tenancy agreement plus the landlord's move-in confirmation.", "quote_de": "Bescheinigung über die Anmeldung der Wohnung (Melde-Bestätigung) oder Mietvertrag und Einzugsbestätigung des Vermieters (Wohnungsgeber-Bestätigung)", "source_url": "https://service.berlin.de/dienstleistung/324659/", "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de", "checked": "2026-12-02"},
-        {"id": "b65", "claim_en": "Berlin: colour copies of the passport are required: always the data pages, and on a first application after entry also the entry stamp and entry visa.", "quote_de": "Passkopien (in Farbe)", "source_url": "https://service.berlin.de/dienstleistung/324659/", "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de", "checked": "2026-12-02"},
-        {"id": "b66", "claim_en": "Berlin Blue Card documents include: employment contract or job offer, university degree certificate, and the form 'Erklärung zum Beschäftigungsverhältnis' filled in and signed by the employer.", "quote_de": "Ihr Arbeitsvertrag oder Ihr Arbeitsplatz-Angebot", "source_url": "https://service.berlin.de/dienstleistung/324659/", "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de", "checked": "2026-12-02"},
-        {"id": "b67", "claim_en": "Berlin Blue Card documents include proof of the size and cost of your housing.", "quote_de": "Nachweise über Größe und Kosten des Wohnraums", "source_url": "https://service.berlin.de/dienstleistung/324659/", "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de", "checked": "2026-12-02"},
-        {"id": "b68", "claim_en": "Berlin fee: EUR 100 for the first issue of a Blue Card as an electronic card (eAT), or EUR 56 as a sticker. A digital passport photo at the on-site terminal costs EUR 6 extra. The study permit page lists the same amounts.", "quote_de": "100,00 Euro: bei erstmaliger Ausstellung der Blauen Karte als elektronischer Aufenthaltstitel", "source_url": "https://service.berlin.de/dienstleistung/324659/", "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de", "checked": "2026-12-02"},
-        {"id": "b69", "claim_en": "Berlin: you must pay the processing fee before you can submit the online application (credit card or PayPal).", "quote_de": "Bevor Sie den Antrag absenden können, müssen Sie die Bearbeitungsgebühr bezahlen.", "source_url": "https://service.berlin.de/dienstleistung/324659/", "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de", "checked": "2026-12-02"},
-        {"id": "b70", "claim_en": "Berlin: a sticker can be issued at the appointment; an electronic residence card (eAT) can be collected after 4 to 6 weeks.", "quote_de": "Bei Ausstellung als elektronischer Aufenthaltstitel (eAT) dauert es 4 bis 6 Wochen, bis dieser abgeholt werden kann.", "source_url": "https://service.berlin.de/dienstleistung/324659/", "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de", "checked": "2026-12-02"},
-        {"id": "b71", "claim_en": "Berlin: you must live in Berlin with your main residence; a second residence is not enough.", "quote_de": "Sie wohnen in Berlin. Ein Zweit-Wohnsitz in Berlin reicht nicht aus.", "source_url": "https://service.berlin.de/dienstleistung/324659/", "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de", "checked": "2026-12-02"},
-        {"id": "b72", "claim_en": "Berlin Blue Card 2026 minimum salary: EUR 4,225.00 gross a month (EUR 50,700 a year). The reduced threshold of EUR 3,827.85 a month applies to shortage occupations and recent graduates.", "quote_de": "Dann müssen Sie im Monat 4.225,00 Euro brutto oder mehr verdienen. Das sind 50.700,00 Euro im Jahr.", "source_url": "https://service.berlin.de/dienstleistung/324659/", "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de", "checked": "2026-12-02"},
-        {"id": "b73", "claim_en": "Berlin study permit: you need either enrolment or conditional admission to study.", "quote_de": "Für die Erteilung einer Aufenthaltserlaubnis muss entweder eine Immatrikulation oder eine bedingte Zulassung zum Studium vorliegen.", "source_url": "https://service.berlin.de/dienstleistung/305244/", "source_title": "Aufenthaltserlaubnis zum Studium beantragen - Dienstleistungen - Service Berlin - Berlin.de", "checked": "2026-12-02"},
-        {"id": "b74", "claim_en": "Berlin study permit: EUR 992 a month (EUR 11,904 a year) must be available in 2026, for example through a blocked account.", "quote_de": "Für einen Aufenthalt zum Studium muss monatlich ein Betrag von 992,00 Euro zur Verfügung stehen, also 11.904,00 Euro pro Jahr (aktueller Wert für das Jahr 2026).", "source_url": "https://service.berlin.de/dienstleistung/305244/", "source_title": "Aufenthaltserlaubnis zum Studium beantragen - Dienstleistungen - Service Berlin - Berlin.de", "checked": "2026-12-02"},
-        {"id": "b75", "claim_en": "Berlin LEA: EU and EEA citizens need no residence permit if they enjoy freedom of movement as workers, or as non-workers with sufficient means.", "quote_de": "Eine Aufenthaltserlaubnis wird nicht benötigt, wenn man als Erwerbstätiger oder als Nichterwerbstätiger mit ausreichenden Existenzmitteln Freizügigkeit genießt.", "source_url": "https://www.berlin.de/einwanderung/aufenthalt/freizuegigkeit-eu-ewr-schweiz/", "source_title": "Informationen für Staatsangehörige der Europäischen Union, der Staaten des Europäischen Wirtschaftsraums sowie der Schweiz - Berlin.de", "checked": "2026-12-02"},
-        {"id": "b76", "claim_en": "The Residence Act does not apply to foreign nationals whose status is governed by the EU Freedom of Movement Act (FreizügG/EU).", "quote_de": "Dieses Gesetz findet keine Anwendung auf Ausländer, 1. deren Rechtsstellung von dem Gesetz über die allgemeine Freizügigkeit von Unionsbürgern geregelt ist", "source_url": "https://www.gesetze-im-internet.de/aufenthg_2004/__1.html", "source_title": "§ 1 AufenthG - Einzelnorm", "checked": "2026-12-02"},
-        {"id": "b77", "claim_en": "EU citizens with freedom of movement and their family members have the right to enter and reside under the FreizügG/EU. Its rules also apply to EEA nationals (§12).", "quote_de": "Freizügigkeitsberechtigte Unionsbürger und ihre Familienangehörigen haben das Recht auf Einreise und Aufenthalt nach Maßgabe dieses Gesetzes.", "source_url": "https://www.gesetze-im-internet.de/freiz_gg_eu_2004/__2.html", "source_title": "§ 2 FreizügG/EU - Einzelnorm", "checked": "2026-12-02"},
-        {"id": "b78", "claim_en": "Berlin LEA: Swiss citizens and their family members receive an 'Aufenthaltserlaubnis-Schweiz' if they want to stay in Germany longer than three months.", "quote_de": "Schweizer Staatsangehörige und ihre Familienangehörigen erhalten eine Aufenthaltserlaubnis-Schweiz", "source_url": "https://www.berlin.de/einwanderung/aufenthalt/freizuegigkeit-eu-ewr-schweiz/", "source_title": "Informationen für Staatsangehörige der Europäischen Union, der Staaten des Europäischen Wirtschaftsraums sowie der Schweiz - Berlin.de", "checked": "2026-12-02"},
-        {"id": "b79", "claim_en": "Berlin LEA: people from outside the EU, Iceland, Liechtenstein and Norway who live in Berlin and stay longer than three months need a residence title.", "quote_de": "Sie kommen nicht aus der EU oder Island, Liechtenstein oder Norwegen? Dann benötigen Sie für den weiteren Aufenthalt einen Aufenthaltstitel.", "source_url": "https://www.berlin.de/einwanderung/aufenthalt/befristet/", "source_title": "Aufenthaltserlaubnisse und Blaue Karte EU - Berlin.de", "checked": "2026-12-02"},
-        {"id": "b80", "claim_en": "A title that may be obtained after entry must be applied for without delay after entry, or within the period set by regulation.", "quote_de": "ist unverzüglich nach der Einreise oder innerhalb der in der Rechtsverordnung bestimmten Frist zu beantragen", "source_url": "https://www.gesetze-im-internet.de/aufenthg_2004/__81.html", "source_title": "§ 81 AufenthG - Einzelnorm", "checked": "2026-12-02"},
-        {"id": "b81", "claim_en": "Holders of a national (D) visa or a residence permit can obtain or extend a residence title inside Germany.", "quote_de": "er ein nationales Visum (§ 6 Absatz 3 des Aufenthaltsgesetzes) oder eine Aufenthaltserlaubnis besitzt", "source_url": "https://www.gesetze-im-internet.de/aufenthv/__39.html", "source_title": "§ 39 AufenthV - Einzelnorm", "checked": "2026-12-02"},
-        {"id": "b82", "claim_en": "Berlin Blue Card / employment pages: online applications are possible at the earliest 4 months before the D-visa (or current Blue Card) expires.", "quote_de": "Die Antragstellung ist frühestens 4 Monate vor Ablauf des nationalen D-Visums oder der aktuellen Blauen Karte EU möglich.", "source_url": "https://service.berlin.de/dienstleistung/324659/", "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de", "checked": "2026-12-02"},
-        {"id": "b83", "claim_en": "The LEA overview page says holders of 12-month D-visas are issued another title at the earliest SIX weeks before the visa expires. The appointments FAQ says EIGHT weeks for the same case (see part-b.md, conflicts).", "quote_de": "Inhabern solcher längerfristiger D-Visa wird frühestens sechs Wochen vor Ablauf der Gültigkeit des Visums ein anderer Aufenthaltstitel (Aufenthaltserlaubnis, Blaue Karte EU) ausgestellt.", "source_url": "https://www.berlin.de/einwanderung/aufenthalt/befristet/", "source_title": "Aufenthaltserlaubnisse und Blaue Karte EU - Berlin.de", "checked": "2026-12-02"},
-        {"id": "b84", "claim_en": "If the application is filed late, deportation counts as suspended from the date of application until the decision; the stay is no longer 'allowed'.", "quote_de": "Wird der Antrag verspätet gestellt, gilt ab dem Zeitpunkt der Antragstellung bis zur Entscheidung der Ausländerbehörde die Abschiebung als ausgesetzt.", "source_url": "https://www.gesetze-im-internet.de/aufenthg_2004/__81.html", "source_title": "§ 81 AufenthG - Einzelnorm", "checked": "2026-12-02"}
+        {
+          "id": "b51",
+          "claim_en": "Foreign nationals need a residence title to enter and stay in Germany, unless EU law or a regulation provides otherwise. The Blue Card EU is one type of residence title.",
+          "quote_de": "Ausländer bedürfen für die Einreise und den Aufenthalt im Bundesgebiet eines Aufenthaltstitels, sofern nicht durch Recht der Europäischen Union oder durch Rechtsverordnung etwas anderes bestimmt ist",
+          "source_url": "https://www.gesetze-im-internet.de/aufenthg_2004/__4.html",
+          "source_title": "§ 4 AufenthG - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b52",
+          "claim_en": "If you apply to extend your title, or for a different one, before it expires, the previous title counts as continuing until the authority decides. This does not apply to a Schengen visa (§6(1)).",
+          "quote_de": "gilt der bisherige Aufenthaltstitel vom Zeitpunkt seines Ablaufs bis zur Entscheidung der Ausländerbehörde als fortbestehend. Dies gilt nicht für ein Visum nach § 6 Absatz 1.",
+          "source_url": "https://www.gesetze-im-internet.de/aufenthg_2004/__81.html",
+          "source_title": "§ 81 AufenthG - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b53",
+          "claim_en": "The foreign national must be given a certificate on the effect of the application, called a Fiktionsbescheinigung.",
+          "quote_de": "Dem Ausländer ist eine Bescheinigung über die Wirkung seiner Antragstellung (Fiktionsbescheinigung) auszustellen.",
+          "source_url": "https://www.gesetze-im-internet.de/aufenthg_2004/__81.html",
+          "source_title": "§ 81 AufenthG - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b54",
+          "claim_en": "Berlin LEA: in proven emergencies it helps by sending a Fiktionsbescheinigung or giving a short-notice appointment.",
+          "quote_de": "Im Notfall bieten wir durch Übersendung einer Fiktionsbescheinigung oder durch einen zeitnahen Termin Hilfe an.",
+          "source_url": "https://www.berlin.de/einwanderung/termine/termin-vereinbaren/",
+          "source_title": "Termin vereinbaren - Berlin.de",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b55",
+          "claim_en": "Berlin LEA: a Schengen visa can generally not be converted into a residence permit, and booking an appointment does not extend a Schengen stay.",
+          "quote_de": "Schengen-Visa können in der Regel nicht in eine Aufenthaltserlaubnis umgewandelt werden.",
+          "source_url": "https://www.berlin.de/einwanderung/termine/termin-vereinbaren/",
+          "source_title": "Termin vereinbaren - Berlin.de",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b56",
+          "claim_en": "Berlin LEA: register your Berlin flat (at any Bürgeramt) before the appointment if possible.",
+          "quote_de": "Melden Sie bitte möglichst vor dem Termin Ihre Berliner Wohnung an.",
+          "source_url": "https://www.berlin.de/einwanderung/aufenthalt/befristet/",
+          "source_title": "Aufenthaltserlaubnisse und Blaue Karte EU - Berlin.de",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b57",
+          "claim_en": "Berlin LEA: if you could not register before the appointment, bring proof of your main residence in Berlin (tenancy agreement and the landlord's move-in confirmation).",
+          "quote_de": "Falls Ihnen die Anmeldung der Wohnung vor dem Termin bei der Ausländerbehörde nicht möglich ist, bringen Sie bitte Nachweise über Ihren Hauptwohnsitz in Berlin mit",
+          "source_url": "https://www.berlin.de/einwanderung/aufenthalt/befristet/",
+          "source_title": "Aufenthaltserlaubnisse und Blaue Karte EU - Berlin.de",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b58",
+          "claim_en": "Berlin LEA: if you will stay longer than your D-visa is valid, apply for the residence title within the visa's validity, ideally six to eight weeks before it expires.",
+          "quote_de": "Dann beantragen Sie innerhalb der Gültigkeit Ihres Visums die Erteilung des Aufenthaltstitels. Dieser Antrag sollte sechs bis acht Wochen vor Ablauf des Visums gestellt werden.",
+          "source_url": "https://www.berlin.de/einwanderung/termine/termin-vereinbaren/",
+          "source_title": "Termin vereinbaren - Berlin.de",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b59",
+          "claim_en": "Nationals of Australia, Israel, Japan, Canada, the Republic of Korea, New Zealand, the UK (as defined) and the USA may enter visa-free for longer stays and obtain the title in Germany. They must apply within 90 days of entry.",
+          "quote_de": "Ein erforderlicher Aufenthaltstitel ist innerhalb von 90 Tagen nach der Einreise zu beantragen.",
+          "source_url": "https://www.gesetze-im-internet.de/aufenthv/__41.html",
+          "source_title": "§ 41 AufenthV - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b60",
+          "claim_en": "Berlin: the online application ends with a PDF confirmation. It certifies that your current D-visa, residence permit or Blue Card stays valid in Germany beyond its expiry date. This does not apply to a Schengen C visa, or if the title had already expired on the day you applied.",
+          "quote_de": "Damit wird bescheinigt, dass Ihr aktueller Aufenthaltstitel (nationales D-Visum, Aufenthaltserlaubnis oder Blaue Karte EU) über das bisherige Gültigkeitsdatum hinaus im Bundesgebiet weiter gültig bleibt.",
+          "source_url": "https://service.berlin.de/dienstleistung/324659/",
+          "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b61",
+          "claim_en": "Berlin: if the application is positively checked you get an appointment, and you must bring all required documents in original.",
+          "quote_de": "Wenn Ihr Antrag positiv geprüft wurde, erhalten Sie einen Termin zur Vorsprache. Bringen Sie bitte zum Termin vor Ort alle erforderlichen Unterlagen im Original mit.",
+          "source_url": "https://service.berlin.de/dienstleistung/324659/",
+          "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b62",
+          "claim_en": "Berlin Blue Card requirement: you must have German statutory or comparable private health insurance; foreign insurance is generally not enough.",
+          "quote_de": "Sie sind in Deutschland krankenversichert, entweder in der gesetzlichen Krankenversicherung oder in einer vergleichbaren privaten Krankenversicherung. Eine ausländische Krankenversicherung genügt grundsätzlich nicht.",
+          "source_url": "https://service.berlin.de/dienstleistung/324659/",
+          "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b63",
+          "claim_en": "Berlin proof of health insurance: for statutory insurance, a copy of the eGK (front and back) or a current confirmation; for private insurance, the insurer's certificate under §257(2a) SGB V.",
+          "quote_de": "bei einer gesetzlichen Krankenversicherung: elektronische Gesundheitskarte (Kopie Vorder- und Rückseite) oder eine aktuelle Bestätigung der Krankenversicherung",
+          "source_url": "https://service.berlin.de/dienstleistung/324659/",
+          "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b64",
+          "claim_en": "Berlin proof of residence: a registration certificate, OR a tenancy agreement plus the landlord's move-in confirmation.",
+          "quote_de": "Bescheinigung über die Anmeldung der Wohnung (Melde-Bestätigung) oder Mietvertrag und Einzugsbestätigung des Vermieters (Wohnungsgeber-Bestätigung)",
+          "source_url": "https://service.berlin.de/dienstleistung/324659/",
+          "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b65",
+          "claim_en": "Berlin: colour copies of the passport are required: always the data pages, and on a first application after entry also the entry stamp and entry visa.",
+          "quote_de": "Passkopien (in Farbe)",
+          "source_url": "https://service.berlin.de/dienstleistung/324659/",
+          "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b66",
+          "claim_en": "Berlin Blue Card documents include: employment contract or job offer, university degree certificate, and the form 'Erklärung zum Beschäftigungsverhältnis' filled in and signed by the employer.",
+          "quote_de": "Ihr Arbeitsvertrag oder Ihr Arbeitsplatz-Angebot",
+          "source_url": "https://service.berlin.de/dienstleistung/324659/",
+          "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b67",
+          "claim_en": "Berlin Blue Card documents include proof of the size and cost of your housing.",
+          "quote_de": "Nachweise über Größe und Kosten des Wohnraums",
+          "source_url": "https://service.berlin.de/dienstleistung/324659/",
+          "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b68",
+          "claim_en": "Berlin fee: EUR 100 for the first issue of a Blue Card as an electronic card (eAT), or EUR 56 as a sticker. A digital passport photo at the on-site terminal costs EUR 6 extra. The study permit page lists the same amounts.",
+          "quote_de": "100,00 Euro: bei erstmaliger Ausstellung der Blauen Karte als elektronischer Aufenthaltstitel",
+          "source_url": "https://service.berlin.de/dienstleistung/324659/",
+          "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b69",
+          "claim_en": "Berlin: you must pay the processing fee before you can submit the online application (credit card or PayPal).",
+          "quote_de": "Bevor Sie den Antrag absenden können, müssen Sie die Bearbeitungsgebühr bezahlen.",
+          "source_url": "https://service.berlin.de/dienstleistung/324659/",
+          "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b70",
+          "claim_en": "Berlin: a sticker can be issued at the appointment; an electronic residence card (eAT) can be collected after 4 to 6 weeks.",
+          "quote_de": "Bei Ausstellung als elektronischer Aufenthaltstitel (eAT) dauert es 4 bis 6 Wochen, bis dieser abgeholt werden kann.",
+          "source_url": "https://service.berlin.de/dienstleistung/324659/",
+          "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b71",
+          "claim_en": "Berlin: you must live in Berlin with your main residence; a second residence is not enough.",
+          "quote_de": "Sie wohnen in Berlin. Ein Zweit-Wohnsitz in Berlin reicht nicht aus.",
+          "source_url": "https://service.berlin.de/dienstleistung/324659/",
+          "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b72",
+          "claim_en": "Berlin Blue Card 2026 minimum salary: EUR 4,225.00 gross a month (EUR 50,700 a year). The reduced threshold of EUR 3,827.85 a month applies to shortage occupations and recent graduates.",
+          "quote_de": "Dann müssen Sie im Monat 4.225,00 Euro brutto oder mehr verdienen. Das sind 50.700,00 Euro im Jahr.",
+          "source_url": "https://service.berlin.de/dienstleistung/324659/",
+          "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b73",
+          "claim_en": "Berlin study permit: you need either enrolment or conditional admission to study.",
+          "quote_de": "Für die Erteilung einer Aufenthaltserlaubnis muss entweder eine Immatrikulation oder eine bedingte Zulassung zum Studium vorliegen.",
+          "source_url": "https://service.berlin.de/dienstleistung/305244/",
+          "source_title": "Aufenthaltserlaubnis zum Studium beantragen - Dienstleistungen - Service Berlin - Berlin.de",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b74",
+          "claim_en": "Berlin study permit: EUR 992 a month (EUR 11,904 a year) must be available in 2026, for example through a blocked account.",
+          "quote_de": "Für einen Aufenthalt zum Studium muss monatlich ein Betrag von 992,00 Euro zur Verfügung stehen, also 11.904,00 Euro pro Jahr (aktueller Wert für das Jahr 2026).",
+          "source_url": "https://service.berlin.de/dienstleistung/305244/",
+          "source_title": "Aufenthaltserlaubnis zum Studium beantragen - Dienstleistungen - Service Berlin - Berlin.de",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b75",
+          "claim_en": "Berlin LEA: EU and EEA citizens need no residence permit if they enjoy freedom of movement as workers, or as non-workers with sufficient means.",
+          "quote_de": "Eine Aufenthaltserlaubnis wird nicht benötigt, wenn man als Erwerbstätiger oder als Nichterwerbstätiger mit ausreichenden Existenzmitteln Freizügigkeit genießt.",
+          "source_url": "https://www.berlin.de/einwanderung/aufenthalt/freizuegigkeit-eu-ewr-schweiz/",
+          "source_title": "Informationen für Staatsangehörige der Europäischen Union, der Staaten des Europäischen Wirtschaftsraums sowie der Schweiz - Berlin.de",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b76",
+          "claim_en": "The Residence Act does not apply to foreign nationals whose status is governed by the EU Freedom of Movement Act (FreizügG/EU).",
+          "quote_de": "Dieses Gesetz findet keine Anwendung auf Ausländer, 1. deren Rechtsstellung von dem Gesetz über die allgemeine Freizügigkeit von Unionsbürgern geregelt ist",
+          "source_url": "https://www.gesetze-im-internet.de/aufenthg_2004/__1.html",
+          "source_title": "§ 1 AufenthG - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b77",
+          "claim_en": "EU citizens with freedom of movement and their family members have the right to enter and reside under the FreizügG/EU. Its rules also apply to EEA nationals (§12).",
+          "quote_de": "Freizügigkeitsberechtigte Unionsbürger und ihre Familienangehörigen haben das Recht auf Einreise und Aufenthalt nach Maßgabe dieses Gesetzes.",
+          "source_url": "https://www.gesetze-im-internet.de/freiz_gg_eu_2004/__2.html",
+          "source_title": "§ 2 FreizügG/EU - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b78",
+          "claim_en": "Berlin LEA: Swiss citizens and their family members receive an 'Aufenthaltserlaubnis-Schweiz' if they want to stay in Germany longer than three months.",
+          "quote_de": "Schweizer Staatsangehörige und ihre Familienangehörigen erhalten eine Aufenthaltserlaubnis-Schweiz",
+          "source_url": "https://www.berlin.de/einwanderung/aufenthalt/freizuegigkeit-eu-ewr-schweiz/",
+          "source_title": "Informationen für Staatsangehörige der Europäischen Union, der Staaten des Europäischen Wirtschaftsraums sowie der Schweiz - Berlin.de",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b79",
+          "claim_en": "Berlin LEA: people from outside the EU, Iceland, Liechtenstein and Norway who live in Berlin and stay longer than three months need a residence title.",
+          "quote_de": "Sie kommen nicht aus der EU oder Island, Liechtenstein oder Norwegen? Dann benötigen Sie für den weiteren Aufenthalt einen Aufenthaltstitel.",
+          "source_url": "https://www.berlin.de/einwanderung/aufenthalt/befristet/",
+          "source_title": "Aufenthaltserlaubnisse und Blaue Karte EU - Berlin.de",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b80",
+          "claim_en": "A title that may be obtained after entry must be applied for without delay after entry, or within the period set by regulation.",
+          "quote_de": "ist unverzüglich nach der Einreise oder innerhalb der in der Rechtsverordnung bestimmten Frist zu beantragen",
+          "source_url": "https://www.gesetze-im-internet.de/aufenthg_2004/__81.html",
+          "source_title": "§ 81 AufenthG - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b81",
+          "claim_en": "Holders of a national (D) visa or a residence permit can obtain or extend a residence title inside Germany.",
+          "quote_de": "er ein nationales Visum (§ 6 Absatz 3 des Aufenthaltsgesetzes) oder eine Aufenthaltserlaubnis besitzt",
+          "source_url": "https://www.gesetze-im-internet.de/aufenthv/__39.html",
+          "source_title": "§ 39 AufenthV - Einzelnorm",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b82",
+          "claim_en": "Berlin Blue Card / employment pages: online applications are possible at the earliest 4 months before the D-visa (or current Blue Card) expires.",
+          "quote_de": "Die Antragstellung ist frühestens 4 Monate vor Ablauf des nationalen D-Visums oder der aktuellen Blauen Karte EU möglich.",
+          "source_url": "https://service.berlin.de/dienstleistung/324659/",
+          "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b83",
+          "claim_en": "The LEA overview page says holders of 12-month D-visas are issued another title at the earliest SIX weeks before the visa expires. The appointments FAQ says EIGHT weeks for the same case (see part-b.md, conflicts).",
+          "quote_de": "Inhabern solcher längerfristiger D-Visa wird frühestens sechs Wochen vor Ablauf der Gültigkeit des Visums ein anderer Aufenthaltstitel (Aufenthaltserlaubnis, Blaue Karte EU) ausgestellt.",
+          "source_url": "https://www.berlin.de/einwanderung/aufenthalt/befristet/",
+          "source_title": "Aufenthaltserlaubnisse und Blaue Karte EU - Berlin.de",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "b84",
+          "claim_en": "If the application is filed late, deportation counts as suspended from the date of application until the decision; the stay is no longer 'allowed'.",
+          "quote_de": "Wird der Antrag verspätet gestellt, gilt ab dem Zeitpunkt der Antragstellung bis zur Entscheidung der Ausländerbehörde die Abschiebung als ausgesetzt.",
+          "source_url": "https://www.gesetze-im-internet.de/aufenthg_2004/__81.html",
+          "source_title": "§ 81 AufenthG - Einzelnorm",
+          "checked": "2026-12-02"
+        }
       ]
     }
   ],
   "unverified": [
-    {"claim": "Opening a bank account lets your employer pay your salary and your landlord collect rent.", "why": "No official source checked today says so. GewO §107(1) (fact b50) only requires wages to be paid in euros, not into an account. make-it-in-germany.com, which likely covers this, returned a bot-protection page (Radware) to every fetch, so no text was used. Present it as practical advice, not a legal rule, or re-check with a browser."},
-    {"claim": "Any make-it-in-germany.com process facts (health insurance, bank account pages).", "why": "Both fetches returned a 'Radware Page' bot-protection challenge (HTTP 200, no content). Treated as unread."},
-    {"claim": "A biometric passport photo must be brought to the Berlin LEA.", "why": "The Berlin Blue Card and study permit pages checked do not list a photo among the required documents. They list an extra EUR 6 fee for a digital passport photo taken at the self-service terminal on site (fact b68). Whether you may bring your own photo is not stated on the pages checked."},
-    {"claim": "Statutory health insurance contribution rates (general rate, average additional contribution) for 2026.", "why": "Not fetched in this pass; the BMG Versicherungspflichtgrenze URL tried (/versicherungspflichtgrenze.html) returned 404."},
-    {"claim": "How EU citizens' home-country health insurance (EHIC / S1) counts against the German insurance duty.", "why": "Not checked against an official page today. Only VVG §193 and SGB V were read."},
-    {"claim": "Whether banks in practice ask for a Meldebescheinigung.", "why": "The law (GwG §11(4)) requires a home address, and BaFin says a residence under registration law is not required (fact b39). No official source checked documents that banks routinely ask for registration proof. Anecdotal practice is not citable, so this conflict cannot be quantified."},
-    {"claim": "The final 2027 Versicherungspflichtgrenze.", "why": "BMAS shows the cabinet draft (EUR 84,150 a year) but lists the final regulation as 'not yet published', pending Bundesrat approval (fact b24). Re-check after publication in the Bundesgesetzblatt."},
-    {"claim": "The BaFin English Basiskonto page.", "why": "The old URL /EN/Verbraucher/Bank/Produkte/Basiskonto/basiskonto_node_en.html returned 404; only the German page was used."}
+    {
+      "claim": "Opening a bank account lets your employer pay your salary and your landlord collect rent.",
+      "why": "No official source checked today says so. GewO §107(1) (fact b50) only requires wages to be paid in euros, not into an account. make-it-in-germany.com, which likely covers this, returned a bot-protection page (Radware) to every fetch, so no text was used. Present it as practical advice, not a legal rule, or re-check with a browser."
+    },
+    {
+      "claim": "Any make-it-in-germany.com process facts (health insurance, bank account pages).",
+      "why": "Both fetches returned a 'Radware Page' bot-protection challenge (HTTP 200, no content). Treated as unread."
+    },
+    {
+      "claim": "A biometric passport photo must be brought to the Berlin LEA.",
+      "why": "The Berlin Blue Card and study permit pages checked do not list a photo among the required documents. They list an extra EUR 6 fee for a digital passport photo taken at the self-service terminal on site (fact b68). Whether you may bring your own photo is not stated on the pages checked."
+    },
+    {
+      "claim": "Statutory health insurance contribution rates (general rate, average additional contribution) for 2026.",
+      "why": "Not fetched in this pass; the BMG Versicherungspflichtgrenze URL tried (/versicherungspflichtgrenze.html) returned 404."
+    },
+    {
+      "claim": "How EU citizens' home-country health insurance (EHIC / S1) counts against the German insurance duty.",
+      "why": "Not checked against an official page today. Only VVG §193 and SGB V were read."
+    },
+    {
+      "claim": "Whether banks in practice ask for a Meldebescheinigung.",
+      "why": "The law (GwG §11(4)) requires a home address, and BaFin says a residence under registration law is not required (fact b39). No official source checked documents that banks routinely ask for registration proof. Anecdotal practice is not citable, so this conflict cannot be quantified."
+    },
+    {
+      "claim": "The final 2027 Versicherungspflichtgrenze.",
+      "why": "BMAS shows the cabinet draft (EUR 84,150 a year) but lists the final regulation as 'not yet published', pending Bundesrat approval (fact b24). Re-check after publication in the Bundesgesetzblatt."
+    },
+    {
+      "claim": "The BaFin English Basiskonto page.",
+      "why": "The old URL /EN/Verbraucher/Bank/Produkte/Basiskonto/basiskonto_node_en.html returned 404; only the German page was used."
+    }
   ]
 }

@@ -162,13 +162,13 @@
           "fact": "b72"
         },
         {
-          "en": "Study permit: EUR 992 a month must be available in 2026, for example in a blocked account.",
+          "en": "Study permit: EUR 992 a month must be available, the amount set for 2026 and again for 2027, for example in a blocked account.",
           "who": {
             "activities": [
               "student"
             ]
           },
-          "fact": "b74"
+          "fact": "c8"
         },
         {
           "en": "A Schengen (C) visa can generally not be turned into a residence permit.",
@@ -239,6 +239,7 @@
         "b73",
         "b74",
         "b72",
+        "c8",
         "b55",
         "b59",
         "b58",
@@ -430,6 +431,14 @@
       "quote_de": "Schweizer Staatsangehörige und ihre Familienangehörigen erhalten eine Aufenthaltserlaubnis-Schweiz",
       "source_url": "https://www.berlin.de/einwanderung/aufenthalt/freizuegigkeit-eu-ewr-schweiz/",
       "source_title": "Informationen für Staatsangehörige der Europäischen Union, der Staaten des Europäischen Wirtschaftsraums sowie der Schweiz - Berlin.de",
+      "checked": "2026-12-02"
+    },
+    "c8": {
+      "id": "c8",
+      "claim_en": "For 2027 the Federal Ministry of the Interior announced the funds that must be available for residence permits under §§ 16b, 16c, 16e and 16f AufenthG (the study permit is § 16b) as EUR 992 a month, the same as in 2026.",
+      "quote_de": "bei Aufenthaltserlaubnissen nach den §§ 16b, 16c, 16e und 16f AufenthG, […] ergibt sich gemäß § 13 Absatz 1 Nummer 2 und § 13a Absatz 1 BAföG ein Betrag für den monatlichen Bedarf in Höhe von 992 Euro.",
+      "source_url": "https://www.bundesanzeiger.de/pub/publication/rcu95YOitFNtByLRPOj/content/rcu95YOitFNtByLRPOj/BAnz%20AT%2031.08.2026%20B1.pdf?inline",
+      "source_title": "Bundesministerium des Innern: Bekanntmachung zu § 2 Absatz 3 des Aufenthaltsgesetzes über den Mindestbetrag zur Sicherung des Lebensunterhalts vom 19. August 2026, BAnz AT 31.08.2026 B1 (PDF)",
       "checked": "2026-12-02"
     }
   }

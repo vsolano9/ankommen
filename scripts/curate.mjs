@@ -25,7 +25,7 @@ function loadResearch() {
   const facts = new Map();
   const unverified = [];
   const checked = [];
-  for (const name of ["part-a.json", "part-b.json"]) {
+  for (const name of ["part-a.json", "part-b.json", "part-c.json"]) {
     const path = join(RESEARCH, name);
     if (!existsSync(path)) {
       console.warn(`warning: ${name} is missing; its steps are left out`);
@@ -34,7 +34,18 @@ function loadResearch() {
     const part = JSON.parse(readFileSync(path, "utf8"));
     checked.push(part.checked);
     unverified.push(...(part.unverified || []));
-    for (const step of part.steps) {
+    // Part C holds dated updates and other single facts, not steps.
+    const loose = [
+      ...(part.updates || []).flatMap((update) => [update.fact, ...(update.supporting_facts || [])]),
+      ...(part.arrivals ? [part.arrivals.fact] : []),
+    ].filter(Boolean);
+    for (const fact of loose) {
+      if (facts.has(fact.id)) {
+        throw new Error(`Duplicate fact id ${fact.id}`);
+      }
+      facts.set(fact.id, fact);
+    }
+    for (const step of part.steps || []) {
       steps.set(step.id, step);
       for (const fact of step.facts) {
         if (facts.has(fact.id)) {

@@ -105,3 +105,10 @@ test("every built network passes the skill's build check", () => {
   assert.equal(run.status, 0, run.stdout + run.stderr);
   assert.doesNotMatch(run.stdout, /WARNING|ERROR/);
 });
+
+test("the desk's arrivals figure links a source fetched with HTTP 200 during research", () => {
+  const html = readFileSync(join(ROOT, "src", "desk", "index.html"), "utf8");
+  const links = [...html.matchAll(/href="(https:\/\/www\.destatis\.de[^"]+)"/g)].map((m) => m[1]);
+  assert.equal(links.length, 1);
+  assert.equal(FETCHED.get(links[0]), "200", links[0]);
+});

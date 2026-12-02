@@ -12,7 +12,12 @@ update the data with citations, and redeploy before the judging week.
 | Funds needed for a student residence permit | Permit guide note (fact b74) | EUR 992 a month | berlin.de/einwanderung (study permit page) |
 | Rundfunkbeitrag | Desk plan, broadcasting fee (fact r1) | EUR 18.36 a month | rundfunkbeitrag.de |
 
-`data/research/part-c.json` holds what was known on 2026-12-02 (final, planned or unknown).
+`data/research/part-c.json` holds what was known on 2026-12-02:
+
+- Versicherungspflichtgrenze 2027: EUR 84,150 a year, approved by the Bundesrat on 20 November 2026 (facts c1–c3), not yet in the Bundesgesetzblatt. The insurance guide already shows it. Check that it was promulgated.
+- Blue Card 2027: not yet published. The BMI must publish it by 31 December 2026 (§ 18g(7) AufenthG, fact c4). Add the official values; do not use a derived figure.
+- Student funds 2027: EUR 992 a month, final (fact c8). Already shown.
+- Rundfunkbeitrag 2027: EUR 18.36 still applies. The KEF recommends EUR 18.64, but that was not enacted on 2 December (facts c10–c12). Check whether anything changed.
 
 ## Steps
 

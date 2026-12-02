@@ -576,6 +576,26 @@
     {
       "claim": "The BaFin English Basiskonto page.",
       "why": "The old URL /EN/Verbraucher/Bank/Produkte/Basiskonto/basiskonto_node_en.html returned 404; only the German page was used."
+    },
+    {
+      "claim": "The Sozialversicherungsrechengrößen-Verordnung 2027 (Versicherungspflichtgrenze EUR 84,150) is published in the Bundesgesetzblatt.",
+      "why": "Not yet promulgated on 2 Dec 2026: the recht.bund.de search showed only the 2024-2026 regulations and the newest BGBl. I issues (to Nr. 364 of 2 Dec 2026) do not include it. Bundesrat consent (20 Nov 2026) is verified (c1, c3). Re-check before 1 Jan 2027."
+    },
+    {
+      "claim": "Official EU Blue Card minimum salaries for 2027 (general and reduced).",
+      "why": "The BMI notice for 2027 was not in the Bundesanzeiger on 2 Dec 2026 (newest: BAnz AT 18.12.2025 B3 for 2026); it is due by 31 Dec 2026 (c4). The figures EUR 4,425.00 / EUR 4,009.05 a month are derived from § 18g and the 2027 ceiling, not published by an authority."
+    },
+    {
+      "claim": "The Rundfunkbeitrag amount from 1 January 2027.",
+      "why": "No enacted change was found (Beitragsservice, KEF, Rundfunkkommission, Federal Constitutional Court press releases), but the 16 state parliaments' ratification records were not checked and the Constitutional Court has not ruled on 'Rundfunkfinanzierung II'. The KEF's EUR 18.64 is a recommendation only (c11)."
+    },
+    {
+      "claim": "make-it-in-germany.com Blue Card page (https://www.make-it-in-germany.com/de/visum-aufenthalt/arten/blaue-karte-eu).",
+      "why": "Returned a 'Radware Page' bot challenge (HTTP 200, 97 characters of text); treated as unread."
+    },
+    {
+      "claim": "BAMF page on the EU Blue Card.",
+      "why": "The URL tried (bamf.de/.../BlaueKarteEU/blauekarteeu-node.html) returned HTTP 404; no BAMF text was used."
     }
   ]
 }

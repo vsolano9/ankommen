@@ -318,3 +318,5 @@ code { font-family: var(--mono); font-size: 0.9em; overflow-wrap: anywhere; }
 .builder-facts dd { margin: 0; overflow-wrap: anywhere; }
 .builders pre { background: var(--ink); color: #f7f5ee; padding: var(--space-4); border-radius: var(--radius); overflow-x: auto; font: 500 14px/1.6 var(--mono); }
 @media (max-width: 620px) { .builder-facts { grid-template-columns: 1fr; } .builder-facts dd { margin-bottom: var(--space-2); } }
+
+.stat { font: 600 16px/1.4 var(--sans); margin: 0 0 var(--space-3); color: var(--ink); }
