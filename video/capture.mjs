@@ -29,7 +29,7 @@ if (!key) throw new Error("DEEPSEEK_API_KEY is not set");
 const marks = {};
 const frames = [];
 const mark = (name) => { marks[name] = Date.now() / 1000; console.log("mark", name); };
-const browser = await chromium.launch({ executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe", headless: true, args: ["--lang=en-GB"] });
+const browser = await chromium.launch({ executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe", headless: true, args: ["--lang=de-DE"] });
 // A 1920x1080 view with the page zoomed 1.25x: the layout of a 1536-wide window, with
 // text sharp at 1080p (the screencast ignores deviceScaleFactor).
 const context = await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1, locale: "en-GB", timezoneId: "Europe/Berlin" });
@@ -123,7 +123,8 @@ mark("app");
 
 mark("typing");
 await page.click("#ns-input");
-await page.keyboard.type("I'm a nurse from the Philippines. I move into my flat in Berlin on 1 February 2027 and start at the hospital on 15 February. My visa ends 30 April. What do I do first?", { delay: 28 });
+await scrollTo("#situation-heading", 12, 500);
+await page.keyboard.type("I'm a nurse from the Philippines. I move into my flat in Berlin on 1 February 2027 and start at the hospital on 15 February. My visa ends 30 April. What do I do first, and what do I bring?", { delay: 28 });
 await page.waitForTimeout(400);
 mark("sent");
 await page.click("#ns-send");
@@ -133,7 +134,9 @@ await finishTurn(() => mark("card"));
 mark("answered");
 await page.waitForTimeout(2500);
 await scrollTo("#plan-heading", 12, 1600);
-await page.waitForTimeout(4200);
+await page.waitForTimeout(2200);
+await page.click("#calendar");
+await page.waitForTimeout(2200);
 await scrollTo("#requests-heading", 12, 1400);
 await page.waitForTimeout(3800);
 mark("outbox_end");

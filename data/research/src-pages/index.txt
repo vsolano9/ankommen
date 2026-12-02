@@ -220,3 +220,10 @@ c-arr-destatis-wanderungen.html	200	https://www.destatis.de/DE/Themen/Gesellscha
 c-arr-destatis-pd26-184.html	200	https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/06/PD26_184_12411.html	2026-12-02T13:48:45Z	3b9418edcda6cbe72d8898a8a83acc9694a26a22f4a26edb6c0c3c7e1b4390e3
 c-arr-destatis-tab-02.html	200	https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Wanderungen/Tabellen/wanderungen-zwischen-deutschland-und-dem-ausland-jahr-02.html	2026-12-02T13:48:56Z	d0b1d19cbf73829e4315b921249a9c7caa2e55271ff10a680add94e16f77e660
 c-vpg-bmg-suche.html	200	https://www.bundesgesundheitsministerium.de/suche?tx_solr%5Bq%5D=Versicherungspflichtgrenze%202027	2026-12-02T13:49:38Z	8fc8cdee453874fb5e71981a5a32f4b6f6ad014b68b10e76c82c71e14eac8d6f
+c-rb-rk-suche-8maestv.html	200	https://rundfunkkommission.rlp.de/suche?tx_solr%5Bq%5D=Achter%20Medien%C3%A4nderungsstaatsvertrag	2026-12-02T14:10:45Z	9460c537b12c5180d764c7b6a1d9a067095d8505fb27dd5f44f0356e33f6dc64
+c-rb-rk-suche-beitrag.html	200	https://rundfunkkommission.rlp.de/suche?tx_solr%5Bq%5D=Rundfunkbeitrag	2026-12-02T14:10:45Z	da9ea4b2ccb897b31fcccf29508a9ed9fcf8e086d9de354f5104a5bb13b5cbaa
+c-rb-bayern-rfinstv-head.html	200	https://www.gesetze-bayern.de/Content/Document/RFinStV	2026-12-02T14:10:55Z	a89067660d13db2883d98177e0fcbae37df2c8fa0ae97fc1c7caf180d30e691a
+c-rb-rlp-suche-8maestv.html	200	https://www.rlp.de/suche?tx_solr%5Bq%5D=Achter%20Medien%C3%A4nderungsstaatsvertrag	2026-12-02T14:11:06Z	4fa7f6d03fa579d2af6e81d271b277bf3195a4175da8207af184b37a4c1539b4
+c-rb-rlp-suche-beitrag.html	200	https://www.rlp.de/suche?tx_solr%5Bq%5D=Rundfunkbeitrag%202027	2026-12-02T14:11:07Z	9a17c20b4a986a78f0576a09a47919b2ff91b5eb1fcda44bf3c2c98e18229c44
+c-rb-rlp-kef25.html	000	https://www.rlp.dehttp://www.rlp.de/service/pressemitteilungen/detail/ministerpraesident-alexander-schweitzer-nimmt-25-kef-bericht-entgegen	2026-12-02T14:11:18Z	
+c-rb-rlp-kef25.html	200	https://www.rlp.de/service/pressemitteilungen/detail/ministerpraesident-alexander-schweitzer-nimmt-25-kef-bericht-entgegen	2026-12-02T14:11:23Z	6d26070592fe77f12ba4dd06d622d2ac3c951ad84d07696ce6bed75795082cf9
