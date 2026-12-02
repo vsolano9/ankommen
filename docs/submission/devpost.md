@@ -6,7 +6,7 @@ Status: draft for Victor. Fill in the two [placeholders], check the links, then 
 - **Tagline (one line):** Your first weeks in Germany in the right order: an arrival desk that asks each office's agent site what you need, without sending your personal details.
 - **Site URL:** https://ankommen-desk.pages.dev/
 - **Video (YouTube, under 2 minutes, Victor narrating):** [YouTube link]
-- **Repository:** [GitHub link, once published]
+- **Repository:** https://github.com/vsolano9/ankommen
 - **Built with:** JavaScript, HTML, CSS, Neuro SAN HOCON, the agentic-web browser runtime, Cloudflare Pages, MCP-style site actions, Playwright
 
 ## Inspiration
