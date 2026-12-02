@@ -5,6 +5,7 @@
 //   node tests/e2e/screens.mjs [--out <dir>] [--target local|prod]
 
 import { chromium } from "playwright-core";
+import { applyPagesHeaders } from "./pages-headers.mjs";
 import { mkdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -21,11 +22,21 @@ const browser = await chromium.launch({ executablePath: "C:/Program Files/Google
 const problems = [];
 for (const [label, viewport] of [["desktop", { width: 1366, height: 900 }], ["phone", { width: 390, height: 844 }]]) {
   const context = await browser.newContext({ viewport, deviceScaleFactor: 1, locale: "en-GB", timezoneId: "Europe/Berlin" });
+  if (TARGET === "local") {
+    await applyPagesHeaders(context, ROOT, config);
+  }
   for (const [id, site] of Object.entries(config.sites)) {
     const page = await context.newPage();
     page.on("pageerror", (error) => problems.push(`${label} ${id}: ${error}`));
+    page.on("console", (message) => {
+      if (/Content Security Policy|Trusted ?Type/i.test(message.text())) problems.push(`${label} ${id}: ${message.text().slice(0, 200)}`);
+    });
     await page.goto(`${site[TARGET]}/`);
     await page.waitForTimeout(1500);
+    const status = await page.locator("#assistant-status").innerText();
+    if (/could not load/.test(status)) {
+      problems.push(`${label} ${id}: assistant could not load`);
+    }
     if (id === "desk") {
       await page.check("input[name=group][value=non_eu]");
       await page.check("input[name=activity][value=employee]");
@@ -44,6 +55,7 @@ for (const [label, viewport] of [["desktop", { width: 1366, height: 900 }], ["ph
     await page.screenshot({ path: join(OUT, `${id}-${label}-fold.png`) });
     await page.close();
   }
+  await context.unrouteAll({ behavior: "ignoreErrors" });
   await context.close();
 }
 await browser.close();

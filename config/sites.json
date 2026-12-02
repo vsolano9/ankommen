@@ -1,5 +1,5 @@
 {
-  "$comment": "One entry per published site. Each site is its own origin. 'local' origins use the loopback hosts the runtime accepts over http (127.0.0.1, localhost, [::1]); offices share localhost on separate ports, which is fine locally because offices never hold a key; 'prod' origins are the HTTPS hosts. scripts/build.mjs --target local|prod picks one set.",
+  "$comment": "One entry per published site. Each site is its own origin. 'local' origins use 127.0.0.1 for the desk and localhost for the offices on separate ports (the runtime accepts only loopback hosts over http, and CSP does not accept IPv6 literals like [::1]), which is fine locally because offices never hold a key; 'prod' origins are the HTTPS hosts. scripts/build.mjs --target local|prod picks one set.",
   "sites": {
     "desk": {
       "kind": "desk",
@@ -37,7 +37,7 @@
       "network": "permit_desk",
       "front": "permit_guide",
       "steps": ["aufenthaltstitel"],
-      "local": "http://[::1]:8084",
+      "local": "http://localhost:8084",
       "prod": "https://ankommen-permit.pages.dev"
     }
   }

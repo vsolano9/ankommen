@@ -6,12 +6,14 @@
 //        [--out <dir>] [--logs <dir>] [--model deepseek-flash] [--router https://api.deepseek.com]
 //        [--target local|prod | --desk <origin>]
 //
-// Needs the sites served (node scripts/serve-all.mjs --log <dir>) and DEEPSEEK_API_KEY
-// in the environment. The key goes only into this tab's sessionStorage for the desk
+// Needs the sites served (node scripts/serve-all.mjs --log <dir>) and the key in the
+// environment variable named by --key-env (default DEEPSEEK_API_KEY). The key goes only into this tab's sessionStorage for the desk
 // origin, the way the runtime's settings panel applies a setup; it is never written to
 // disk or printed. Prints a JSON report; exits 1 when a check fails.
 
+import { waitUntil } from "./wait.mjs";
 import { chromium } from "playwright-core";
+import { applyPagesHeaders } from "./pages-headers.mjs";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -28,7 +30,7 @@ const config = JSON.parse(readFileSync(join(ROOT, "config", "sites.json"), "utf8
  */
 function options() {
   const argv = process.argv.slice(2);
-  const opts = { message: "", decline: false, private: "", out: join(ROOT, "..", "..", "_local", "ankommen-e2e"), logs: "", model: "deepseek-flash", router: "https://api.deepseek.com", timeout: 240000, followups: [] };
+  const opts = { message: "", decline: false, private: "", out: join(ROOT, "..", "..", "_local", "ankommen-e2e"), logs: "", model: "deepseek-flash", router: "https://api.deepseek.com", timeout: 240000, followups: [], "key-env": "DEEPSEEK_API_KEY" };
   for (let i = 0; i < argv.length; i += 1) {
     const flag = argv[i];
     if (flag === "--decline") opts.decline = true;
@@ -85,8 +87,8 @@ async function finishTurn(page, decline, timeout) {
 const opts = options();
 const DESK = opts.desk;
 const OFFICE_ORIGINS = Object.values(config.sites).filter((site) => site.kind === "office").flatMap((site) => [site.local, site.prod].map((url) => new URL(url).origin));
-const key = process.env.DEEPSEEK_API_KEY;
-if (!key) throw new Error("DEEPSEEK_API_KEY is not set");
+const key = process.env[opts["key-env"]];
+if (!key) throw new Error(`${opts["key-env"]} is not set`);
 mkdirSync(opts.out, { recursive: true });
 const logsBefore = readLogs(opts.logs);
 const browser = await chromium.launch({ executablePath: CHROME, headless: true });
@@ -98,6 +100,10 @@ await context.addInitScript(({ desk, key, router, model }) => {
     sessionStorage.setItem("nsweb-byok-model", model);
   }
 }, { desk: DESK, key, router: opts.router, model: opts.model });
+if (opts.target !== "prod" && !opts.desk.startsWith("https://")) {
+  // Same Content-Security-Policy and headers as production.
+  await applyPagesHeaders(context, ROOT, config);
+}
 const page = await context.newPage();
 // Every request the browser sends to an office origin, as the browser sent it.
 const officeRequests = [];
@@ -109,10 +115,10 @@ page.on("request", async (request) => {
   }
 });
 const consoleErrors = [];
-page.on("console", (msg) => { if (msg.type() === "error") consoleErrors.push(msg.text().slice(0, 300)); });
+page.on("console", (msg) => { if (msg.type() === "error" || /Content Security Policy|Trusted ?Type/i.test(msg.text())) consoleErrors.push(msg.text().slice(0, 300)); });
 page.on("pageerror", (error) => consoleErrors.push(String(error).slice(0, 300)));
 await page.goto(`${DESK}/`);
-await page.waitForFunction(() => /connected/i.test(document.querySelector("#assistant-status")?.textContent || ""), null, { timeout: 30000 });
+await waitUntil(page, () => /connected/i.test(document.querySelector("#assistant-status")?.textContent || ""), { timeout: 30000, message: "assistant did not connect" });
 if (opts.private) {
   const [name, address] = opts.private.split("|");
   await page.locator(".private-box summary").click();
@@ -130,6 +136,7 @@ const outbox = await page.locator("#requests").innerText();
 const plan = await page.locator("#plan").innerText();
 const shot = join(opts.out, `run-${Date.now()}.png`);
 await page.screenshot({ path: shot, fullPage: true });
+await context.unrouteAll({ behavior: "ignoreErrors" });
 await browser.close();
 
 const logsAfter = readLogs(opts.logs);

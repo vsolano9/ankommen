@@ -4,8 +4,10 @@
 //
 //   node tests/e2e/ui-check.mjs [--prod]   (local needs node scripts/serve-all.mjs running)
 
+import { waitUntil } from "./wait.mjs";
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
+import { applyPagesHeaders } from "./pages-headers.mjs";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -15,10 +17,21 @@ const TARGET = process.argv.includes("--prod") ? "prod" : "local";
 const DESK = JSON.parse(readFileSync(join(ROOT, "config", "sites.json"), "utf8")).sites.desk[TARGET];
 
 const browser = await chromium.launch({ executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe", headless: true });
-const page = await (await browser.newContext()).newPage();
+const config = JSON.parse(readFileSync(join(ROOT, "config", "sites.json"), "utf8"));
+const context = await browser.newContext();
+if (TARGET === "local") {
+  // Same Content-Security-Policy and headers as production.
+  await applyPagesHeaders(context, ROOT, config);
+}
+const page = await context.newPage();
 const errors = [];
 page.on("pageerror", (error) => errors.push(String(error)));
+page.on("console", (message) => {
+  if (/Content Security Policy|Trusted ?Type/i.test(message.text())) errors.push(message.text());
+});
 await page.goto(`${DESK}/`);
+await waitUntil(page, () => !/Connecting the assistant/.test(document.querySelector("#assistant-status")?.textContent || ""), { timeout: 20000, message: "assistant status never changed" });
+assert.doesNotMatch(await page.locator("#assistant-status").innerText(), /could not load/, "the assistant boots under the page's policy");
 assert.equal(await page.locator("#visa-field").isVisible(), false, "visa field hidden until non-EU is chosen");
 await page.check("input[name=group][value=non_eu]");
 await page.check("input[name=activity][value=student]");
@@ -55,6 +68,7 @@ assert.equal(await page.locator(".plan-step").count(), 6, "situation restored af
 assert.equal(await page.locator(".plan-step.status-done").count(), 1, "done mark restored after reload");
 assert.equal(await page.inputValue("#private input[name=name]"), "", "private details are gone after reload");
 
+await context.unrouteAll({ behavior: "ignoreErrors" });
 await browser.close();
 assert.deepEqual(errors, []);
 console.log("ui-check: all assertions passed");

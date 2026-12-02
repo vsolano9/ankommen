@@ -8,6 +8,7 @@
 // Needs DEEPSEEK_API_KEY in the environment; it goes only into the desk tab's
 // sessionStorage, as in tests/e2e/live-run.mjs, and is never written to disk.
 
+import { waitUntil } from "../tests/e2e/wait.mjs";
 import { chromium } from "playwright-core";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -110,7 +111,7 @@ async function finishTurn(onCard) {
 }
 
 await page.goto(`${DESK}/`);
-await page.waitForFunction(() => /connected/i.test(document.querySelector("#assistant-status")?.textContent || ""), null, { timeout: 30000 });
+await waitUntil(page, () => /connected/i.test(document.querySelector("#assistant-status")?.textContent || ""), { timeout: 30000, message: "assistant did not connect" });
 await page.waitForTimeout(800);
 let cast = await startScreencast();
 await page.waitForTimeout(600);
@@ -157,7 +158,7 @@ await page.keyboard.type("Write a short email in German to my landlord asking fo
 await page.click("#ns-send");
 await finishTurn();
 // The turn can report done a moment before the letter renders: wait for the letter itself.
-await page.waitForFunction(() => /Sehr geehrte|Betreff/.test(document.querySelector("#ns-msgs")?.innerText || ""), null, { timeout: 90000 });
+await waitUntil(page, () => /Sehr geehrte|Betreff/.test(document.querySelector("#ns-msgs")?.innerText || ""), { timeout: 90000, message: "the letter never appeared" });
 await page.evaluate(() => {
   const box = document.querySelector("#ns-msgs");
   const hit = [...box.querySelectorAll("*")].reverse().find((el) => /^(Betreff|Sehr geehrte)/.test((el.innerText || "").trim()) && el.children.length < 4);

@@ -151,13 +151,47 @@ function fieldsFor(config, id, target, data) {
 }
 
 /**
- * Write the Cloudflare Pages _headers file: CORS on the public agent files only, and the
- * sandbox worker's policy, as the skill's bundle_and_hosting.md asks.
+ * The Content-Security-Policy for a site's pages (spec section 4: a visitor's key lives in
+ * the page, so keep other script out). Scripts only from the site itself, with Trusted Types
+ * enforced through the runtime's own policy; model requests may go to any HTTPS router the
+ * visitor picks, or a model server on their own machine; frames only to the partner sites.
+ *
+ * :param partners: The origins this site frames (its partners' action bridges).
+ * :param framedByAnyone: True for the action bridge, which any calling site frames.
+ * :return: The policy text.
+ */
+function contentSecurityPolicy(partners, framedByAnyone) {
+  const rules = [
+    "default-src 'none'",
+    "script-src 'self'",
+    // The runtime adds its own <style> elements and style attributes.
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data:",
+    "font-src 'self'",
+    "connect-src 'self' https: http://localhost:* http://127.0.0.1:*",
+    `frame-src 'self'${partners.length ? ` ${partners.join(" ")}` : ""}`,
+    "worker-src 'self'",
+    "manifest-src 'self'",
+    "base-uri 'none'",
+    "form-action 'self'",
+    "require-trusted-types-for 'script'",
+    "trusted-types agentify-website",
+  ];
+  if (!framedByAnyone) {
+    rules.push("frame-ancestors 'self'");
+  }
+  return rules.join("; ");
+}
+
+/**
+ * Write the Cloudflare Pages _headers file: CORS on the public agent files only, the
+ * sandbox worker's policy as the skill's bundle_and_hosting.md asks, and the pages' policy.
  *
  * :param out: The built site folder.
  * :param network: The network name.
+ * :param partners: The origins of the sites this one calls.
  */
-function writeHeaders(out, network) {
+function writeHeaders(out, network, partners) {
   const open = [
     "/agent-manifest.json",
     `/${network}.network.json`,
@@ -173,9 +207,17 @@ function writeHeaders(out, network) {
   lines.push(
     "/runtime/sandbox-worker.js",
     "  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'",
+    "/",
+    `  Content-Security-Policy: ${contentSecurityPolicy(partners, false)}`,
+    "/index.html",
+    `  Content-Security-Policy: ${contentSecurityPolicy(partners, false)}`,
+    // Other sites load the action bridge in a hidden frame: no frame-ancestors there.
+    "/bridge/*",
+    `  Content-Security-Policy: ${contentSecurityPolicy([], true)}`,
     "/*",
     "  Referrer-Policy: strict-origin-when-cross-origin",
     "  X-Content-Type-Options: nosniff",
+    "  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()",
     "",
   );
   writeFileSync(join(out, "_headers"), lines.join("\n"));
@@ -241,7 +283,10 @@ function buildSite(config, id, args) {
   }
   fillTree(out, fieldsFor(config, id, args.target, data));
   renameSync(join(out, "network.hocon"), join(out, `${site.network}.hocon`));
-  writeHeaders(out, site.network);
+  const partners = site.kind === "desk"
+    ? Object.values(config.sites).filter((other) => other.kind === "office").map((other) => new URL(other[args.target]).origin)
+    : [];
+  writeHeaders(out, site.network, partners);
   const networkArgs = [
     join(SKILL, "scripts", "build_network.mjs"),
     join(out, `${site.network}.hocon`),
