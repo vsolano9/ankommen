@@ -65,5 +65,17 @@ for (const [id, site] of Object.entries(config.sites)) {
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: join(OUT, `${id}.png`) });
 }
+// The Devpost thumbnail: the desk card at 3:2.
+await page.setViewportSize({ width: 1200, height: 800 });
+{
+  const { title, text, brand } = card("desk", config.sites.desk);
+  const rows = ROWS.map(([num, dest], index) => `<div class="row${index === 0 ? " called" : ""}"><span class="num">${num}</span><span class="arrow">→</span><span class="dest">${dest}</span></div>`).join("");
+  const html = `<!doctype html><html><head><meta charset="utf-8"><style>:root{--brand:${brand}}${STYLE} body { height: 800px; }</style></head>
+    <body><div><span class="chip">Ankommen</span><h1>${title}</h1><p>${text}</p></div><div class="board">${rows}</div></body></html>`;
+  await page.setContent(html, { waitUntil: "load" });
+  await page.evaluate(() => document.fonts.ready);
+  mkdirSync(join(ROOT, "docs", "submission"), { recursive: true });
+  await page.screenshot({ path: join(ROOT, "docs", "submission", "thumbnail.png") });
+}
 await browser.close();
-console.log(`wrote ${Object.keys(config.sites).length} images to assets/og/`);
+console.log(`wrote ${Object.keys(config.sites).length} images to assets/og/ and docs/submission/thumbnail.png`);

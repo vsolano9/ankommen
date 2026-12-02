@@ -4,19 +4,19 @@
     {
       "key": "versicherungspflichtgrenze_2027",
       "status": "final",
-      "value_en": "EUR 84,150 a year (EUR 7,012.50 a month) from 1 January 2027.",
+      "value_en": "EUR 84,150 a year (EUR 7,012.50 a month), due to apply from 1 January 2027. The Bundesrat approved the regulation on 20 November 2026; on 2 December 2026 it was not yet in the Bundesgesetzblatt.",
       "fact": {
         "id": "c1",
         "claim_en": "The Versicherungspflichtgrenze (the pay limit above which employees are not compulsorily insured in statutory health insurance) rises from EUR 77,400 a year in 2026 to EUR 84,150 a year in 2027. The Bundesrat approved the 2027 regulation on 20 November 2026; the federal government still has to promulgate it, and it is due to take effect on 1 January 2027.",
         "quote_de": "Die sogenannte Versicherungspflichtgrenze wird von 77.400 Euro auf 84.150 Euro im Jahr angehoben.",
         "source_url": "https://www.bundesrat.de/DE/plenum/bundesrat-kompakt/26/1070/1070-pk.html",
-        "source_title": "Bundesrat - BundesratKOMPAKT - 1070. Sitzung (20.11.2026), TOP 48 Sozialversicherungsrechengrößen-Verordnung 2027",
+        "source_title": "Bundesrat - BundesratKOMPAKT - 1070. Sitzung (20.11.2026), TOP 48 Beitragsbemessungsgrenzen",
         "checked": "2026-12-02"
       },
       "supporting_facts": [
         {
           "id": "c2",
-          "claim_en": "The regulation text approved by the Bundesrat (§ 2(1)) sets the 2027 limit under § 6(6) SGB V at EUR 84,150 a year, which is EUR 7,012.50 a month.",
+          "claim_en": "The regulation the federal government submitted to the Bundesrat (§ 2(1)) sets the 2027 limit under § 6(6) SGB V at EUR 84,150 a year, which is EUR 7,012.50 a month.",
           "quote_de": "Die Jahresarbeitsentgeltgrenze nach § 6 Absatz 6 des Fünften Buches Sozialgesetzbuch wird für das Jahr 2027 auf 84 150 Euro festgesetzt. Umgerechnet auf den Monat ergeben sich 7 012,50 Euro.",
           "source_url": "https://www.bundesrat.de/drs.html?id=576-26",
           "source_title": "Verordnung über maßgebende Rechengrößen der Sozialversicherung für 2027 (Sozialversicherungsrechengrößen-Verordnung 2027), Bundesrat Drucksache 576/26 (PDF)",
@@ -67,7 +67,7 @@
           "claim_en": "The contribution ceiling of the pension insurance rises from EUR 8,450 to EUR 8,850 a month in 2027 (regulation approved by the Bundesrat on 20 November 2026).",
           "quote_de": "Für die Rentenversicherung steigt die geltende Beitragsbemessungsgrenze im Jahr 2027 von 8.450 Euro auf 8.850 Euro im Monat.",
           "source_url": "https://www.bundesrat.de/DE/plenum/bundesrat-kompakt/26/1070/1070-pk.html",
-          "source_title": "Bundesrat - BundesratKOMPAKT - 1070. Sitzung (20.11.2026), TOP 48 Sozialversicherungsrechengrößen-Verordnung 2027",
+          "source_title": "Bundesrat - BundesratKOMPAKT - 1070. Sitzung (20.11.2026), TOP 48 Beitragsbemessungsgrenzen",
           "checked": "2026-12-02"
         }
       ],
@@ -76,11 +76,11 @@
     {
       "key": "student_funds_2027",
       "status": "final",
-      "value_en": "EUR 992 a month for a study residence permit in 2027, unchanged from 2026.",
+      "value_en": "EUR 992 a month in 2027 for a study residence permit (§ 16b AufenthG), the same amount as in 2026.",
       "fact": {
         "id": "c8",
-        "claim_en": "For 2027 the Federal Ministry of the Interior announced the funds that must be available for residence permits under §§ 16b, 16c, 16e and 16f AufenthG (the study permit is § 16b) as EUR 992 a month, the same as in 2026.",
-        "quote_de": "bei Aufenthaltserlaubnissen nach den §§ 16b, 16c, 16e und 16f AufenthG, […] ergibt sich gemäß § 13 Absatz 1 Nummer 2 und § 13a Absatz 1 BAföG ein Betrag für den monatlichen Bedarf in Höhe von 992 Euro.",
+        "claim_en": "For 2027 the Federal Ministry of the Interior announced EUR 992 a month as the funds that must be available for residence permits under §§ 16b, 16c, 16e and 16f AufenthG, except for language courses that do not prepare for study.",
+        "quote_de": "§§ 16b, 16c, 16e und 16f AufenthG, mit Ausnahme der Teilnahme an Sprachkursen, die nicht der Studienvorbereitung dienen, ergibt sich […] ein Betrag für den monatlichen Bedarf in Höhe von 992 Euro.",
         "source_url": "https://www.bundesanzeiger.de/pub/publication/rcu95YOitFNtByLRPOj/content/rcu95YOitFNtByLRPOj/BAnz%20AT%2031.08.2026%20B1.pdf?inline",
         "source_title": "Bundesministerium des Innern: Bekanntmachung zu § 2 Absatz 3 des Aufenthaltsgesetzes über den Mindestbetrag zur Sicherung des Lebensunterhalts vom 19. August 2026, BAnz AT 31.08.2026 B1 (PDF)",
         "checked": "2026-12-02"
@@ -95,12 +95,12 @@
           "checked": "2026-12-02"
         }
       ],
-      "note": "Published in the Bundesanzeiger as BAnz AT 31.08.2026 B1 (dated 19 Aug 2026), as § 2(3) sentence 7 AufenthG requires by 31 August of the previous year. The HTML view of the Bundesanzeiger is session-bound, so the facts cite the public PDF link, which returned the PDF without cookies. The Berlin study page cites 'Aufenthaltsgesetz (AufenthG) § 16b' and still shows EUR 992 '(aktueller Wert für das Jahr 2026)' (fact b74 stays correct). The notice also says the amount is reduced when rent and utilities are below EUR 380 a month. The BAföG rates page (Stand Juli 2024) and § 13 BAföG still show the EUR 992 maximum rate. The Auswärtiges Amt blocked-account page names no amount and refers to the missions' pages."
+      "note": "Published in the Bundesanzeiger as BAnz AT 31.08.2026 B1 (dated 19 Aug 2026), as § 2(3) sentence 7 AufenthG requires by 31 August of the previous year. The HTML view of the Bundesanzeiger is session-bound, so the facts cite the public PDF link, which returned the PDF without cookies. The Berlin study page cites 'Aufenthaltsgesetz (AufenthG) § 16b' for the study permit and still shows EUR 992 '(aktueller Wert für das Jahr 2026)' (fact b74 stays correct), which is where 'study permit' and 'the same as in 2026' come from; the notice itself names only the paragraphs. Language courses that do not prepare for study are excluded: under § 2(3) sentence 6 AufenthG they need the amount plus 10 percent. The notice also says the amount is reduced when rent and utilities are below EUR 380 a month. The BAföG rates page (Stand Juli 2024) still shows the EUR 992 maximum rate (including EUR 137 health and care insurance supplements), and § 13 BAföG still shows EUR 475 plus EUR 380 for housing. The Auswärtiges Amt blocked-account page names no amount and refers to the missions' pages."
     },
     {
       "key": "rundfunkbeitrag_2027",
       "status": "unknown",
-      "value_en": "EUR 18.36 a month still applies on 2 December 2026, and no change from 1 January 2027 has been enacted or announced by the Beitragsservice. The KEF recommends EUR 18.64 a month from 1 January 2027; no state treaty adopting it was found.",
+      "value_en": "EUR 18.36 a month still applies on 2 December 2026, and the Beitragsservice announces no change. The KEF recommends EUR 18.64 a month from 1 January 2027, but a change needs a state treaty approved by all 16 state parliaments, and none was found on the pages checked.",
       "fact": {
         "id": "c10",
         "claim_en": "The broadcasting fee is EUR 18.36 a month per dwelling (Beitragsservice home page, checked 2 December 2026).",
@@ -125,9 +125,17 @@
           "source_url": "https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/DE/2026/bvg26-029.html",
           "source_title": "Bundesverfassungsgericht - Pressemitteilung Nr. 29/2026: Mündliche Verhandlung in Sachen „Rundfunkfinanzierung II“ am Dienstag, den 23. Juni 2026",
           "checked": "2026-12-02"
+        },
+        {
+          "id": "c14",
+          "claim_en": "The fee amount is set in the Rundfunkfinanzierungsstaatsvertrag (RFinStV); changing it needs the approval of all 16 state parliaments.",
+          "quote_de": "Die Höhe des Rundfunkbeitrags ist im Rundfunkfinanzierungsstaatsvertrag (RFinStV) festgelegt. Eine Änderung des RFinStV bedarf der Zustimmung aller 16 Länderparlamente.",
+          "source_url": "https://www.rlp.de/service/pressemitteilungen/detail/ministerpraesident-alexander-schweitzer-nimmt-25-kef-bericht-entgegen",
+          "source_title": "Ministerpräsident Alexander Schweitzer nimmt 25. KEF-Bericht entgegen . Internetportal des Landes Rheinland-Pfalz",
+          "checked": "2026-12-02"
         }
       ],
-      "note": "Checked on 2 Dec 2026: rundfunkbeitrag.de (home and press releases up to 05.11.2026) shows EUR 18.36 and announces no change; the KEF says the fee stays 18,36 € until the Länder implement a recommendation by state treaty ('Es gilt also nach wie vor eine Beitragshöhe von monatlich 18,36 €'); the treaty list of the Rundfunkkommission der Länder shows no fee treaty after the Reformstaatsvertrag; the Federal Constitutional Court's 79 press releases of 2026 (to 2 Dec) include the hearing notice for 'Rundfunkfinanzierung II' (1 BvR 2524/24, 1 BvR 2525/24) but no ruling. Keep EUR 18.36 (fact r1) and re-check rundfunkbeitrag.de in early January 2027. The Bavarian law portal shows § 8 RFinStV as '17,50 Euro' (text valid from 01.12.2025), not the 18,36 € charged, so state law portals are not a reliable source for the amount."
+      "note": "Checked on 2 Dec 2026: rundfunkbeitrag.de (home and press releases up to 05.11.2026) shows EUR 18.36 and announces no change. The KEF says the Länder did not implement its previous recommendation, so 'Es gilt also nach wie vor eine Beitragshöhe von monatlich 18,36 €', and its 18,64 € figure assumes the Länder implement it by state treaty from 1 Jan 2027. The chair of the Rundfunkkommission (Rhineland-Palatinate) said on 20 Feb 2026 that the recommendation raises fundamental questions for the Länder to discuss; the rlp.de news search for 'Rundfunkbeitrag 2027' shows nothing newer. The Bavarian law portal lists the RFinStV as last amended by the treaty of 14 March 2025 (text valid from 01.12.2025) and shows § 8 as '17,50 Euro', not the 18,36 € charged, so state law portals are not a reliable source for the amount. The Rundfunkkommission's treaty list ends at the 7th Medienänderungsstaatsvertrag (Reformstaatsvertrag), while its decisions page mentions a 9th and a 10th; no saved page says what the 8th contains. The Federal Constitutional Court's 79 press releases of 2026 (to 2 Dec) include the hearing notice for 'Rundfunkfinanzierung II' (1 BvR 2524/24, 1 BvR 2525/24) but no ruling. Keep EUR 18.36 (fact r1) and re-check rundfunkbeitrag.de in early January 2027."
     }
   ],
   "arrivals": {
@@ -456,7 +464,7 @@
       "status": 200,
       "final_url": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/konten-zahlungen/konten/basiskonto/basiskonto_node.html",
       "ok": true,
-      "note": "c-link-45.html: Basiskonto - Bafin. 8/9 cited quotes still on the page (b31, b32, b36, b39, b40, b42, b47, b48, b49). Not found: b48. b48 is a transcription slip, not a page change: the page (this copy and the morning copy) writes 'Das Verwaltungsverfahren bei der Bafin ist gebührenfrei.' while the quote has 'BaFin'."
+      "note": "c-link-45.html: Basiskonto - Bafin. 9/9 cited quotes still on the page (b31, b32, b36, b39, b40, b42, b47, b48, b49). b48 was corrected in part-b on 2 Dec 2026 ('bei der Bafin', as the page writes it)."
     },
     {
       "url": "https://www.gesetze-im-internet.de/zkg/__35.html",
@@ -610,7 +618,7 @@
     },
     {
       "claim": "The Rundfunkbeitrag amount from 1 January 2027.",
-      "why": "No enacted change was found (Beitragsservice, KEF, Rundfunkkommission, Federal Constitutional Court press releases), but the 16 state parliaments' ratification records were not checked and the Constitutional Court has not ruled on 'Rundfunkfinanzierung II'. The KEF's EUR 18.64 is a recommendation only (c11)."
+      "why": "No change was found on the pages checked (Beitragsservice, KEF, Rundfunkkommission, rlp.de, Bavarian law portal, Federal Constitutional Court press releases), but the 16 state parliaments' records were not checked, the content of the 8th Medienänderungsstaatsvertrag was not found, and the Constitutional Court has not ruled on 'Rundfunkfinanzierung II'. The KEF's EUR 18.64 is a recommendation only (c11, c14)."
     },
     {
       "claim": "make-it-in-germany.com Blue Card page (https://www.make-it-in-germany.com/de/visum-aufenthalt/arten/blaue-karte-eu).",
