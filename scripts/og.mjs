@@ -34,7 +34,7 @@ const STYLE = `
   .called .num, .called .arrow, .called .dest { color: #2a2300; }
 `;
 
-const ROWS = [["A01", "Anmeldung"], ["A02", "Krankenkasse"], ["A03", "Steuer-ID"], ["A04", "Aufenthaltstitel"]];
+const ROWS = [["A01", "Anmeldung"], ["A02", "Krankenkasse"], ["A03", "Rundfunkbeitrag"], ["A04", "Aufenthaltstitel"]];
 
 /**
  * The card for one site.
