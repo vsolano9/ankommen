@@ -5,7 +5,7 @@ Status: ready for Victor to paste into the Devpost form. All links are live.
 - **Project name:** Ankommen
 - **Tagline:** Your first weeks in Germany, in the right order. An arrival desk that asks each office's agent site what you need, designed to keep your personal details on the page.
 - **Site URL:** https://ankommen-desk.pages.dev/
-- **Video (YouTube, 1:29):** https://youtu.be/KJMnNqEnoFU
+- **Video (YouTube, 1:26):** https://youtu.be/mGSgoHaItro
   - A real session on the live site with a real model.
   - The narration is an AI voice clone of Victor's own voice (ElevenLabs), disclosed on the title card, the end card and in the description. The organisers' Q&A says a voiceover tool is fine.
 - **Repository:** https://github.com/vsolano9/ankommen (Apache-2.0)

@@ -145,8 +145,9 @@ def speech_onset(db, t):
     """Where the word that whisper starts at t really starts. Whisper's word starts often
     run early into the previous word or pause, which makes captions lead their voice.
 
-    The end of a pause (50 ms or more, 30 dB under the take's peak) near t is the onset;
-    in continuous speech, the quietest point just before and after t.
+    Captions start at clause breaks, where the voice pauses: the end of the longest pause
+    (50 ms or more, 30 dB under the take's peak) near t is the onset. In continuous speech,
+    it is the quietest point just before and after t.
 
     :param db: loudness(samples).
     :param t: Whisper's start time in seconds.
@@ -154,20 +155,20 @@ def speech_onset(db, t):
     """
     import numpy as np
     floor = db.max() - 30
-    lo, hi = max(0, int((t - 0.30) * 100)), min(len(db) - 1, int((t + 0.45) * 100))
-    best, k = None, lo
+    lo, hi = max(0, int((t - 0.35) * 100)), min(len(db) - 1, int((t + 0.45) * 100))
+    pauses, k = [], lo
     while k <= hi:
         if db[k] < floor:
             j = k
             while j <= hi and db[j] < floor:
                 j += 1
-            if j - k >= 5 and j <= hi and (best is None or abs(j / 100 - t) < abs(best - t)):
-                best = j / 100
+            if j - k >= 5 and j <= hi:
+                pauses.append((j - k, -abs(j / 100 - t), j / 100))
             k = j
         else:
             k += 1
-    if best is not None:
-        return best
+    if pauses:
+        return max(pauses)[2]
     lo, hi = max(0, int((t - 0.10) * 100)), min(len(db) - 1, int((t + 0.35) * 100))
     return (lo + int(np.argmin(db[lo:hi + 1]))) / 100
 
@@ -178,19 +179,24 @@ def tokens(text):
 
 
 def heard_index(script, heard):
-    """For each script word, the index of the heard word it matches (difflib alignment;
-    words heard differently, such as numbers, map in proportion within their run)."""
-    mapping = [0] * len(script)
+    """For each script word, the first and the last heard word it matches (difflib
+    alignment). A word heard differently, such as "Ankommen" as "and common", spans its
+    run of heard words, so a caption ending on it lasts until the run ends.
+
+    :return: (starts, ends): heard indexes per script word.
+    """
+    starts, ends = [0] * len(script), [0] * len(script)
     matcher = difflib.SequenceMatcher(None, script, heard, autojunk=False)
     for op, i1, i2, j1, j2 in matcher.get_opcodes():
         for k in range(i2 - i1):
             if op == "equal":
-                mapping[i1 + k] = j1 + k
+                starts[i1 + k] = ends[i1 + k] = j1 + k
             elif op == "replace":
-                mapping[i1 + k] = min(j2 - 1, j1 + (k * (j2 - j1)) // (i2 - i1))
+                starts[i1 + k] = j1 + (k * (j2 - j1)) // (i2 - i1)
+                ends[i1 + k] = j1 + -(-((k + 1) * (j2 - j1)) // (i2 - i1)) - 1
             else:
-                mapping[i1 + k] = min(j1, len(heard) - 1)
-    return mapping
+                starts[i1 + k] = ends[i1 + k] = min(max(j1 - 1, 0), len(heard) - 1)
+    return starts, ends
 
 
 def caption_chunks(text, limit=64):
@@ -227,11 +233,11 @@ def captions(lines, takes, starts, out):
         db = loudness(samples)
         heard = [re.sub(r"[^a-z0-9']", "", w.word.lower()) for w in words]
         script = tokens(line["text"])
-        mapping = heard_index(script, heard)
+        first_heard, last_heard = heard_index(script, heard)
         index = 0
         for chunk in caption_chunks(line["text"]):
             count = len(tokens(chunk))
-            first, last = mapping[index], mapping[index + count - 1]
+            first, last = first_heard[index], last_heard[index + count - 1]
             index += count
             begin = starts[line["id"]] + max(0.0, speech_onset(db, words[first].start) - CAPTION_LEAD)
             end = starts[line["id"]] + words[last].end + 0.15

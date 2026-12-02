@@ -2,7 +2,7 @@
 
 **Your first weeks in Germany, in the right order.**
 
-[Live site](https://ankommen-desk.pages.dev/) · [Demo video (1:29)](https://youtu.be/KJMnNqEnoFU) · [For agent builders](#reuse-it) · [Add a city](docs/add-a-city.md)
+[Live site](https://ankommen-desk.pages.dev/) · [Demo video (1:26)](https://youtu.be/mGSgoHaItro) · [For agent builders](#reuse-it) · [Add a city](docs/add-a-city.md)
 
 ![The Ankommen arrival desk: the visitor's situation, the chat, and a queue board of their next steps](docs/readme/desk.png)
 

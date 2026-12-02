@@ -241,11 +241,29 @@ await finishTurn();
 // The turn can report done a moment before the letter renders: wait for the letter itself.
 await waitUntil(page, () => /Sehr geehrte|Betreff/.test(document.querySelector("#ns-msgs")?.innerText || ""), { timeout: 90000, message: "the letter never appeared" });
 await page.waitForTimeout(800);
-await page.evaluate(() => {
+const letterStart = await page.evaluate(() => {
   const box = document.querySelector("#ns-msgs");
-  const hit = [...box.querySelectorAll("*")].reverse().find((el) => /^(Berlin,|Betreff|Sehr geehrte)/.test((el.innerText || "").trim()) && el.children.length < 4);
-  if (hit) box.scrollTop = hit.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - 12;
+  const users = box.querySelectorAll(".ns-msg.user");
+  const lastUser = users[users.length - 1];
+  // The German letter's heading, date line ("Berlin, 2. Dezember 2026"), subject or
+  // salutation, in reading order after the request: the English translation follows it.
+  const walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+  let node = null;
+  let target = null;
+  while ((node = walker.nextNode())) {
+    if (lastUser && !(lastUser.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING)) continue;
+    if (/^\s*(Deutsch\s*:?\s*$|Berlin,(?: den)? \d{1,2}\.|Betreff|Sehr geehrte)/.test(node.textContent)) {
+      target = node;
+      break;
+    }
+  }
+  if (!target) return null;
+  const range = document.createRange();
+  range.selectNodeContents(target);
+  box.scrollTop = range.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - 16;
+  return target.textContent.trim().slice(0, 40);
 });
+console.log("letter starts at:", letterStart);
 await scrollToY(await yFor("#ns-msgs", "center"), 600);
 // Longer than the letter line, so its footage (the tail of this beat) is all settled letter.
 await page.waitForTimeout(6500);
