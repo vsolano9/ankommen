@@ -1,0 +1,20 @@
+{
+  "name": "ankommen",
+  "private": true,
+  "type": "module",
+  "description": "Ankommen: an open agentic web desk that puts a newcomer's first steps in Germany in order and asks each office's agent site what to bring.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "data": "node scripts/curate.mjs",
+    "build": "node scripts/build.mjs --target local",
+    "build:prod": "node scripts/build.mjs --target prod",
+    "check": "node scripts/build.mjs --target local --check",
+    "test": "node --test \"tests/unit/*.test.mjs\" \"tests/site/*.test.mjs\"",
+    "serve": "node scripts/serve-all.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.49.1"
+  }
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{SITE_NAME}}</title>
+    <meta name="description" content="Unofficial guide to {{TOPIC_EN}} in Germany for newcomers, quoted from official sources, with an assistant other agent sites can call.">
+    <link rel="icon" href="shared/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="shared/ankommen.css">
+    <link rel="stylesheet" href="shared/assistant.css">
+    <style>:root { --brand: {{PRIMARY}}; --ns-primary: {{PRIMARY}}; --ns-accent: {{PRIMARY}}; }</style>
+    <script type="module" src="office-page.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="family" href="{{DESK_URL}}">Ankommen</a>
+      <h1>{{SITE_NAME}}</h1>
+      <p class="lede">{{LEDE_EN}}</p>
+      <p class="unofficial">Unofficial guide. Every fact quotes an official source, linked below, checked {{CHECKED}}. The office has the final word.</p>
+    </header>
+    <main>
+      <section aria-labelledby="situation-heading" class="panel">
+        <h2 id="situation-heading">Your situation</h2>
+        <form id="situation">
+          <fieldset>
+            <legend>Citizenship</legend>
+            <label><input type="radio" name="group" value="eu"> EU or EEA</label>
+            <label><input type="radio" name="group" value="ch"> Switzerland</label>
+            <label><input type="radio" name="group" value="non_eu" checked> Other country</label>
+          </fieldset>
+          <fieldset>
+            <legend>Main activity</legend>
+            <label><input type="radio" name="activity" value="employee" checked> Employee</label>
+            <label><input type="radio" name="activity" value="student"> Student</label>
+            <label><input type="radio" name="activity" value="self_employed"> Self-employed</label>
+            <label><input type="radio" name="activity" value="other"> Other</label>
+          </fieldset>
+        </form>
+      </section>
+      <section id="requirements" aria-live="polite" class="requirements"></section>
+      <section id="assistant" class="assistant panel" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask the {{SHORT_NAME}} assistant</h2>
+        <p>It answers in your language from the facts above, and other agent sites, such as the <a href="{{DESK_URL}}">Ankommen arrival desk</a>, can ask it too.</p>
+        <p class="assistant-note">Your messages and this page's facts go to the AI provider you choose in the settings below, on your own key. This site has no server and keeps no record of you.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p>Part of <a href="{{DESK_URL}}">Ankommen</a>, an open agentic web project. Agent network: <code>{{NETWORK_URL}}</code>. Not affiliated with any German authority, insurer or bank. Not legal advice.</p>
+    </footer>
+  </body>
+</html>

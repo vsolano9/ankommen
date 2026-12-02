@@ -1,0 +1,418 @@
+{
+  "checked": "2026-12-02",
+  "office": {
+    "id": "auslaenderbehoerde",
+    "name_en": "Ankommen residence permit guide",
+    "short_en": "residence permit",
+    "topic_en": "a residence permit (Aufenthaltstitel) for non-EU citizens",
+    "lede_en": "When non-EU newcomers in Berlin must apply for a residence permit, which documents the Landesamt für Einwanderung asks for, and what it costs. Covers employment (including the EU Blue Card) and study.",
+    "primary": "#9f1239"
+  },
+  "steps": [
+    {
+      "id": "aufenthaltstitel",
+      "title_en": "Apply for a residence permit (non-EU citizens)",
+      "title_de": "Aufenthaltstitel beantragen (Drittstaatsangehörige)",
+      "applies": {
+        "groups": [
+          "non_eu"
+        ]
+      },
+      "not_applies_en": "EU and EEA citizens with freedom of movement, as workers or as non-workers with enough means to live on, need no residence permit; they register their address. Swiss citizens staying longer than three months receive an Aufenthaltserlaubnis-Schweiz from the immigration office instead.",
+      "not_applies_fact": "b75",
+      "summary_en": "Non-EU citizens who live in Berlin for more than three months need a residence title. Apply before your entry (D) visa expires; applying on time keeps your stay legal until the decision.",
+      "deadline": {
+        "text_en": "Apply before your entry visa expires. The law says a title that may be obtained after entry must be applied for without delay after entry (AufenthG §81(2)). The Berlin LEA says to apply within the visa's validity, ideally six to eight weeks before it expires. Online applications are possible at the earliest 4 months before expiry. Nationals of AufenthV §41 countries (e.g. USA, Canada, Japan) who entered visa-free must apply within 90 days of entry.",
+        "basis": "AufenthG §81(2), §81(4); AufenthV §41(3); LEA Berlin 'Termin vereinbaren' FAQ",
+        "fact": "b58"
+      },
+      "deadline_variants": [],
+      "documents": [
+        {
+          "en": "Online application (the form generates a PDF confirmation; save and print it)",
+          "de": "Online-Antrag (z. B. „Befristeter Aufenthaltstitel zur Beschäftigung“)",
+          "fact": "b60",
+          "who": {
+            "activities": [
+              "employee",
+              "student"
+            ]
+          }
+        },
+        {
+          "en": "Colour copies of passport data pages; on a first application also the entry stamp and entry visa",
+          "de": "Passkopien (in Farbe)",
+          "fact": "b65",
+          "who": {
+            "activities": [
+              "employee",
+              "student"
+            ]
+          }
+        },
+        {
+          "en": "Employment contract or job offer",
+          "de": "Arbeitsvertrag oder Arbeitsplatz-Angebot",
+          "fact": "b66",
+          "who": {
+            "activities": [
+              "employee"
+            ]
+          }
+        },
+        {
+          "en": "Form 'Erklärung zum Beschäftigungsverhältnis', filled in and signed by the employer",
+          "de": "Formular „Erklärung zum Beschäftigungsverhältnis“",
+          "fact": "b66",
+          "who": {
+            "activities": [
+              "employee"
+            ]
+          }
+        },
+        {
+          "en": "University degree certificate (Blue Card)",
+          "de": "Hochschulzeugnis",
+          "fact": "b66",
+          "who": {
+            "activities": [
+              "employee"
+            ]
+          }
+        },
+        {
+          "en": "Proof of residence: registration certificate (Meldebestätigung) OR tenancy agreement plus landlord's move-in confirmation (Wohnungsgeberbestätigung)",
+          "de": "Meldebestätigung oder Mietvertrag und Einzugsbestätigung des Vermieters",
+          "fact": "b64",
+          "who": {
+            "activities": [
+              "employee",
+              "student"
+            ]
+          }
+        },
+        {
+          "en": "Proof of size and cost of your housing (tenancy agreement and current warm rent, e.g. bank statements)",
+          "de": "Nachweise über Größe und Kosten des Wohnraums",
+          "fact": "b67",
+          "who": {
+            "activities": [
+              "employee"
+            ]
+          }
+        },
+        {
+          "en": "Proof of health insurance: copy of the eGK (front and back) or a current confirmation (statutory), or the insurer's §257(2a) SGB V certificate (private)",
+          "de": "Nachweis über Ihre Krankenversicherung",
+          "fact": "b63",
+          "who": {
+            "activities": [
+              "employee",
+              "student"
+            ]
+          }
+        },
+        {
+          "en": "Enrolment certificate or university admission",
+          "de": "Immatrikulationsbescheinigung oder Zulassung zum Studium",
+          "fact": "b73",
+          "who": {
+            "activities": [
+              "student"
+            ]
+          }
+        },
+        {
+          "en": "Proof of funds, e.g. a blocked account, a formal declaration of commitment (Verpflichtungserklärung), a scholarship or a job contract",
+          "de": "Nachweise zum Lebensunterhalt (z. B. Sperrkonto)",
+          "fact": "b74",
+          "who": {
+            "activities": [
+              "student"
+            ]
+          }
+        }
+      ],
+      "notes": [
+        {
+          "en": "EU Blue Card minimum gross salary in 2026: EUR 4,225 a month, or EUR 3,827.85 in shortage occupations and for recent graduates.",
+          "who": {
+            "activities": [
+              "employee"
+            ]
+          },
+          "fact": "b72"
+        },
+        {
+          "en": "Study permit: EUR 992 a month must be available in 2026, for example in a blocked account.",
+          "who": {
+            "activities": [
+              "student"
+            ]
+          },
+          "fact": "b74"
+        },
+        {
+          "en": "A Schengen (C) visa can generally not be turned into a residence permit.",
+          "fact": "b55"
+        },
+        {
+          "en": "This guide lists documents for employment (including the EU Blue Card) and study permits only. For self-employment or other purposes, check the requirements with the Landesamt für Einwanderung.",
+          "who": {
+            "activities": [
+              "self_employed",
+              "other"
+            ]
+          },
+          "fact": null
+        },
+        {
+          "en": "If you entered visa-free (for example as a US, Canadian or Japanese citizen), apply within 90 days of entry.",
+          "fact": "b59"
+        }
+      ],
+      "cost_en": "Berlin LEA fees: EUR 100 for a first Blue Card or residence permit issued as an electronic card (eAT), or EUR 56 as a sticker (Etikett). Extensions cost EUR 93 (eAT) or EUR 49 (sticker). Turkish nationals pay EUR 27.60 up to age 24 and EUR 46 from 24. A digital passport photo at the on-site terminal costs EUR 6 extra. Pay online by credit card or PayPal before submitting.",
+      "cost_fact": "b68",
+      "how_en": [
+        "Enter on a national (D) visa. A Schengen (C) visa can generally not be converted into a residence permit. Nationals of the countries in AufenthV §41 may enter visa-free and apply in Germany within 90 days.",
+        "Register your Berlin flat at a Bürgeramt (anmeldung), ideally before the LEA appointment.",
+        "Get German health insurance.",
+        "Submit the online application within your visa's validity, ideally 6 to 8 weeks before it expires. Pay the fee online and keep the PDF confirmation.",
+        "The LEA checks the application and may ask for more documents. If the check is positive you get an appointment; bring all originals.",
+        "A sticker can be issued at the appointment. An eAT card takes 4 to 6 weeks before it can be collected."
+      ],
+      "berlin": {
+        "how_en": [
+          "Apply online through service.berlin.de. Blue Card and employment permits use the 'Befristeter Aufenthaltstitel zur Beschäftigung' application; students use 'Aufenthaltserlaubnis zu Sprach- und Studienzwecken'.",
+          "You must have your main residence in Berlin; a second residence is not enough.",
+          "The PDF confirmation of your online application certifies that your current D-visa or residence permit stays valid beyond its expiry date. This does not apply to a Schengen C visa or a title that had already expired.",
+          "In proven emergencies (urgent travel within 4 weeks, threatened job loss, threatened stop of benefits), the LEA can send a Fiktionsbescheinigung or give a short-notice appointment."
+        ],
+        "links": [
+          {
+            "label": "LEA Berlin: Residence permits and Blue Card",
+            "url": "https://www.berlin.de/einwanderung/aufenthalt/befristet/"
+          },
+          {
+            "label": "Service Berlin: Apply for a Blue Card EU",
+            "url": "https://service.berlin.de/dienstleistung/324659/"
+          },
+          {
+            "label": "Service Berlin: Residence permit for study",
+            "url": "https://service.berlin.de/dienstleistung/305244/"
+          },
+          {
+            "label": "LEA Berlin: Appointments FAQ",
+            "url": "https://www.berlin.de/einwanderung/termine/termin-vereinbaren/"
+          },
+          {
+            "label": "LEA Berlin: EU/EEA/Swiss citizens",
+            "url": "https://www.berlin.de/einwanderung/aufenthalt/freizuegigkeit-eu-ewr-schweiz/"
+          }
+        ]
+      },
+      "facts": [
+        "b60",
+        "b65",
+        "b66",
+        "b64",
+        "b67",
+        "b63",
+        "b73",
+        "b74",
+        "b72",
+        "b55",
+        "b59",
+        "b58",
+        "b78",
+        "b68",
+        "b69",
+        "b56",
+        "b62",
+        "b61",
+        "b70",
+        "b71",
+        "b54",
+        "b75"
+      ]
+    }
+  ],
+  "facts": {
+    "b54": {
+      "id": "b54",
+      "claim_en": "Berlin LEA: in proven emergencies it helps by sending a Fiktionsbescheinigung or giving a short-notice appointment.",
+      "quote_de": "Im Notfall bieten wir durch Übersendung einer Fiktionsbescheinigung oder durch einen zeitnahen Termin Hilfe an.",
+      "source_url": "https://www.berlin.de/einwanderung/termine/termin-vereinbaren/",
+      "source_title": "Termin vereinbaren - Berlin.de",
+      "checked": "2026-12-02"
+    },
+    "b55": {
+      "id": "b55",
+      "claim_en": "Berlin LEA: a Schengen visa can generally not be converted into a residence permit, and booking an appointment does not extend a Schengen stay.",
+      "quote_de": "Schengen-Visa können in der Regel nicht in eine Aufenthaltserlaubnis umgewandelt werden.",
+      "source_url": "https://www.berlin.de/einwanderung/termine/termin-vereinbaren/",
+      "source_title": "Termin vereinbaren - Berlin.de",
+      "checked": "2026-12-02"
+    },
+    "b56": {
+      "id": "b56",
+      "claim_en": "Berlin LEA: register your Berlin flat (at any Bürgeramt) before the appointment if possible.",
+      "quote_de": "Melden Sie bitte möglichst vor dem Termin Ihre Berliner Wohnung an.",
+      "source_url": "https://www.berlin.de/einwanderung/aufenthalt/befristet/",
+      "source_title": "Aufenthaltserlaubnisse und Blaue Karte EU - Berlin.de",
+      "checked": "2026-12-02"
+    },
+    "b58": {
+      "id": "b58",
+      "claim_en": "Berlin LEA: if you will stay longer than your D-visa is valid, apply for the residence title within the visa's validity, ideally six to eight weeks before it expires.",
+      "quote_de": "Dann beantragen Sie innerhalb der Gültigkeit Ihres Visums die Erteilung des Aufenthaltstitels. Dieser Antrag sollte sechs bis acht Wochen vor Ablauf des Visums gestellt werden.",
+      "source_url": "https://www.berlin.de/einwanderung/termine/termin-vereinbaren/",
+      "source_title": "Termin vereinbaren - Berlin.de",
+      "checked": "2026-12-02"
+    },
+    "b59": {
+      "id": "b59",
+      "claim_en": "Nationals of Australia, Israel, Japan, Canada, the Republic of Korea, New Zealand, the UK (as defined) and the USA may enter visa-free for longer stays and obtain the title in Germany. They must apply within 90 days of entry.",
+      "quote_de": "Ein erforderlicher Aufenthaltstitel ist innerhalb von 90 Tagen nach der Einreise zu beantragen.",
+      "source_url": "https://www.gesetze-im-internet.de/aufenthv/__41.html",
+      "source_title": "§ 41 AufenthV - Einzelnorm",
+      "checked": "2026-12-02"
+    },
+    "b60": {
+      "id": "b60",
+      "claim_en": "Berlin: the online application ends with a PDF confirmation. It certifies that your current D-visa, residence permit or Blue Card stays valid in Germany beyond its expiry date. This does not apply to a Schengen C visa, or if the title had already expired on the day you applied.",
+      "quote_de": "Damit wird bescheinigt, dass Ihr aktueller Aufenthaltstitel (nationales D-Visum, Aufenthaltserlaubnis oder Blaue Karte EU) über das bisherige Gültigkeitsdatum hinaus im Bundesgebiet weiter gültig bleibt.",
+      "source_url": "https://service.berlin.de/dienstleistung/324659/",
+      "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de",
+      "checked": "2026-12-02"
+    },
+    "b61": {
+      "id": "b61",
+      "claim_en": "Berlin: if the application is positively checked you get an appointment, and you must bring all required documents in original.",
+      "quote_de": "Wenn Ihr Antrag positiv geprüft wurde, erhalten Sie einen Termin zur Vorsprache. Bringen Sie bitte zum Termin vor Ort alle erforderlichen Unterlagen im Original mit.",
+      "source_url": "https://service.berlin.de/dienstleistung/324659/",
+      "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de",
+      "checked": "2026-12-02"
+    },
+    "b62": {
+      "id": "b62",
+      "claim_en": "Berlin Blue Card requirement: you must have German statutory or comparable private health insurance; foreign insurance is generally not enough.",
+      "quote_de": "Sie sind in Deutschland krankenversichert, entweder in der gesetzlichen Krankenversicherung oder in einer vergleichbaren privaten Krankenversicherung. Eine ausländische Krankenversicherung genügt grundsätzlich nicht.",
+      "source_url": "https://service.berlin.de/dienstleistung/324659/",
+      "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de",
+      "checked": "2026-12-02"
+    },
+    "b63": {
+      "id": "b63",
+      "claim_en": "Berlin proof of health insurance: for statutory insurance, a copy of the eGK (front and back) or a current confirmation; for private insurance, the insurer's certificate under §257(2a) SGB V.",
+      "quote_de": "bei einer gesetzlichen Krankenversicherung: elektronische Gesundheitskarte (Kopie Vorder- und Rückseite) oder eine aktuelle Bestätigung der Krankenversicherung",
+      "source_url": "https://service.berlin.de/dienstleistung/324659/",
+      "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de",
+      "checked": "2026-12-02"
+    },
+    "b64": {
+      "id": "b64",
+      "claim_en": "Berlin proof of residence: a registration certificate, OR a tenancy agreement plus the landlord's move-in confirmation.",
+      "quote_de": "Bescheinigung über die Anmeldung der Wohnung (Melde-Bestätigung) oder Mietvertrag und Einzugsbestätigung des Vermieters (Wohnungsgeber-Bestätigung)",
+      "source_url": "https://service.berlin.de/dienstleistung/324659/",
+      "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de",
+      "checked": "2026-12-02"
+    },
+    "b65": {
+      "id": "b65",
+      "claim_en": "Berlin: colour copies of the passport are required: always the data pages, and on a first application after entry also the entry stamp and entry visa.",
+      "quote_de": "Passkopien (in Farbe)",
+      "source_url": "https://service.berlin.de/dienstleistung/324659/",
+      "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de",
+      "checked": "2026-12-02"
+    },
+    "b66": {
+      "id": "b66",
+      "claim_en": "Berlin Blue Card documents include: employment contract or job offer, university degree certificate, and the form 'Erklärung zum Beschäftigungsverhältnis' filled in and signed by the employer.",
+      "quote_de": "Ihr Arbeitsvertrag oder Ihr Arbeitsplatz-Angebot",
+      "source_url": "https://service.berlin.de/dienstleistung/324659/",
+      "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de",
+      "checked": "2026-12-02"
+    },
+    "b67": {
+      "id": "b67",
+      "claim_en": "Berlin Blue Card documents include proof of the size and cost of your housing.",
+      "quote_de": "Nachweise über Größe und Kosten des Wohnraums",
+      "source_url": "https://service.berlin.de/dienstleistung/324659/",
+      "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de",
+      "checked": "2026-12-02"
+    },
+    "b68": {
+      "id": "b68",
+      "claim_en": "Berlin fee: EUR 100 for the first issue of a Blue Card as an electronic card (eAT), or EUR 56 as a sticker. A digital passport photo at the on-site terminal costs EUR 6 extra. The study permit page lists the same amounts.",
+      "quote_de": "100,00 Euro: bei erstmaliger Ausstellung der Blauen Karte als elektronischer Aufenthaltstitel",
+      "source_url": "https://service.berlin.de/dienstleistung/324659/",
+      "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de",
+      "checked": "2026-12-02"
+    },
+    "b69": {
+      "id": "b69",
+      "claim_en": "Berlin: you must pay the processing fee before you can submit the online application (credit card or PayPal).",
+      "quote_de": "Bevor Sie den Antrag absenden können, müssen Sie die Bearbeitungsgebühr bezahlen.",
+      "source_url": "https://service.berlin.de/dienstleistung/324659/",
+      "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de",
+      "checked": "2026-12-02"
+    },
+    "b70": {
+      "id": "b70",
+      "claim_en": "Berlin: a sticker can be issued at the appointment; an electronic residence card (eAT) can be collected after 4 to 6 weeks.",
+      "quote_de": "Bei Ausstellung als elektronischer Aufenthaltstitel (eAT) dauert es 4 bis 6 Wochen, bis dieser abgeholt werden kann.",
+      "source_url": "https://service.berlin.de/dienstleistung/324659/",
+      "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de",
+      "checked": "2026-12-02"
+    },
+    "b71": {
+      "id": "b71",
+      "claim_en": "Berlin: you must live in Berlin with your main residence; a second residence is not enough.",
+      "quote_de": "Sie wohnen in Berlin. Ein Zweit-Wohnsitz in Berlin reicht nicht aus.",
+      "source_url": "https://service.berlin.de/dienstleistung/324659/",
+      "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de",
+      "checked": "2026-12-02"
+    },
+    "b72": {
+      "id": "b72",
+      "claim_en": "Berlin Blue Card 2026 minimum salary: EUR 4,225.00 gross a month (EUR 50,700 a year). The reduced threshold of EUR 3,827.85 a month applies to shortage occupations and recent graduates.",
+      "quote_de": "Dann müssen Sie im Monat 4.225,00 Euro brutto oder mehr verdienen. Das sind 50.700,00 Euro im Jahr.",
+      "source_url": "https://service.berlin.de/dienstleistung/324659/",
+      "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de",
+      "checked": "2026-12-02"
+    },
+    "b73": {
+      "id": "b73",
+      "claim_en": "Berlin study permit: you need either enrolment or conditional admission to study.",
+      "quote_de": "Für die Erteilung einer Aufenthaltserlaubnis muss entweder eine Immatrikulation oder eine bedingte Zulassung zum Studium vorliegen.",
+      "source_url": "https://service.berlin.de/dienstleistung/305244/",
+      "source_title": "Aufenthaltserlaubnis zum Studium beantragen - Dienstleistungen - Service Berlin - Berlin.de",
+      "checked": "2026-12-02"
+    },
+    "b74": {
+      "id": "b74",
+      "claim_en": "Berlin study permit: EUR 992 a month (EUR 11,904 a year) must be available in 2026, for example through a blocked account.",
+      "quote_de": "Für einen Aufenthalt zum Studium muss monatlich ein Betrag von 992,00 Euro zur Verfügung stehen, also 11.904,00 Euro pro Jahr (aktueller Wert für das Jahr 2026).",
+      "source_url": "https://service.berlin.de/dienstleistung/305244/",
+      "source_title": "Aufenthaltserlaubnis zum Studium beantragen - Dienstleistungen - Service Berlin - Berlin.de",
+      "checked": "2026-12-02"
+    },
+    "b75": {
+      "id": "b75",
+      "claim_en": "Berlin LEA: EU and EEA citizens need no residence permit if they enjoy freedom of movement as workers, or as non-workers with sufficient means.",
+      "quote_de": "Eine Aufenthaltserlaubnis wird nicht benötigt, wenn man als Erwerbstätiger oder als Nichterwerbstätiger mit ausreichenden Existenzmitteln Freizügigkeit genießt.",
+      "source_url": "https://www.berlin.de/einwanderung/aufenthalt/freizuegigkeit-eu-ewr-schweiz/",
+      "source_title": "Informationen für Staatsangehörige der Europäischen Union, der Staaten des Europäischen Wirtschaftsraums sowie der Schweiz - Berlin.de",
+      "checked": "2026-12-02"
+    },
+    "b78": {
+      "id": "b78",
+      "claim_en": "Berlin LEA: Swiss citizens and their family members receive an 'Aufenthaltserlaubnis-Schweiz' if they want to stay in Germany longer than three months.",
+      "quote_de": "Schweizer Staatsangehörige und ihre Familienangehörigen erhalten eine Aufenthaltserlaubnis-Schweiz",
+      "source_url": "https://www.berlin.de/einwanderung/aufenthalt/freizuegigkeit-eu-ewr-schweiz/",
+      "source_title": "Informationen für Staatsangehörige der Europäischen Union, der Staaten des Europäischen Wirtschaftsraums sowie der Schweiz - Berlin.de",
+      "checked": "2026-12-02"
+    }
+  }
+}

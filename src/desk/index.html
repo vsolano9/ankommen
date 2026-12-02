@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ankommen arrival desk</title>
+    <meta name="description" content="Your first steps in Germany in the right order, with deadlines and cited official sources. An open agentic website: its assistant asks each office's site for you, with only your situation category in the request.">
+    <link rel="icon" href="shared/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="shared/ankommen.css">
+    <link rel="stylesheet" href="shared/assistant.css">
+    <style>:root { --brand: #14532d; --ns-primary: #14532d; --ns-accent: #14532d; }</style>
+    <script type="module" src="desk-page.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body class="desk">
+    <header class="site-header">
+      <span class="family">Ankommen</span>
+      <h1>Your first weeks in Germany, in the right order</h1>
+      <p class="lede">Registering your address unlocks your tax ID, which your employer needs; a residence permit needs registration and health insurance first. Each office explains only its own step. This desk puts them in order, counts your deadlines, and asks each office's agent site what you need to bring.</p>
+      <p class="unofficial">Unofficial guide for Berlin and federal rules. Every fact quotes an official source, checked {{CHECKED}}. Each office has the final word. Not legal advice.</p>
+    </header>
+    <main class="desk-grid">
+      <section class="panel" aria-labelledby="situation-heading">
+        <h2 id="situation-heading">1. Your situation</h2>
+        <form id="situation">
+          <fieldset>
+            <legend>Citizenship</legend>
+            <label><input type="radio" name="group" value="eu"> EU or EEA</label>
+            <label><input type="radio" name="group" value="ch"> Switzerland</label>
+            <label><input type="radio" name="group" value="non_eu"> Other country</label>
+          </fieldset>
+          <fieldset>
+            <legend>Main activity</legend>
+            <label><input type="radio" name="activity" value="employee"> Employee</label>
+            <label><input type="radio" name="activity" value="student"> Student</label>
+            <label><input type="radio" name="activity" value="self_employed"> Self-employed</label>
+            <label><input type="radio" name="activity" value="other"> Other</label>
+          </fieldset>
+          <div class="dates">
+            <label>Move-in date <input type="date" name="move_in"></label>
+            <label>Job or study start <input type="date" name="start"></label>
+            <label id="visa-field" hidden>Visa ends <span class="hint">(visa-free entry: entry date + 90 days)</span> <input type="date" name="visa_expiry"></label>
+          </div>
+          <p id="situation-error" class="form-error" role="alert"></p>
+        </form>
+        <details class="private-box">
+          <summary>Private details for letters (optional)</summary>
+          <form id="private" autocomplete="off">
+            <p>Only for drafting letters on this page. They go to your own AI provider when you ask for a letter, and this page blocks any request to an office site that contains them. Details you type into the chat are not covered by this check.</p>
+            <label>Your name <input name="name" maxlength="80"></label>
+            <label>Your address in Germany <input name="address" maxlength="160"></label>
+          </form>
+        </details>
+      </section>
+      <section id="assistant" class="assistant panel" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">2. Ask the desk</h2>
+        <p>Describe your move in any language. The desk fills in the form, explains your steps and asks the office sites below. You approve each office on a card first.</p>
+        <p class="assistant-note">Your messages and this page's facts go to the AI provider you choose in the settings below, on your own key. This site has no server. Your situation and ticked steps stay in this browser; your private details are never stored.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+      <section class="panel plan-panel" aria-labelledby="plan-heading">
+        <h2 id="plan-heading">3. Your steps</h2>
+        <div id="plan" aria-live="polite"></div>
+      </section>
+      <section class="panel" aria-labelledby="requests-heading">
+        <h2 id="requests-heading">What left this page</h2>
+        <p>Every request the desk's assistant asked to hand to an office's agent, word for word, and whether it was allowed, declined or blocked here. The office agent then runs in your browser on your AI provider; the office site only serves its public files and facts.</p>
+        <div id="requests" aria-live="polite"></div>
+        <form id="guard-check" class="guard-check">
+          <label for="guard-request">Try the privacy check: type a request an assistant might send to an office site.</label>
+          <div class="guard-row">
+            <input id="guard-request" name="request" maxlength="300" placeholder="Anmeldung documents for a non-EU student in Berlin">
+            <button type="submit">Check</button>
+          </div>
+          <p id="guard-result" class="guard-result" role="status"></p>
+        </form>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p>Office sites: <a href="{{ORIGIN_buergeramt}}/">registration</a> · <a href="{{ORIGIN_krankenkasse}}/">health insurance</a> · <a href="{{ORIGIN_bank}}/">bank account</a> · <a href="{{ORIGIN_auslaenderbehoerde}}/">residence permit</a>. Any agent site can call them. Agent network: <code>{{NETWORK_URL}}</code>. Not affiliated with any German authority, insurer or bank.</p>
+    </footer>
+  </body>
+</html>

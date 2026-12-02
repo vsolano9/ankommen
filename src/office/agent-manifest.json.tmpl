@@ -1,0 +1,68 @@
+{
+  "brand": "{{SITE_NAME}}",
+  "networks": [
+    {
+      "name": "{{NETWORK}}",
+      "front_man": "{{FRONT}}",
+      "hocon": "./{{NETWORK}}.network.json",
+      "description": "Unofficial guide to {{TOPIC_EN}} in Germany: deadlines, documents and costs for your situation, quoted from official sources.",
+      "tags": ["agentified-website", "ankommen", "germany", "newcomers"],
+      "sample_queries": [
+        "What do I need for {{TOPIC_EN}} as a non-EU employee in Berlin?",
+        "Is there a deadline for {{TOPIC_EN}} if I am an EU student?",
+        "Which documents do I bring as a self-employed EU citizen?",
+        "Can you do {{TOPIC_EN}} for me online right now?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. Other agent sites may run this network and read its public facts."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "{{NETWORK}}",
+    "front_man": "{{FRONT}}",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "{{PRIMARY}}"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "{{NETWORK}}",
+        "front_man": "{{FRONT}}",
+        "aliases": ["{{NETWORK}}", "{{FRONT}}"],
+        "url": "{{NETWORK}}"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_requirements"]
+  }
+}

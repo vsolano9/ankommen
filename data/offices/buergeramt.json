@@ -1,0 +1,268 @@
+{
+  "checked": "2026-12-02",
+  "office": {
+    "id": "buergeramt",
+    "name_en": "Ankommen registration guide",
+    "short_en": "registration",
+    "topic_en": "registering your address (Anmeldung)",
+    "lede_en": "Who must register an address in Germany, by when, what to bring and how it works in Berlin, for EU and non-EU newcomers.",
+    "primary": "#1e40af"
+  },
+  "steps": [
+    {
+      "id": "anmeldung",
+      "title_en": "Register your address",
+      "title_de": "Anmeldung einer Wohnung",
+      "applies": null,
+      "summary_en": "Everyone who moves into a home in Germany registers the address at the registration office (Bürgeramt in Berlin) and receives a free confirmation of registration (Meldebestätigung).",
+      "deadline": {
+        "text_en": "Register within two weeks of moving in. Late or missing registration is an administrative offence with a fine of up to EUR 1,000.",
+        "basis": "BMG § 17(1); fine: BMG § 54(2) no. 1 and (3)",
+        "fact": "a1"
+      },
+      "deadline_variants": [],
+      "documents": [
+        {
+          "en": "Completed and signed registration form (Meldeschein / Anmeldeformular)",
+          "de": "Meldeschein (Anmeldeformular)",
+          "fact": "a6",
+          "who": null
+        },
+        {
+          "en": "Valid ID card or recognised valid passport / passport substitute",
+          "de": "Personalausweis oder anerkannter und gültiger Pass oder Passersatzpapier",
+          "fact": "a6",
+          "who": {
+            "groups": [
+              "eu",
+              "ch"
+            ]
+          }
+        },
+        {
+          "en": "National passport or passport substitute, with the eAT residence card if you have one",
+          "de": "Nationalpass oder Passersatzpapiere, ggf. zusammen mit dem eAT",
+          "fact": "a16",
+          "who": {
+            "groups": [
+              "non_eu"
+            ]
+          }
+        },
+        {
+          "en": "Landlord's move-in confirmation (a rental contract does not replace it)",
+          "de": "Wohnungsgeberbestätigung (Einzugsbestätigung des Wohnungsgebers)",
+          "fact": "a17",
+          "who": null
+        }
+      ],
+      "notes": [
+        {
+          "en": "Bring marriage or birth certificates if you have them: Berlin may ask for them at a first registration in Berlin.",
+          "who": null,
+          "fact": "a18"
+        },
+        {
+          "en": "Someone else can register for you with your written power of attorney and the form signed by you.",
+          "who": null,
+          "fact": "a21"
+        }
+      ],
+      "cost_en": "Free: no fee in Berlin; the confirmation of registration is free by law.",
+      "cost_fact": "a19",
+      "how_en": [
+        "Ask your landlord for the signed move-in confirmation (they must give it within two weeks; tell the office if they refuse).",
+        "Fill in the registration form.",
+        "Register within 14 days of moving in, online or in person.",
+        "Keep the confirmation of registration (Meldebestätigung) you receive."
+      ],
+      "berlin": {
+        "how_en": [
+          "Online (only German or EU citizens aged 18+ who moved within Germany, with BundID and an eID-enabled ID card; not possible with an eAT): start the online service, enter the new address, upload the landlord confirmation, then download the digital Meldebestätigung from BundID.",
+          "In person (everyone else, including non-EU nationals and people arriving from abroad): book an appointment at any Bürgeramt, bring the form, originals of passports/ID (+eAT) for everyone moving and the landlord confirmation; you get the Meldebestätigung immediately.",
+          "Refugees from Ukraine, asylum seekers and people with a Duldung go to the Flüchtlingsbürgeramt Mitte."
+        ],
+        "links": [
+          {
+            "label": "Service Berlin: Anmeldung einer Wohnung",
+            "url": "https://service.berlin.de/dienstleistung/120686/"
+          },
+          {
+            "label": "Berlin appointment booking (Terminvereinbarung)",
+            "url": "https://service.berlin.de/terminvereinbarung/"
+          },
+          {
+            "label": "Online registration (BundID required)",
+            "url": "https://serviceportal.gemeinsamonline.de/Onlinedienste/Service/Entry/EWA"
+          }
+        ]
+      },
+      "facts": [
+        "a6",
+        "a16",
+        "a17",
+        "a18",
+        "a21",
+        "a9",
+        "a1",
+        "a19",
+        "a7",
+        "a3",
+        "a4",
+        "a12",
+        "a13",
+        "a14",
+        "a22",
+        "a15",
+        "a20",
+        "a23"
+      ]
+    }
+  ],
+  "facts": {
+    "a1": {
+      "id": "a1",
+      "claim_en": "Anyone who moves into a dwelling must register with the registration office within two weeks of moving in.",
+      "quote_de": "Wer eine Wohnung bezieht, hat sich innerhalb von zwei Wochen nach dem Einzug bei der Meldebehörde anzumelden.",
+      "source_url": "https://www.gesetze-im-internet.de/bmg/__17.html",
+      "source_title": "§ 17 BMG - Einzelnorm (Bundesmeldegesetz)",
+      "checked": "2026-12-02"
+    },
+    "a12": {
+      "id": "a12",
+      "claim_en": "Berlin: registration can be done online or in person at a Bürgeramt.",
+      "quote_de": "Sie können die Anmeldung online erledigen oder vor Ort im Bürgeramt.",
+      "source_url": "https://service.berlin.de/dienstleistung/120686/",
+      "source_title": "Wohnsitz - Alleinige Wohnung oder Hauptwohnung anmelden - Service Berlin",
+      "checked": "2026-12-02"
+    },
+    "a13": {
+      "id": "a13",
+      "claim_en": "Berlin online registration is only for adults who are German or EU citizens and who moved within Germany; it needs a BundID account and an ID card / EU eID card with online function and PIN.",
+      "quote_de": "Sie sind volljährig und besitzen die deutsche Staatsbürgerschaft oder sind EU-Bürger/-in und Sie sind innerhalb Deutschlands umgezogen.",
+      "source_url": "https://service.berlin.de/dienstleistung/120686/",
+      "source_title": "Wohnsitz - Alleinige Wohnung oder Hauptwohnung anmelden - Service Berlin",
+      "checked": "2026-12-02"
+    },
+    "a14": {
+      "id": "a14",
+      "claim_en": "Berlin: online registration is not possible with an electronic residence permit (eAT), so non-EU nationals register in person.",
+      "quote_de": "Die Online-Anmeldung ist mit einem elektronischen Aufenthaltstitel (eAT) nicht möglich.",
+      "source_url": "https://service.berlin.de/dienstleistung/120686/",
+      "source_title": "Wohnsitz - Alleinige Wohnung oder Hauptwohnung anmelden - Service Berlin",
+      "checked": "2026-12-02"
+    },
+    "a15": {
+      "id": "a15",
+      "claim_en": "Berlin in person: book an appointment at a Bürgeramt and attend in person or via a representative.",
+      "quote_de": "Vereinbaren Sie einen Termin im Bürgeramt und erscheinen Sie persönlich oder in Vertretung.",
+      "source_url": "https://service.berlin.de/dienstleistung/120686/",
+      "source_title": "Wohnsitz - Alleinige Wohnung oder Hauptwohnung anmelden - Service Berlin",
+      "checked": "2026-12-02"
+    },
+    "a16": {
+      "id": "a16",
+      "claim_en": "Berlin in person: foreign nationals bring their national passport or passport substitute, together with the eAT where they have one; bring originals for everyone moving.",
+      "quote_de": "Nationalpass oder Passersatzpapiere oder Reisepass ggf. zusammen mit dem eAT, für ausländische Staatsangehörige",
+      "source_url": "https://service.berlin.de/dienstleistung/120686/",
+      "source_title": "Wohnsitz - Alleinige Wohnung oder Hauptwohnung anmelden - Service Berlin",
+      "checked": "2026-12-02"
+    },
+    "a17": {
+      "id": "a17",
+      "claim_en": "Berlin: a rental contract does not replace the landlord confirmation (Wohnungsgeberbestätigung).",
+      "quote_de": "Die Vorlage eines Mietvertrages ersetzt nicht die Wohnungsgeberbestätigung.",
+      "source_url": "https://service.berlin.de/dienstleistung/120686/",
+      "source_title": "Wohnsitz - Alleinige Wohnung oder Hauptwohnung anmelden - Service Berlin",
+      "checked": "2026-12-02"
+    },
+    "a18": {
+      "id": "a18",
+      "claim_en": "Berlin: for a first registration in Berlin, civil-status documents (e.g. marriage or birth certificate) may additionally be required, so bring any you have.",
+      "quote_de": "Für Ihre erste Anmeldung in Berlin ist es ggf. zusätzlich erforderlich, Personenstandsurkunden (wie z.B.: Heirats-, Geburtsurkunde) vorzulegen.",
+      "source_url": "https://service.berlin.de/dienstleistung/120686/",
+      "source_title": "Wohnsitz - Alleinige Wohnung oder Hauptwohnung anmelden - Service Berlin",
+      "checked": "2026-12-02"
+    },
+    "a19": {
+      "id": "a19",
+      "claim_en": "Berlin: registration has no fee.",
+      "quote_de": "Gebühren keine",
+      "source_url": "https://service.berlin.de/dienstleistung/120686/",
+      "source_title": "Wohnsitz - Alleinige Wohnung oder Hauptwohnung anmelden - Service Berlin",
+      "checked": "2026-12-02"
+    },
+    "a20": {
+      "id": "a20",
+      "claim_en": "Berlin in person: after the documents are checked you receive the registration confirmation (Meldebestätigung) immediately; average processing time is listed as 'immediately'.",
+      "quote_de": "Nach Prüfung der Unterlagen erhalten Sie sofort die Meldebestätigung.",
+      "source_url": "https://service.berlin.de/dienstleistung/120686/",
+      "source_title": "Wohnsitz - Alleinige Wohnung oder Hauptwohnung anmelden - Service Berlin",
+      "checked": "2026-12-02"
+    },
+    "a21": {
+      "id": "a21",
+      "claim_en": "Berlin representation: give the representative a written power of attorney and the registration form, which you must sign yourself.",
+      "quote_de": "Bei Vertretung geben Sie der anderen Person eine Vollmacht und das ausgefüllte Anmelde-Formular mit.",
+      "source_url": "https://service.berlin.de/dienstleistung/120686/",
+      "source_title": "Wohnsitz - Alleinige Wohnung oder Hauptwohnung anmelden - Service Berlin",
+      "checked": "2026-12-02"
+    },
+    "a22": {
+      "id": "a22",
+      "claim_en": "Berlin online: enter the new address and, if renting, upload the landlord's move-in confirmation; the digital confirmation is then downloadable from the BundID account.",
+      "quote_de": "laden Sie, falls Sie zur Miete wohnen, die Einzugsbestätigung des Wohnungsgebers/Vermietenden hoch",
+      "source_url": "https://service.berlin.de/dienstleistung/120686/",
+      "source_title": "Wohnsitz - Alleinige Wohnung oder Hauptwohnung anmelden - Service Berlin",
+      "checked": "2026-12-02"
+    },
+    "a23": {
+      "id": "a23",
+      "claim_en": "Berlin: refugees from Ukraine, asylum seekers and people with a Duldung or Grenzübertrittsbescheinigung register at the Flüchtlingsbürgeramt Mitte.",
+      "quote_de": "Zuständig für Geflüchtete aus der Ukraine, Asylbewerberinnen und Asylbewerber sowie Personen mit Duldung oder Grenzübertrittsbescheinigung aus gesamt Berlin.",
+      "source_url": "https://service.berlin.de/dienstleistung/120686/",
+      "source_title": "Wohnsitz - Alleinige Wohnung oder Hauptwohnung anmelden - Service Berlin",
+      "checked": "2026-12-02"
+    },
+    "a3": {
+      "id": "a3",
+      "claim_en": "The landlord (Wohnungsgeber) must confirm the move-in to the tenant in writing (or electronically to the authority) within the same two-week period.",
+      "quote_de": "der meldepflichtigen Person den Einzug schriftlich oder gegenüber der Meldebehörde nach Absatz 4 auch elektronisch innerhalb der in § 17 Absatz 1 genannten Frist zu bestätigen",
+      "source_url": "https://www.gesetze-im-internet.de/bmg/__19.html",
+      "source_title": "§ 19 BMG - Einzelnorm (Bundesmeldegesetz)",
+      "checked": "2026-12-02"
+    },
+    "a4": {
+      "id": "a4",
+      "claim_en": "If the landlord refuses or the confirmation does not arrive in time, the person registering must tell the registration office without delay.",
+      "quote_de": "so hat die meldepflichtige Person dies der Meldebehörde unverzüglich mitzuteilen.",
+      "source_url": "https://www.gesetze-im-internet.de/bmg/__19.html",
+      "source_title": "§ 19 BMG - Einzelnorm (Bundesmeldegesetz)",
+      "checked": "2026-12-02"
+    },
+    "a6": {
+      "id": "a6",
+      "claim_en": "To register, the person submits a registration form together with an identity card or a recognised valid passport (or passport substitute) and the landlord confirmation.",
+      "quote_de": "zusammen mit dem Personalausweis, dem vorläufigen Personalausweis, dem Ersatz-Personalausweis, dem anerkannten und gültigen Pass oder Passersatzpapier sowie der Bestätigung des Wohnungsgebers",
+      "source_url": "https://www.gesetze-im-internet.de/bmg/__23.html",
+      "source_title": "§ 23 BMG - Einzelnorm (Bundesmeldegesetz)",
+      "checked": "2026-12-02"
+    },
+    "a7": {
+      "id": "a7",
+      "claim_en": "After registering, the person receives a free written (or, for online registration, electronic) confirmation of registration (amtliche Meldebestätigung).",
+      "quote_de": "Die meldepflichtige Person erhält unentgeltlich eine schriftliche oder, sofern die An- oder Abmeldung elektronisch durchgeführt wird, eine elektronische Bestätigung über die An- oder Abmeldung",
+      "source_url": "https://www.gesetze-im-internet.de/bmg/__24.html",
+      "source_title": "§ 24 BMG - Einzelnorm (Bundesmeldegesetz)",
+      "checked": "2026-12-02"
+    },
+    "a9": {
+      "id": "a9",
+      "claim_en": "Not registering, registering incorrectly or registering late (§ 17(1)) is an administrative offence; § 54(3) sets a fine of up to EUR 1,000 for it (up to EUR 50,000 only for offering a fake registration address).",
+      "quote_de": "in den übrigen Fällen mit einer Geldbuße bis zu tausend Euro geahndet werden",
+      "source_url": "https://www.gesetze-im-internet.de/bmg/__54.html",
+      "source_title": "§ 54 BMG - Einzelnorm (Bundesmeldegesetz)",
+      "checked": "2026-12-02"
+    }
+  }
+}

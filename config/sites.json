@@ -1,0 +1,44 @@
+{
+  "$comment": "One entry per published site. Each site is its own origin. 'local' origins use the loopback hosts the runtime accepts over http (127.0.0.1, localhost, [::1]); offices share localhost on separate ports, which is fine locally because offices never hold a key; 'prod' origins are the HTTPS hosts. scripts/build.mjs --target local|prod picks one set.",
+  "sites": {
+    "desk": {
+      "kind": "desk",
+      "network": "arrival_desk",
+      "front": "arrival_desk_assistant",
+      "local": "http://127.0.0.1:8080",
+      "prod": "https://ankommen-desk.pages.dev"
+    },
+    "buergeramt": {
+      "kind": "office",
+      "network": "registration_desk",
+      "front": "registration_guide",
+      "steps": ["anmeldung"],
+      "local": "http://localhost:8081",
+      "prod": "https://ankommen-registration.pages.dev"
+    },
+    "krankenkasse": {
+      "kind": "office",
+      "network": "insurance_desk",
+      "front": "insurance_guide",
+      "steps": ["krankenversicherung"],
+      "local": "http://localhost:8082",
+      "prod": "https://ankommen-insurance.pages.dev"
+    },
+    "bank": {
+      "kind": "office",
+      "network": "bank_desk",
+      "front": "bank_guide",
+      "steps": ["bankkonto"],
+      "local": "http://localhost:8083",
+      "prod": "https://ankommen-bank.pages.dev"
+    },
+    "auslaenderbehoerde": {
+      "kind": "office",
+      "network": "permit_desk",
+      "front": "permit_guide",
+      "steps": ["aufenthaltstitel"],
+      "local": "http://[::1]:8084",
+      "prod": "https://ankommen-permit.pages.dev"
+    }
+  }
+}

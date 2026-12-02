@@ -1,0 +1,369 @@
+{
+  "checked": "2026-12-02",
+  "office": {
+    "id": "krankenkasse",
+    "name_en": "Ankommen health insurance guide",
+    "short_en": "health insurance",
+    "topic_en": "health insurance (Krankenversicherung)",
+    "lede_en": "Who must be insured in Germany, which Krankenkasse rules apply to employees, students and the self-employed, and the deadlines, for EU and non-EU newcomers.",
+    "primary": "#0f766e"
+  },
+  "steps": [
+    {
+      "id": "krankenversicherung",
+      "title_en": "Get health insurance",
+      "title_de": "Krankenversicherung abschließen",
+      "applies": null,
+      "summary_en": "Everyone who lives in Germany must have health insurance. Employees under the income limit are compulsorily insured in statutory insurance and choose a Krankenkasse; students usually are too. People whose main occupation is self-employment are not compulsorily insured there but must still have cover.",
+      "deadline": {
+        "text_en": "Tell your employer (the body that must register you) which Krankenkasse you chose without delay, and no later than two weeks after compulsory insurance starts. If you do not, the employer registers you with your last Krankenkasse, or if you had none, with a Krankenkasse of its choosing, and informs you in text form.",
+        "basis": "SGB V §175(3); SGB V §186(1)",
+        "fact": "b9"
+      },
+      "deadline_variants": [
+        {
+          "who": {
+            "activities": [
+              "student"
+            ]
+          },
+          "text_en": "Before you enrol: prove your insurance status to the university; your Krankenkasse reports it.",
+          "basis": "SGB V § 199a",
+          "fact": "b17"
+        },
+        {
+          "who": {
+            "activities": [
+              "self_employed",
+              "other"
+            ]
+          },
+          "text_en": "Insurance is compulsory while you live in Germany. Taking out private cover more than one month after the duty starts costs a surcharge of one monthly premium per month uninsured.",
+          "basis": "VVG § 193",
+          "fact": "b3"
+        }
+      ],
+      "documents": [
+        {
+          "en": "Confirmation of membership from the Krankenkasse; it also reports your membership to the employer electronically",
+          "de": "Mitgliedschaftsbestätigung der Krankenkasse (Rückmeldung im elektronischen Meldeverfahren)",
+          "fact": "b12",
+          "who": {
+            "activities": [
+              "employee"
+            ]
+          }
+        },
+        {
+          "en": "Electronic health card (eGK), issued by the Krankenkasse to every insured person",
+          "de": "Elektronische Gesundheitskarte (eGK)",
+          "fact": "b20",
+          "who": {
+            "activities": [
+              "employee",
+              "student"
+            ]
+          }
+        },
+        {
+          "en": "Insurance status reported by the Krankenkasse to the university before enrolment",
+          "de": "Meldung des Versichertenstatus an die Hochschule",
+          "fact": "b18",
+          "who": {
+            "activities": [
+              "student"
+            ]
+          }
+        }
+      ],
+      "notes": [
+        {
+          "en": "If you are privately insured and need a residence permit in Berlin: the insurer's certificate on scope and cost of cover (§ 257(2a) SGB V).",
+          "who": {
+            "groups": [
+              "non_eu"
+            ]
+          },
+          "fact": "b63"
+        },
+        {
+          "en": "Employees are compulsorily insured in statutory insurance unless their regular pay is above the limit: EUR 77,400 a year (EUR 6,450 a month) in 2026.",
+          "who": {
+            "activities": [
+              "employee"
+            ]
+          },
+          "fact": "b6"
+        },
+        {
+          "en": "Membership starts on the first day of your job.",
+          "who": {
+            "activities": [
+              "employee"
+            ]
+          },
+          "fact": "b11"
+        },
+        {
+          "en": "Your employer needs to know your Krankenkasse, which collects the social insurance contributions.",
+          "who": {
+            "activities": [
+              "employee"
+            ]
+          },
+          "fact": "b15"
+        },
+        {
+          "en": "Students enrolled at state or state-recognised universities are compulsorily insured, as a rule up to age 30, unless they have a claim to benefits under international law.",
+          "who": {
+            "activities": [
+              "student"
+            ]
+          },
+          "fact": "b16"
+        },
+        {
+          "en": "Before enrolment, ask your Krankenkasse to report your insurance status to the university.",
+          "who": {
+            "activities": [
+              "student"
+            ]
+          },
+          "fact": "b17"
+        },
+        {
+          "en": "Students can apply to be exempted within three months of compulsory insurance starting.",
+          "who": {
+            "activities": [
+              "student"
+            ]
+          },
+          "fact": "b19"
+        },
+        {
+          "en": "If your main occupation is self-employment you are not compulsorily insured as an employee or student; you must still have health cost insurance, for example a private policy. Applying more than one month late costs a surcharge.",
+          "who": {
+            "activities": [
+              "self_employed",
+              "other"
+            ]
+          },
+          "fact": "b23"
+        },
+        {
+          "en": "For an EU Blue Card in Berlin you need German statutory or comparable private insurance; foreign insurance is generally not enough.",
+          "who": {
+            "groups": [
+              "non_eu"
+            ],
+            "activities": [
+              "employee"
+            ]
+          },
+          "fact": "b62"
+        }
+      ],
+      "cost_en": "Contribution rates were not checked in this pass. For private cover under VVG §193, applying more than one month after the duty arises costs a one-off premium surcharge of one monthly premium for each further started month uninsured.",
+      "cost_fact": "b3",
+      "how_en": [
+        "Pick a Krankenkasse. Employees can choose among the local AOK, any Ersatzkasse, their company BKK, or their spouse's Krankenkasse. Students can also pick the AOK at their university's location.",
+        "Declare your choice to that Krankenkasse. It may not refuse your membership.",
+        "Employees: give your employer the Krankenkasse's name without delay, and within two weeks of starting work at the latest.",
+        "The Krankenkasse confirms your membership to the employer electronically, and later sends you your eGK card.",
+        "Students: before enrolment, ask your Krankenkasse to report your insurance status to the university.",
+        "You stay with the Krankenkasse you chose for at least 12 months."
+      ],
+      "berlin": {
+        "how_en": [
+          "No Berlin-specific procedure: Krankenkassen are chosen and joined under federal law.",
+          "If you need a residence permit, keep a copy of your eGK (front and back) or a current confirmation from the Krankenkasse for the LEA."
+        ],
+        "links": [
+          {
+            "label": "BMG: Choosing and changing Krankenkasse",
+            "url": "https://www.bundesgesundheitsministerium.de/themen/krankenversicherung/online-ratgeber-krankenversicherung/krankenversicherung/wahl-und-wechsel-der-krankenkasse"
+          },
+          {
+            "label": "SGB V §175 (choice of Krankenkasse)",
+            "url": "https://www.gesetze-im-internet.de/sgb_5/__175.html"
+          }
+        ]
+      },
+      "facts": [
+        "b12",
+        "b20",
+        "b18",
+        "b63",
+        "b6",
+        "b11",
+        "b15",
+        "b16",
+        "b17",
+        "b19",
+        "b23",
+        "b62",
+        "b9",
+        "b3",
+        "b7",
+        "b85",
+        "b21",
+        "b8",
+        "b22"
+      ]
+    }
+  ],
+  "facts": {
+    "b11": {
+      "id": "b11",
+      "claim_en": "Membership of an employee who is compulsorily insured starts on the day the employment begins.",
+      "quote_de": "Die Mitgliedschaft versicherungspflichtig Beschäftigter beginnt mit dem Tag des Eintritts in das Beschäftigungsverhältnis.",
+      "source_url": "https://www.gesetze-im-internet.de/sgb_5/__186.html",
+      "source_title": "§ 186 SGB 5 - Einzelnorm",
+      "checked": "2026-12-02"
+    },
+    "b12": {
+      "id": "b12",
+      "claim_en": "After the registration, the Krankenkasse reports back to the employer electronically whether the membership exists.",
+      "quote_de": "Nach Eingang der Anmeldung hat die Krankenkasse der zur Meldung verpflichteten Stelle im elektronischen Meldeverfahren das Bestehen oder Nichtbestehen der Mitgliedschaft zurückzumelden.",
+      "source_url": "https://www.gesetze-im-internet.de/sgb_5/__175.html",
+      "source_title": "§ 175 SGB 5 - Einzelnorm",
+      "checked": "2026-12-02"
+    },
+    "b15": {
+      "id": "b15",
+      "claim_en": "The collecting agency for the total social insurance contribution is the employee's Krankenkasse. This is why the employer needs to know which Krankenkasse you chose.",
+      "quote_de": "Zuständige Einzugsstelle für den Gesamtsozialversicherungsbeitrag ist die Krankenkasse, von der die Krankenversicherung durchgeführt wird.",
+      "source_url": "https://www.gesetze-im-internet.de/sgb_4/__28i.html",
+      "source_title": "§ 28i SGB 4 - Einzelnorm",
+      "checked": "2026-12-02"
+    },
+    "b16": {
+      "id": "b16",
+      "claim_en": "Students enrolled at state or state-recognised universities are compulsorily insured, whether or not they live in Germany. This applies only if they have no claim to benefits in kind under supranational or international law, and generally only up to age 30.",
+      "quote_de": "Studenten, die an staatlichen oder staatlich anerkannten Hochschulen eingeschrieben sind, unabhängig davon, ob sie ihren Wohnsitz oder gewöhnlichen Aufenthalt im Inland haben",
+      "source_url": "https://www.gesetze-im-internet.de/sgb_5/__5.html",
+      "source_title": "§ 5 SGB 5 - Einzelnorm",
+      "checked": "2026-12-02"
+    },
+    "b17": {
+      "id": "b17",
+      "claim_en": "Before enrolment, every prospective student must prove to the university that they are (or will be) in statutory health insurance, or that they are not, because they are exempt or not subject to compulsory insurance.",
+      "quote_de": "Jeder Studieninteressierte hat gegenüber der staatlichen oder staatlich anerkannten Hochschule vor der Einschreibung nachzuweisen, dass er in der gesetzlichen Krankenversicherung versichert ist",
+      "source_url": "https://www.gesetze-im-internet.de/sgb_5/__199a.html",
+      "source_title": "§ 199a SGB 5 - Einzelnorm",
+      "checked": "2026-12-02"
+    },
+    "b18": {
+      "id": "b18",
+      "claim_en": "The student asks the Krankenkasse to report their insurance status directly to the university.",
+      "quote_de": "Der Studieninteressierte fordert bei der Krankenkasse an, dass die Krankenkasse den Nachweis über seinen Versichertenstatus nach Satz 1 an die staatliche oder staatlich anerkannte Hochschule meldet.",
+      "source_url": "https://www.gesetze-im-internet.de/sgb_5/__199a.html",
+      "source_title": "§ 199a SGB 5 - Einzelnorm",
+      "checked": "2026-12-02"
+    },
+    "b19": {
+      "id": "b19",
+      "claim_en": "Students can apply to be exempted from compulsory insurance. The application must reach the Krankenkasse within three months of the compulsory insurance starting, and the exemption cannot be revoked.",
+      "quote_de": "Der Antrag ist innerhalb von drei Monaten nach Beginn der Versicherungspflicht bei der Krankenkasse zu stellen.",
+      "source_url": "https://www.gesetze-im-internet.de/sgb_5/__8.html",
+      "source_title": "§ 8 SGB 5 - Einzelnorm",
+      "checked": "2026-12-02"
+    },
+    "b20": {
+      "id": "b20",
+      "claim_en": "The Krankenkasse issues an electronic health card (eGK) to every insured person.",
+      "quote_de": "Die Krankenkasse stellt für jeden Versicherten eine elektronische Gesundheitskarte aus.",
+      "source_url": "https://www.gesetze-im-internet.de/sgb_5/__291.html",
+      "source_title": "§ 291 SGB 5 - Einzelnorm",
+      "checked": "2026-12-02"
+    },
+    "b21": {
+      "id": "b21",
+      "claim_en": "Students can additionally choose the local AOK (Ortskrankenkasse) at their university's location.",
+      "quote_de": "Studentinnen und Studenten können zusätzlich die Ortskrankenkassen am Hochschulort wählen.",
+      "source_url": "https://www.bundesgesundheitsministerium.de/themen/krankenversicherung/online-ratgeber-krankenversicherung/krankenversicherung/wahl-und-wechsel-der-krankenkasse",
+      "source_title": "Wechsel zwischen Krankenkassen | BMG",
+      "checked": "2026-12-02"
+    },
+    "b22": {
+      "id": "b22",
+      "claim_en": "Members are bound to the Krankenkasse they chose for at least twelve months.",
+      "quote_de": "Versicherungspflichtige und Versicherungsberechtigte sind an die von ihnen gewählte Krankenkasse mindestens zwölf Monate gebunden.",
+      "source_url": "https://www.gesetze-im-internet.de/sgb_5/__175.html",
+      "source_title": "§ 175 SGB 5 - Einzelnorm",
+      "checked": "2026-12-02"
+    },
+    "b23": {
+      "id": "b23",
+      "claim_en": "People whose main occupation is self-employment are not compulsorily insured under the employee and student categories (§5(1) nos. 1 and 5 to 12).",
+      "quote_de": "Nach Absatz 1 Nr. 1 oder 5 bis 12 ist nicht versicherungspflichtig, wer hauptberuflich selbständig erwerbstätig ist.",
+      "source_url": "https://www.gesetze-im-internet.de/sgb_5/__5.html",
+      "source_title": "§ 5 SGB 5 - Einzelnorm",
+      "checked": "2026-12-02"
+    },
+    "b3": {
+      "id": "b3",
+      "claim_en": "Applying for private health cover more than one month after the duty arises costs a one-off premium surcharge: one monthly premium for each further started month uninsured, and one sixth of a monthly premium per month from the sixth month.",
+      "quote_de": "Wird der Vertragsabschluss später als einen Monat nach Entstehen der Pflicht nach Absatz 3 Satz 1 beantragt, ist ein Prämienzuschlag zu entrichten.",
+      "source_url": "https://www.gesetze-im-internet.de/vvg_2008/__193.html",
+      "source_title": "§ 193 VVG - Einzelnorm",
+      "checked": "2026-12-02"
+    },
+    "b6": {
+      "id": "b6",
+      "claim_en": "In 2026 the Versicherungspflichtgrenze in statutory health insurance is EUR 77,400 a year, or EUR 6,450 a month. In 2025 it was EUR 73,800. The Deutsche Rentenversicherung table gives the same figures.",
+      "quote_de": "Die Versicherungspflichtgrenze in der gesetzlichen Krankenversicherung beläuft sich 2026 auf jährlich 77.400 Euro beziehungsweise monatlich 6.450 Euro.",
+      "source_url": "https://www.bundesregierung.de/breg-de/aktuelles/beitragsgemessungsgrenzen-2386514",
+      "source_title": "Beitragsbemessungsgrenzen 2026 | Bundesregierung",
+      "checked": "2026-12-02"
+    },
+    "b62": {
+      "id": "b62",
+      "claim_en": "Berlin Blue Card requirement: you must have German statutory or comparable private health insurance; foreign insurance is generally not enough.",
+      "quote_de": "Sie sind in Deutschland krankenversichert, entweder in der gesetzlichen Krankenversicherung oder in einer vergleichbaren privaten Krankenversicherung. Eine ausländische Krankenversicherung genügt grundsätzlich nicht.",
+      "source_url": "https://service.berlin.de/dienstleistung/324659/",
+      "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de",
+      "checked": "2026-12-02"
+    },
+    "b63": {
+      "id": "b63",
+      "claim_en": "Berlin proof of health insurance: for statutory insurance, a copy of the eGK (front and back) or a current confirmation; for private insurance, the insurer's certificate under §257(2a) SGB V.",
+      "quote_de": "bei einer gesetzlichen Krankenversicherung: elektronische Gesundheitskarte (Kopie Vorder- und Rückseite) oder eine aktuelle Bestätigung der Krankenversicherung",
+      "source_url": "https://service.berlin.de/dienstleistung/324659/",
+      "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de",
+      "checked": "2026-12-02"
+    },
+    "b7": {
+      "id": "b7",
+      "claim_en": "People who are compulsorily insured become members of the Krankenkasse they choose.",
+      "quote_de": "Versicherungspflichtige (§ 5) und Versicherungsberechtigte (§ 9) sind Mitglied der von ihnen gewählten Krankenkasse",
+      "source_url": "https://www.gesetze-im-internet.de/sgb_5/__173.html",
+      "source_title": "§ 173 SGB 5 - Einzelnorm",
+      "checked": "2026-12-02"
+    },
+    "b8": {
+      "id": "b8",
+      "claim_en": "You make your choice by declaring it to the chosen Krankenkasse, which may not refuse membership.",
+      "quote_de": "Die Ausübung des Wahlrechts ist gegenüber der gewählten Krankenkasse zu erklären. Diese darf die Mitgliedschaft nicht ablehnen",
+      "source_url": "https://www.gesetze-im-internet.de/sgb_5/__175.html",
+      "source_title": "§ 175 SGB 5 - Einzelnorm",
+      "checked": "2026-12-02"
+    },
+    "b85": {
+      "id": "b85",
+      "claim_en": "Compulsorily insured people can choose the local AOK (Ortskrankenkasse) of their place of work or residence, any Ersatzkasse, or, among other options, their company's BKK if they work for that company.",
+      "quote_de": "die Ortskrankenkasse des Beschäftigungs- oder Wohnorts, 2. jede Ersatzkasse",
+      "source_url": "https://www.gesetze-im-internet.de/sgb_5/__173.html",
+      "source_title": "§ 173 SGB 5 - Einzelnorm",
+      "checked": "2026-12-02"
+    },
+    "b9": {
+      "id": "b9",
+      "claim_en": "If you have not told your employer (the body obliged to register you) your chosen Krankenkasse within two weeks of compulsory insurance starting, the employer registers you: with your last Krankenkasse, or if you had none, with an eligible Krankenkasse it chooses. It must then inform you in text form.",
+      "quote_de": "Hat der Versicherungspflichtige der zur Meldung verpflichteten Stelle nicht spätestens zwei Wochen nach Eintritt der Versicherungspflicht Angaben über die gewählte Krankenkasse gemacht",
+      "source_url": "https://www.gesetze-im-internet.de/sgb_5/__175.html",
+      "source_title": "§ 175 SGB 5 - Einzelnorm",
+      "checked": "2026-12-02"
+    }
+  }
+}

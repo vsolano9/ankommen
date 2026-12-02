@@ -1,0 +1,7 @@
+Ankommen
+Copyright 2026 Victor Solano
+
+This product includes the agentify-website skill and browser runtime from
+https://github.com/cognizant-ai-labs/agentic-web (Apache-2.0, Cognizant AI Lab),
+in vendor/agentify-website/, and src/shared/assistant-mount.js adapted from its
+templates/site.js.

@@ -1,0 +1,767 @@
+{
+  "checked": "2026-12-02",
+  "steps": [
+    {
+      "id": "anmeldung",
+      "office_en": "Residents' registration office (in Berlin: any Bürgeramt)",
+      "office_de": "Meldebehörde (in Berlin: Bürgeramt)",
+      "title_en": "Register your address",
+      "title_de": "Anmeldung einer Wohnung",
+      "applies_to": "everyone who moves into a dwelling in Germany (exceptions: stays up to 3 months for people living abroad, up to 6 months for people already registered in Germany)",
+      "requires": [
+        "Wohnungsgeberbestätigung (landlord's move-in confirmation)",
+        "valid passport or ID card (plus eAT residence card if you have one)"
+      ],
+      "unlocks": [
+        "steuer_id: the BZSt assigns your tax ID once the registration office sends it your data (fact s1)",
+        "rundfunkbeitrag: the registration office passes move data to the Beitragsservice, which writes to adults without a fee account (fact r15)"
+      ],
+      "deadline": {
+        "days": 14,
+        "from": "the day you move in",
+        "text_en": "Register within two weeks of moving in. Late or missing registration is an administrative offence with a fine of up to EUR 1,000 (fact a9).",
+        "basis": "BMG § 17(1); fine: BMG § 54(2) no. 1 and (3)",
+        "fact": "a1"
+      },
+      "documents": [
+        {
+          "en": "Completed and signed registration form (Meldeschein / Anmeldeformular)",
+          "de": "Meldeschein (Anmeldeformular)",
+          "who": "everyone",
+          "fact": "a6"
+        },
+        {
+          "en": "Valid ID card or recognised valid passport / passport substitute",
+          "de": "Personalausweis oder anerkannter und gültiger Pass oder Passersatzpapier",
+          "who": "everyone",
+          "fact": "a6"
+        },
+        {
+          "en": "National passport or passport substitute, with the eAT residence card if you have one",
+          "de": "Nationalpass oder Passersatzpapiere, ggf. zusammen mit dem eAT",
+          "who": "foreign_nationals (Berlin, in person)",
+          "fact": "a16"
+        },
+        {
+          "en": "Landlord's move-in confirmation (a rental contract does not replace it)",
+          "de": "Wohnungsgeberbestätigung (Einzugsbestätigung des Wohnungsgebers)",
+          "who": "everyone",
+          "fact": "a17"
+        },
+        {
+          "en": "Civil-status certificates such as marriage or birth certificate, if available",
+          "de": "Personenstandsurkunden (z. B. Heirats-, Geburtsurkunde)",
+          "who": "first registration in Berlin (may be required)",
+          "fact": "a18"
+        },
+        {
+          "en": "Written power of attorney plus the form signed by you",
+          "de": "Schriftliche Vollmacht und selbst unterschriebenes Anmeldeformular",
+          "who": "only if someone registers for you",
+          "fact": "a21"
+        }
+      ],
+      "cost_en": "Free: no fee in Berlin (fact a19); the confirmation of registration is free by law (fact a7).",
+      "how_en": [
+        "Ask your landlord for the signed move-in confirmation (they must give it within two weeks; tell the office if they refuse) (facts a3, a4).",
+        "Fill in the registration form.",
+        "Register within 14 days of moving in, online or in person (facts a1, a12).",
+        "Keep the confirmation of registration (Meldebestätigung) you receive (fact a7)."
+      ],
+      "berlin": {
+        "how_en": [
+          "Online (only German or EU citizens aged 18+ who moved within Germany, with BundID and an eID-enabled ID card; not possible with an eAT) (facts a13, a14): start the online service, enter the new address, upload the landlord confirmation, then download the digital Meldebestätigung from BundID (fact a22).",
+          "In person (everyone else, including non-EU nationals and people arriving from abroad): book an appointment at any Bürgeramt, bring the form, originals of passports/ID (+eAT) for everyone moving and the landlord confirmation; you get the Meldebestätigung immediately (facts a15, a16, a20).",
+          "Refugees from Ukraine, asylum seekers and people with a Duldung go to the Flüchtlingsbürgeramt Mitte (fact a23)."
+        ],
+        "links": [
+          {
+            "label": "Service Berlin: Anmeldung einer Wohnung",
+            "url": "https://service.berlin.de/dienstleistung/120686/"
+          },
+          {
+            "label": "Berlin appointment booking (Terminvereinbarung)",
+            "url": "https://service.berlin.de/terminvereinbarung/"
+          },
+          {
+            "label": "Online registration (BundID required)",
+            "url": "https://serviceportal.gemeinsamonline.de/Onlinedienste/Service/Entry/EWA"
+          }
+        ]
+      },
+      "facts": [
+        {
+          "id": "a1",
+          "claim_en": "Anyone who moves into a dwelling must register with the registration office within two weeks of moving in.",
+          "quote_de": "Wer eine Wohnung bezieht, hat sich innerhalb von zwei Wochen nach dem Einzug bei der Meldebehörde anzumelden.",
+          "source_url": "https://www.gesetze-im-internet.de/bmg/__17.html",
+          "source_title": "§ 17 BMG - Einzelnorm (Bundesmeldegesetz)",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "a2",
+          "claim_en": "Registration of children under 16 is the duty of the person whose dwelling they move into.",
+          "quote_de": "Die An- oder Abmeldung für Personen unter 16 Jahren obliegt denjenigen, in deren Wohnung die Personen unter 16 Jahren einziehen",
+          "source_url": "https://www.gesetze-im-internet.de/bmg/__17.html",
+          "source_title": "§ 17 BMG - Einzelnorm (Bundesmeldegesetz)",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "a3",
+          "claim_en": "The landlord (Wohnungsgeber) must confirm the move-in to the tenant in writing (or electronically to the authority) within the same two-week period.",
+          "quote_de": "der meldepflichtigen Person den Einzug schriftlich oder gegenüber der Meldebehörde nach Absatz 4 auch elektronisch innerhalb der in § 17 Absatz 1 genannten Frist zu bestätigen",
+          "source_url": "https://www.gesetze-im-internet.de/bmg/__19.html",
+          "source_title": "§ 19 BMG - Einzelnorm (Bundesmeldegesetz)",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "a4",
+          "claim_en": "If the landlord refuses or the confirmation does not arrive in time, the person registering must tell the registration office without delay.",
+          "quote_de": "so hat die meldepflichtige Person dies der Meldebehörde unverzüglich mitzuteilen.",
+          "source_url": "https://www.gesetze-im-internet.de/bmg/__19.html",
+          "source_title": "§ 19 BMG - Einzelnorm (Bundesmeldegesetz)",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "a5",
+          "claim_en": "The landlord confirmation must contain the landlord's name and address (and the owner's name if different), move-in date, address of the dwelling and the names of the people registering.",
+          "quote_de": "Die Bestätigung des Wohnungsgebers enthält folgende Daten:",
+          "source_url": "https://www.gesetze-im-internet.de/bmg/__19.html",
+          "source_title": "§ 19 BMG - Einzelnorm (Bundesmeldegesetz)",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "a6",
+          "claim_en": "To register, the person submits a registration form together with an identity card or a recognised valid passport (or passport substitute) and the landlord confirmation.",
+          "quote_de": "zusammen mit dem Personalausweis, dem vorläufigen Personalausweis, dem Ersatz-Personalausweis, dem anerkannten und gültigen Pass oder Passersatzpapier sowie der Bestätigung des Wohnungsgebers",
+          "source_url": "https://www.gesetze-im-internet.de/bmg/__23.html",
+          "source_title": "§ 23 BMG - Einzelnorm (Bundesmeldegesetz)",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "a7",
+          "claim_en": "After registering, the person receives a free written (or, for online registration, electronic) confirmation of registration (amtliche Meldebestätigung).",
+          "quote_de": "Die meldepflichtige Person erhält unentgeltlich eine schriftliche oder, sofern die An- oder Abmeldung elektronisch durchgeführt wird, eine elektronische Bestätigung über die An- oder Abmeldung",
+          "source_url": "https://www.gesetze-im-internet.de/bmg/__24.html",
+          "source_title": "§ 24 BMG - Einzelnorm (Bundesmeldegesetz)",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "a8",
+          "claim_en": "A separate registration certificate (Meldebescheinigung) can be requested from the registration office at any time; the electronic one is free.",
+          "quote_de": "Die Meldebehörde erteilt der betroffenen Person auf deren Antrag eine schriftliche oder elektronische Meldebescheinigung.",
+          "source_url": "https://www.gesetze-im-internet.de/bmg/__18.html",
+          "source_title": "§ 18 BMG - Einzelnorm (Bundesmeldegesetz)",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "a9",
+          "claim_en": "Not registering, registering incorrectly or registering late (§ 17(1)) is an administrative offence; § 54(3) sets a fine of up to EUR 1,000 for it (up to EUR 50,000 only for offering a fake registration address).",
+          "quote_de": "in den übrigen Fällen mit einer Geldbuße bis zu tausend Euro geahndet werden",
+          "source_url": "https://www.gesetze-im-internet.de/bmg/__54.html",
+          "source_title": "§ 54 BMG - Einzelnorm (Bundesmeldegesetz)",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "a10",
+          "claim_en": "Exception: someone already registered in Germany who takes a dwelling for up to six months need not register it; people who normally live abroad and are not registered in Germany must register once their stay passes three months.",
+          "quote_de": "Für Personen, die sonst im Ausland wohnen und im Inland nicht nach § 17 Absatz 1 gemeldet sind, besteht diese Pflicht nach Ablauf von drei Monaten.",
+          "source_url": "https://www.gesetze-im-internet.de/bmg/__27.html",
+          "source_title": "§ 27 BMG - Einzelnorm (Bundesmeldegesetz)",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "a11",
+          "claim_en": "Berlin: you must register within 14 days of moving into your sole or main dwelling.",
+          "quote_de": "müssen Sie sich innerhalb von 14 Tagen nach Ihrem Einzug anmelden",
+          "source_url": "https://service.berlin.de/dienstleistung/120686/",
+          "source_title": "Wohnsitz - Alleinige Wohnung oder Hauptwohnung anmelden - Service Berlin",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "a12",
+          "claim_en": "Berlin: registration can be done online or in person at a Bürgeramt.",
+          "quote_de": "Sie können die Anmeldung online erledigen oder vor Ort im Bürgeramt.",
+          "source_url": "https://service.berlin.de/dienstleistung/120686/",
+          "source_title": "Wohnsitz - Alleinige Wohnung oder Hauptwohnung anmelden - Service Berlin",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "a13",
+          "claim_en": "Berlin online registration is only for adults who are German or EU citizens and who moved within Germany; it needs a BundID account and an ID card / EU eID card with online function and PIN.",
+          "quote_de": "Sie sind volljährig und besitzen die deutsche Staatsbürgerschaft oder sind EU-Bürger/-in und Sie sind innerhalb Deutschlands umgezogen.",
+          "source_url": "https://service.berlin.de/dienstleistung/120686/",
+          "source_title": "Wohnsitz - Alleinige Wohnung oder Hauptwohnung anmelden - Service Berlin",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "a14",
+          "claim_en": "Berlin: online registration is not possible with an electronic residence permit (eAT), so non-EU nationals register in person.",
+          "quote_de": "Die Online-Anmeldung ist mit einem elektronischen Aufenthaltstitel (eAT) nicht möglich.",
+          "source_url": "https://service.berlin.de/dienstleistung/120686/",
+          "source_title": "Wohnsitz - Alleinige Wohnung oder Hauptwohnung anmelden - Service Berlin",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "a15",
+          "claim_en": "Berlin in person: book an appointment at a Bürgeramt and attend in person or via a representative.",
+          "quote_de": "Vereinbaren Sie einen Termin im Bürgeramt und erscheinen Sie persönlich oder in Vertretung.",
+          "source_url": "https://service.berlin.de/dienstleistung/120686/",
+          "source_title": "Wohnsitz - Alleinige Wohnung oder Hauptwohnung anmelden - Service Berlin",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "a16",
+          "claim_en": "Berlin in person: foreign nationals bring their national passport or passport substitute, together with the eAT where they have one; bring originals for everyone moving.",
+          "quote_de": "Nationalpass oder Passersatzpapiere oder Reisepass ggf. zusammen mit dem eAT, für ausländische Staatsangehörige",
+          "source_url": "https://service.berlin.de/dienstleistung/120686/",
+          "source_title": "Wohnsitz - Alleinige Wohnung oder Hauptwohnung anmelden - Service Berlin",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "a17",
+          "claim_en": "Berlin: a rental contract does not replace the landlord confirmation (Wohnungsgeberbestätigung).",
+          "quote_de": "Die Vorlage eines Mietvertrages ersetzt nicht die Wohnungsgeberbestätigung.",
+          "source_url": "https://service.berlin.de/dienstleistung/120686/",
+          "source_title": "Wohnsitz - Alleinige Wohnung oder Hauptwohnung anmelden - Service Berlin",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "a18",
+          "claim_en": "Berlin: for a first registration in Berlin, civil-status documents (e.g. marriage or birth certificate) may additionally be required, so bring any you have.",
+          "quote_de": "Für Ihre erste Anmeldung in Berlin ist es ggf. zusätzlich erforderlich, Personenstandsurkunden (wie z.B.: Heirats-, Geburtsurkunde) vorzulegen.",
+          "source_url": "https://service.berlin.de/dienstleistung/120686/",
+          "source_title": "Wohnsitz - Alleinige Wohnung oder Hauptwohnung anmelden - Service Berlin",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "a19",
+          "claim_en": "Berlin: registration has no fee.",
+          "quote_de": "Gebühren keine",
+          "source_url": "https://service.berlin.de/dienstleistung/120686/",
+          "source_title": "Wohnsitz - Alleinige Wohnung oder Hauptwohnung anmelden - Service Berlin",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "a20",
+          "claim_en": "Berlin in person: after the documents are checked you receive the registration confirmation (Meldebestätigung) immediately; average processing time is listed as 'immediately'.",
+          "quote_de": "Nach Prüfung der Unterlagen erhalten Sie sofort die Meldebestätigung.",
+          "source_url": "https://service.berlin.de/dienstleistung/120686/",
+          "source_title": "Wohnsitz - Alleinige Wohnung oder Hauptwohnung anmelden - Service Berlin",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "a21",
+          "claim_en": "Berlin representation: give the representative a written power of attorney and the registration form, which you must sign yourself.",
+          "quote_de": "Bei Vertretung geben Sie der anderen Person eine Vollmacht und das ausgefüllte Anmelde-Formular mit.",
+          "source_url": "https://service.berlin.de/dienstleistung/120686/",
+          "source_title": "Wohnsitz - Alleinige Wohnung oder Hauptwohnung anmelden - Service Berlin",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "a22",
+          "claim_en": "Berlin online: enter the new address and, if renting, upload the landlord's move-in confirmation; the digital confirmation is then downloadable from the BundID account.",
+          "quote_de": "laden Sie, falls Sie zur Miete wohnen, die Einzugsbestätigung des Wohnungsgebers/Vermietenden hoch",
+          "source_url": "https://service.berlin.de/dienstleistung/120686/",
+          "source_title": "Wohnsitz - Alleinige Wohnung oder Hauptwohnung anmelden - Service Berlin",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "a23",
+          "claim_en": "Berlin: refugees from Ukraine, asylum seekers and people with a Duldung or Grenzübertrittsbescheinigung register at the Flüchtlingsbürgeramt Mitte.",
+          "quote_de": "Zuständig für Geflüchtete aus der Ukraine, Asylbewerberinnen und Asylbewerber sowie Personen mit Duldung oder Grenzübertrittsbescheinigung aus gesamt Berlin.",
+          "source_url": "https://service.berlin.de/dienstleistung/120686/",
+          "source_title": "Wohnsitz - Alleinige Wohnung oder Hauptwohnung anmelden - Service Berlin",
+          "checked": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "steuer_id",
+      "office_en": "Federal Central Tax Office (BZSt)",
+      "office_de": "Bundeszentralamt für Steuern (BZSt)",
+      "title_en": "Receive your tax ID",
+      "title_de": "Steuerliche Identifikationsnummer (IdNr) erhalten",
+      "applies_to": "everyone registered at a German address (issued automatically, no application); people working in Germany without a German residence get it via the employer's tax office",
+      "requires": [
+        "anmeldung"
+      ],
+      "unlocks": [
+        "employment: you give the tax ID and date of birth to your employer so it can retrieve your ELStAM wage-tax data (facts s11, s12)"
+      ],
+      "deadline": {
+        "days": null,
+        "from": "the start of a job",
+        "text_en": "No deadline to obtain it. When starting work, give your employer the tax ID; if it has not been issued through no fault of yours, the employer can use expected tax data for at most three calendar months, after which tax class VI applies retroactively (facts s15, s16).",
+        "basis": "EStG § 39c(1)",
+        "fact": "s15"
+      },
+      "documents": [
+        {
+          "en": "None to apply: it is sent automatically after registration",
+          "de": "Kein Antrag nötig; Zuteilung nach Datenübermittlung durch die Meldebehörde",
+          "who": "everyone",
+          "fact": "s1"
+        },
+        {
+          "en": "If not received after 3 months: copy of ID document and registration confirmation, sent to the BZSt",
+          "de": "Kopie des Ausweisdokumentes und der Meldebestätigung",
+          "who": "everyone",
+          "fact": "s2"
+        },
+        {
+          "en": "To have it re-sent: surname, first name, registered address, date and place of birth",
+          "de": "Name, Vorname, Meldeanschrift, Geburtsdatum, Geburtsort",
+          "who": "everyone",
+          "fact": "s8"
+        }
+      ],
+      "cost_en": "No fee is mentioned on any BZSt page checked; see unverified.",
+      "how_en": [
+        "Register your address first (anmeldung) (fact s1).",
+        "Put your surname on your mailbox; the ID only comes by letter (facts s3, s4).",
+        "If nothing arrives within three months, send the BZSt a copy of your ID and your Meldebestätigung (fact s2).",
+        "Give the tax ID and your date of birth to your employer when you start work (fact s12).",
+        "If lost, request it again via the BZSt online form or by letter; allow about four weeks; it is never given by phone or e-mail (facts s7, s9, s10)."
+      ],
+      "berlin": {
+        "how_en": [
+          "Nothing Berlin-specific: the BZSt issues the tax ID nationwide after the Berlin Bürgeramt registration (fact s1)."
+        ],
+        "links": [
+          {
+            "label": "BZSt: re-request your tax ID (form)",
+            "url": "https://www.bzst.de/SiteGlobals/Kontaktformulare/DE/IdNr/Mitteilung_IdNr/mitteilung_IdNr_node.html"
+          },
+          {
+            "label": "BZSt: Identifikationsnummer",
+            "url": "https://www.bzst.de/DE/Privatpersonen/SteuerlicheIdentifikationsnummer/steuerlicheidentifikationsnummer_node.html"
+          },
+          {
+            "label": "BZSt: tax ID (English)",
+            "url": "https://www.bzst.de/EN/Private_individuals/Tax_identification_number/tax_identification_number_node.html"
+          }
+        ]
+      },
+      "facts": [
+        {
+          "id": "s1",
+          "claim_en": "After a first registration in Germany, the BZSt assigns the tax ID once the registration office has sent it the required data; no application is needed.",
+          "quote_de": "Das BZSt teilt Ihnen Ihre IdNr zu, sobald die Meldebehörde dem BZSt die benötigten Daten übermittelt hat.",
+          "source_url": "https://www.bzst.de/DE/Privatpersonen/SteuerlicheIdentifikationsnummer/FAQ/faq_node.html",
+          "source_title": "BZSt - Fragen und Antworten (IdNr)",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "s2",
+          "claim_en": "If no tax ID has arrived three months after registering, you can send the BZSt a copy of your ID document and your registration confirmation; the BZSt then contacts the registration office.",
+          "quote_de": "Sollte Ihnen trotz Anmeldung bei der Meldebehörde nach drei Monaten keine IdNr mitgeteilt worden sein, können Sie dem BZSt eine Kopie Ihres Ausweisdokumentes und der Meldebestätigung zusenden.",
+          "source_url": "https://www.bzst.de/DE/Privatpersonen/SteuerlicheIdentifikationsnummer/FAQ/faq_node.html",
+          "source_title": "BZSt - Fragen und Antworten (IdNr)",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "s3",
+          "claim_en": "Your surname must be on the mailbox for the letter to be delivered.",
+          "quote_de": "Für eine erfolgreiche Zustellung muss der Nachname am Briefkasten angebracht sein.",
+          "source_url": "https://www.bzst.de/DE/Privatpersonen/SteuerlicheIdentifikationsnummer/FAQ/faq_node.html",
+          "source_title": "BZSt - Fragen und Antworten (IdNr)",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "s4",
+          "claim_en": "For data-protection reasons the tax ID is only communicated by letter (post).",
+          "quote_de": "Bitte haben Sie Verständnis dafür, dass Ihnen die IdNr aus datenschutzrechtlichen Gründen nur per Brief mitgeteilt werden kann.",
+          "source_url": "https://www.bzst.de/DE/Privatpersonen/SteuerlicheIdentifikationsnummer/steuerlicheidentifikationsnummer_node.html",
+          "source_title": "BZSt - Identifikationsnummer",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "s5",
+          "claim_en": "The tax ID is an 11-digit number that stays valid permanently and does not change when you move, change name or marital status.",
+          "quote_de": "Sie ist dauerhaft gültig und ändert sich auch nicht z. B. durch einen Umzug, eine Namensänderung oder durch die Änderung des Familienstandes.",
+          "source_url": "https://www.bzst.de/DE/Privatpersonen/SteuerlicheIdentifikationsnummer/steuerlicheidentifikationsnummer_node.html",
+          "source_title": "BZSt - Identifikationsnummer",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "s6",
+          "claim_en": "A person may never hold more than one tax ID.",
+          "quote_de": "Eine natürliche Person darf nicht mehr als eine Identifikationsnummer erhalten.",
+          "source_url": "https://www.gesetze-im-internet.de/ao_1977/__139b.html",
+          "source_title": "§ 139b AO - Einzelnorm (Abgabenordnung)",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "s7",
+          "claim_en": "If lost, the tax ID can be requested again via the BZSt online input form or by letter (also via the BZSt Online Portal).",
+          "quote_de": "dann können Sie diese über das Eingabeformular des Bundeszentralamts für Steuern oder per Brief erneut anfordern",
+          "source_url": "https://www.bzst.de/DE/Privatpersonen/SteuerlicheIdentifikationsnummer/steuerlicheidentifikationsnummer_node.html",
+          "source_title": "BZSt - Identifikationsnummer",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "s8",
+          "claim_en": "For a re-notification the BZSt needs surname, first name, registered address, date of birth and place of birth.",
+          "quote_de": "benötigt das BZSt für die Mitteilung der IdNr folgende Daten:",
+          "source_url": "https://www.bzst.de/DE/Privatpersonen/SteuerlicheIdentifikationsnummer/FAQ/faq_node.html",
+          "source_title": "BZSt - Fragen und Antworten (IdNr)",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "s9",
+          "claim_en": "Re-notification currently can take four weeks because of high demand, longer if there are follow-up questions.",
+          "quote_de": "Auf Grund der hohen Anzahl von Anfragen kann die Bearbeitungsdauer aktuell vier Wochen betragen.",
+          "source_url": "https://www.bzst.de/SiteGlobals/Kontaktformulare/DE/IdNr/Mitteilung_IdNr/mitteilung_IdNr_node.html",
+          "source_title": "BZSt - Erneute Mitteilung der IdNr",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "s10",
+          "claim_en": "The tax ID is not given out by e-mail or telephone.",
+          "quote_de": "Eine Mitteilung der IdNr per E-Mail oder Telefon ist aus datenschutzrechtlichen Gründen nicht möglich.",
+          "source_url": "https://www.bzst.de/SiteGlobals/Kontaktformulare/DE/IdNr/Mitteilung_IdNr/mitteilung_IdNr_node.html",
+          "source_title": "BZSt - Erneute Mitteilung der IdNr",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "s11",
+          "claim_en": "The employer must register the employee with the tax administration when employment starts and request the electronic wage-tax data (ELStAM).",
+          "quote_de": "Der Arbeitgeber ist verpflichtet, den Arbeitnehmer bei Aufnahme des Dienstverhältnisses bei der Finanzverwaltung anzumelden und zugleich die ELStAM anzufordern.",
+          "source_url": "https://www.bzst.de/DE/Privatpersonen/ELStAM/ELStAM_node.html",
+          "source_title": "BZSt - ELStAM",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "s12",
+          "claim_en": "On starting a job the employee must give each employer their tax ID and date of birth (and say whether it is a first or further job) so the ELStAM can be retrieved.",
+          "quote_de": "Der Arbeitnehmer hat jedem seiner Arbeitgeber bei Eintritt in das Dienstverhältnis zum Zweck des Abrufs der Lohnsteuerabzugsmerkmale mitzuteilen",
+          "source_url": "https://www.bzst.de/DE/Privatpersonen/ELStAM/ELStAM_node.html",
+          "source_title": "BZSt - ELStAM",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "s13",
+          "claim_en": "The ELStAM (tax class and child allowances) are generated automatically by the BZSt from stored data.",
+          "quote_de": "Dabei werden je Arbeitnehmer die Steuerklasse und die Kinderfreibeträge",
+          "source_url": "https://www.bzst.de/DE/Privatpersonen/ELStAM/ELStAM_node.html",
+          "source_title": "BZSt - ELStAM",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "s14",
+          "claim_en": "If the employee culpably fails to give the employer the tax ID and date of birth, the employer must withhold wage tax at tax class VI.",
+          "quote_de": "die ihm zugeteilte Identifikationsnummer sowie den Tag der Geburt schuldhaft nicht mitteilt",
+          "source_url": "https://www.gesetze-im-internet.de/estg/__39c.html",
+          "source_title": "§ 39c EStG - Einzelnorm (Einkommensteuergesetz)",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "s15",
+          "claim_en": "If the missing tax ID is not the employee's fault (e.g. it has not been issued yet), the employer uses the expected tax data for at most three calendar months.",
+          "quote_de": "die voraussichtlichen Lohnsteuerabzugsmerkmale im Sinne des § 38b längstens für die Dauer von drei Kalendermonaten zu Grunde zu legen",
+          "source_url": "https://www.gesetze-im-internet.de/estg/__39c.html",
+          "source_title": "§ 39c EStG - Einzelnorm (Einkommensteuergesetz)",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "s16",
+          "claim_en": "If the tax ID and date of birth are still not provided after those three months, tax class VI applies retroactively.",
+          "quote_de": "Hat nach Ablauf der drei Kalendermonate der Arbeitnehmer die Identifikationsnummer sowie den Tag der Geburt nicht mitgeteilt, ist rückwirkend Satz 1 anzuwenden.",
+          "source_url": "https://www.gesetze-im-internet.de/estg/__39c.html",
+          "source_title": "§ 39c EStG - Einzelnorm (Einkommensteuergesetz)",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "s17",
+          "claim_en": "People working in Germany without a residence here (not subject to registration) get their tax ID via the employer's Betriebsstättenfinanzamt, not via registration.",
+          "quote_de": "ist das Betriebsstättenfinanzamt des Arbeitgebers für die Veranlassung der Zuteilung der IdNr zuständig",
+          "source_url": "https://www.bzst.de/DE/Privatpersonen/SteuerlicheIdentifikationsnummer/FAQ/faq_node.html",
+          "source_title": "BZSt - Fragen und Antworten (IdNr)",
+          "checked": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "rundfunkbeitrag",
+      "office_en": "ARD ZDF Deutschlandradio Beitragsservice (on behalf of the state broadcaster)",
+      "office_de": "ARD ZDF Deutschlandradio Beitragsservice (für die zuständige Landesrundfunkanstalt)",
+      "title_en": "Register for the broadcasting fee",
+      "title_de": "Wohnung zum Rundfunkbeitrag anmelden",
+      "applies_to": "every adult who lives in a dwelling in Germany; one fee per dwelling, so only one resident registers and pays",
+      "requires": [],
+      "unlocks": [],
+      "deadline": {
+        "days": null,
+        "from": "moving into the dwelling (the fee is owed from the first of that month)",
+        "text_en": "Report the dwelling without undue delay ('unverzüglich'). Not reporting within one month is an administrative offence (fact r8). The fee is owed from the first day of the month you move in (fact r7).",
+        "basis": "RBStV § 8(1), § 7(1), § 12(1) no. 1",
+        "fact": "r6"
+      },
+      "documents": [
+        {
+          "en": "Nothing to upload for registration: name, date of birth, address and move-in date in the online form",
+          "de": "Angaben nach § 8 Abs. 4 RBStV (u. a. Name, Geburtsdatum, Anschrift, Beginn des Innehabens)",
+          "who": "everyone",
+          "fact": "r6"
+        },
+        {
+          "en": "For an exemption: current BAföG notice (or other benefit notice) attached to the printed application",
+          "de": "Aktueller BAföG-Bescheid bzw. Bewilligungsbescheid",
+          "who": "students on BAföG not living with parents; benefit recipients",
+          "fact": "r21"
+        }
+      ],
+      "cost_en": "EUR 18.36 per month per dwelling (fact r1), normally paid as EUR 55.08 per quarter (fact r2); EUR 6.12 if reduced (fact r20); EUR 0 if exempted (facts r16, r18, r19).",
+      "how_en": [
+        "Check whether your dwelling already has a fee account (e.g. a flatmate pays); if so you do not register separately (facts r9, r10, r11).",
+        "If not, register the dwelling with the online form on rundfunkbeitrag.de (fact r14).",
+        "Reply to any letter from the Beitragsservice after your Anmeldung, e.g. with the flat's existing contribution number (fact r15).",
+        "If you receive BAföG away from your parents or certain benefits, apply for exemption with proof; it is not automatic (facts r16, r21)."
+      ],
+      "berlin": {
+        "how_en": [
+          "Nothing Berlin-specific: the same nationwide Beitragsservice forms apply."
+        ],
+        "links": [
+          {
+            "label": "Register a dwelling (Wohnung anmelden)",
+            "url": "https://www.rundfunkbeitrag.de/buergerinnen-und-buerger/formulare/anmelden"
+          },
+          {
+            "label": "Apply for exemption or reduction",
+            "url": "https://www.rundfunkbeitrag.de/buergerinnen-und-buerger/formulare/befreiung-oder-ermaessigung-beantragen"
+          },
+          {
+            "label": "Broadcasting fee information in English",
+            "url": "https://www.rundfunkbeitrag.de/welcome/english"
+          }
+        ]
+      },
+      "facts": [
+        {
+          "id": "r1",
+          "claim_en": "The broadcasting fee is EUR 18.36 per month per dwelling, no matter how many people live there.",
+          "quote_de": "Für jede Wohnung wird monatlich ein Rundfunkbeitrag von 18,36 € erhoben, unabhängig davon, wie viele Personen in dieser Wohnung leben.",
+          "source_url": "https://www.rundfunkbeitrag.de/",
+          "source_title": "Startseite - Der Rundfunkbeitrag",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "r2",
+          "claim_en": "The legal default payment is EUR 55.08 every three months (mid-quarter); quarterly, half-yearly (EUR 110.16) or yearly (EUR 220.32) in advance are also offered.",
+          "quote_de": "gesetzliche Zahlungsweise in der Mitte von drei Monaten 55,08 Euro",
+          "source_url": "https://www.rundfunkbeitrag.de/buergerinnen-und-buerger/formulare/anmelden",
+          "source_title": "Wohnung anmelden - Rundfunkbeitrag",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "r3",
+          "claim_en": "The fee is owed for each dwelling by its holder; every adult who lives in the dwelling is a holder.",
+          "quote_de": "Inhaber einer Wohnung ist jede volljährige Person, die die Wohnung selbst bewohnt.",
+          "source_url": "https://www.rundfunkbeitrag.de/pxy/assets/4e51a426980e625defa738110a5aac106c558895/Rundfunkbeitragsstaatsvertrag.pdf",
+          "source_title": "Rundfunkbeitragsstaatsvertrag (RBStV) - Eine Information von ARD, ZDF und Deutschlandradio (PDF, Stand 11.2020)",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "r4",
+          "claim_en": "Anyone registered at the dwelling under registration law, or named as tenant in the lease, is presumed to be a holder.",
+          "quote_de": "Als Inhaber wird jede Person vermutet, die 1. dort nach dem Melderecht gemeldet ist oder 2. im Mietvertrag für die Wohnung als Mieter genannt ist.",
+          "source_url": "https://www.rundfunkbeitrag.de/pxy/assets/4e51a426980e625defa738110a5aac106c558895/Rundfunkbeitragsstaatsvertrag.pdf",
+          "source_title": "Rundfunkbeitragsstaatsvertrag (RBStV) - Eine Information von ARD, ZDF und Deutschlandradio (PDF, Stand 11.2020)",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "r5",
+          "claim_en": "Several holders of the same dwelling are jointly liable.",
+          "quote_de": "Mehrere Beitragsschuldner haften als Gesamtschuldner entsprechend § 44 der Abgabenordnung.",
+          "source_url": "https://www.rundfunkbeitrag.de/pxy/assets/4e51a426980e625defa738110a5aac106c558895/Rundfunkbeitragsstaatsvertrag.pdf",
+          "source_title": "Rundfunkbeitragsstaatsvertrag (RBStV) - Eine Information von ARD, ZDF und Deutschlandradio (PDF, Stand 11.2020)",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "r6",
+          "claim_en": "Holding a dwelling must be reported in writing to the responsible state broadcaster without undue delay (registration).",
+          "quote_de": "Das Innehaben einer Wohnung, einer Betriebsstätte oder eines beitragspflichtigen Kraftfahrzeugs ist unverzüglich schriftlich der zuständigen Landesrundfunkanstalt anzuzeigen (Anmeldung)",
+          "source_url": "https://www.rundfunkbeitrag.de/pxy/assets/4e51a426980e625defa738110a5aac106c558895/Rundfunkbeitragsstaatsvertrag.pdf",
+          "source_title": "Rundfunkbeitragsstaatsvertrag (RBStV) - Eine Information von ARD, ZDF und Deutschlandradio (PDF, Stand 11.2020)",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "r7",
+          "claim_en": "The fee is owed from the first day of the month in which you first hold the dwelling.",
+          "quote_de": "Die Pflicht zur Entrichtung des Rundfunkbeitrags beginnt mit dem Ersten des Monats, in dem der Beitragsschuldner erstmals die Wohnung, die Betriebsstätte oder das Kraftfahrzeug innehat.",
+          "source_url": "https://www.rundfunkbeitrag.de/pxy/assets/4e51a426980e625defa738110a5aac106c558895/Rundfunkbeitragsstaatsvertrag.pdf",
+          "source_title": "Rundfunkbeitragsstaatsvertrag (RBStV) - Eine Information von ARD, ZDF und Deutschlandradio (PDF, Stand 11.2020)",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "r8",
+          "claim_en": "Not reporting the start of the fee obligation within one month is an administrative offence (fine possible, only on the broadcaster's request); so is not paying a due fee for more than six months.",
+          "quote_de": "den Beginn der Beitragspflicht entgegen § 8 Abs. 1 und 3 nicht innerhalb eines Monats anzeigt",
+          "source_url": "https://www.rundfunkbeitrag.de/pxy/assets/4e51a426980e625defa738110a5aac106c558895/Rundfunkbeitragsstaatsvertrag.pdf",
+          "source_title": "Rundfunkbeitragsstaatsvertrag (RBStV) - Eine Information von ARD, ZDF und Deutschlandradio (PDF, Stand 11.2020)",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "r9",
+          "claim_en": "One holder's registration also covers the other holders of the same dwelling.",
+          "quote_de": "Die Anzeige eines Beitragsschuldners für eine Wohnung, eine Betriebsstätte oder ein Kraftfahrzeug wirkt auch für weitere anzeigepflichtige Beitragsschuldner",
+          "source_url": "https://www.rundfunkbeitrag.de/pxy/assets/4e51a426980e625defa738110a5aac106c558895/Rundfunkbeitragsstaatsvertrag.pdf",
+          "source_title": "Rundfunkbeitragsstaatsvertrag (RBStV) - Eine Information von ARD, ZDF und Deutschlandradio (PDF, Stand 11.2020)",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "r10",
+          "claim_en": "Singles, families and flat-shares pay only one fee per dwelling; subtenants are included, and the residents decide who registers.",
+          "quote_de": "Sowohl Singles als auch andere Lebens- und Wohngemeinschaften zahlen nur einen Rundfunkbeitrag. Auch Untermieter sind inbegriffen.",
+          "source_url": "https://www.rundfunkbeitrag.de/buergerinnen-und-buerger/informationen",
+          "source_title": "Informationen für Bürgerinnen und Bürger - Rundfunkbeitrag",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "r11",
+          "claim_en": "Only one adult per dwelling needs to be registered and pay; other residents who are already registered can deregister.",
+          "quote_de": "Pro Wohnung muss nur eine volljährige Person angemeldet sein und den Rundfunkbeitrag bezahlen.",
+          "source_url": "https://www.rundfunkbeitrag.de/buergerinnen-und-buerger/informationen/informationen-fuer-studierende",
+          "source_title": "Informationen für Studierende - Rundfunkbeitrag",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "r12",
+          "claim_en": "Students living with parents who already pay do not need to register.",
+          "quote_de": "Studierende, die bei ihren Eltern wohnen, welche den Beitrag bereits zahlen, müssen sich nicht anmelden.",
+          "source_url": "https://www.rundfunkbeitrag.de/buergerinnen-und-buerger/informationen/informationen-fuer-studierende",
+          "source_title": "Informationen für Studierende - Rundfunkbeitrag",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "r13",
+          "claim_en": "If the account holder moves out of a shared dwelling, they take their account with them and a remaining resident must register a new account.",
+          "quote_de": "Für die ehemals gemeinsam genutzte Wohnung muss auf eine darin verbleibende Person ein neues Beitragskonto angemeldet werden.",
+          "source_url": "https://www.rundfunkbeitrag.de/buergerinnen-und-buerger/informationen",
+          "source_title": "Informationen für Bürgerinnen und Bürger - Rundfunkbeitrag",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "r14",
+          "claim_en": "First-time registration is done with the online form on rundfunkbeitrag.de.",
+          "quote_de": "Sie möchten sich erstmalig für den Rundfunkbeitrag anmelden? Nutzen Sie bitte dieses Online-Formular.",
+          "source_url": "https://www.rundfunkbeitrag.de/buergerinnen-und-buerger/formulare/anmelden",
+          "source_title": "Wohnung anmelden - Rundfunkbeitrag",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "r15",
+          "claim_en": "Registration offices send move data to the Beitragsservice; every adult who cannot be matched to an account gets a letter and should answer it.",
+          "quote_de": "Alle volljährigen Personen, denen im Rahmen der Meldedatenübermittlung kein Beitragskonto zugeordnet werden kann, schreibt der Beitragsservice an.",
+          "source_url": "https://www.rundfunkbeitrag.de/buergerinnen-und-buerger/informationen/informationen-zum-meldedatenabgleich",
+          "source_title": "Informationen zum Meldedatenabgleich - Rundfunkbeitrag",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "r16",
+          "claim_en": "Recipients of BAföG (and vocational training allowance) who do not live with their parents are exempted on application.",
+          "quote_de": "nicht bei den Eltern wohnende Empfänger von a.) Ausbildungsförderung nach dem Bundesausbildungsförderungsgesetz",
+          "source_url": "https://www.rundfunkbeitrag.de/pxy/assets/4e51a426980e625defa738110a5aac106c558895/Rundfunkbeitragsstaatsvertrag.pdf",
+          "source_title": "Rundfunkbeitragsstaatsvertrag (RBStV) - Eine Information von ARD, ZDF und Deutschlandradio (PDF, Stand 11.2020)",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "r17",
+          "claim_en": "A BAföG exemption also covers a spouse or registered partner, but not other flatmates.",
+          "quote_de": "Die Befreiung gilt auch für Ehepartner oder eingetragene Lebenspartner, jedoch nicht für andere Mitbewohner.",
+          "source_url": "https://www.rundfunkbeitrag.de/buergerinnen-und-buerger/informationen/informationen-fuer-studierende",
+          "source_title": "Informationen für Studierende - Rundfunkbeitrag",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "r18",
+          "claim_en": "Recipients of benefits under the Asylum Seekers' Benefits Act are among those exempted on application.",
+          "quote_de": "Empfänger von Leistungen nach dem Asylbewerberleistungsgesetz",
+          "source_url": "https://www.rundfunkbeitrag.de/pxy/assets/4e51a426980e625defa738110a5aac106c558895/Rundfunkbeitragsstaatsvertrag.pdf",
+          "source_title": "Rundfunkbeitragsstaatsvertrag (RBStV) - Eine Information von ARD, ZDF und Deutschlandradio (PDF, Stand 11.2020)",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "r19",
+          "claim_en": "Recipients of certain social benefits such as Grundsicherungsgeld (formerly Bürgergeld) can be exempted; unemployment benefit I, housing benefit or Übergangsgeld do not qualify.",
+          "quote_de": "Empfänger von Arbeitslosengeld I, Wohngeld oder Übergangsgeld haben keinen Anspruch auf Befreiung von der Rundfunkbeitragspflicht.",
+          "source_url": "https://www.rundfunkbeitrag.de/buergerinnen-und-buerger/informationen",
+          "source_title": "Informationen für Bürgerinnen und Bürger - Rundfunkbeitrag",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "r20",
+          "claim_en": "People with the RF mark can apply for a reduction to one third, EUR 6.12 per month.",
+          "quote_de": "Sie zahlen dann nur einen Drittelbeitrag - monatlich 6,12 Euro.",
+          "source_url": "https://www.rundfunkbeitrag.de/buergerinnen-und-buerger/informationen",
+          "source_title": "Informationen für Bürgerinnen und Bürger - Rundfunkbeitrag",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "r21",
+          "claim_en": "Exemption or reduction is never automatic: fill in the online application, print it and send it with proof (e.g. the BAföG notice).",
+          "quote_de": "Eine Befreiung von der Rundfunkbeitragspflicht oder eine Ermäßigung des Rundfunkbeitrags wird nicht automatisch gewährt.",
+          "source_url": "https://www.rundfunkbeitrag.de/buergerinnen-und-buerger/formulare/befreiung-oder-ermaessigung-beantragen",
+          "source_title": "Befreiung oder Ermäßigung beantragen - Rundfunkbeitrag",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "r22",
+          "claim_en": "An exemption starts from the first of the month in which the proof's validity begins and can reach back at most three years from the application.",
+          "quote_de": "Zurückliegende Zeiträume können maximal drei Jahre rückwirkend ab Antragsstellung berücksichtigt werden.",
+          "source_url": "https://www.rundfunkbeitrag.de/pxy/assets/1460fd10682581c514f1257031319ce7d338697d/Merkblatt_Befreiung_und_Ermaessigung.pdf",
+          "source_title": "Merkblatt: Informationen zur Befreiung von der Rundfunkbeitragspflicht und zur Ermäßigung (PDF)",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "r23",
+          "claim_en": "International students usually cannot get a hardship exemption, because they must prove sufficient funds for their residence permit; Erasmus students and other scholarship holders are in principle liable.",
+          "quote_de": "Eine Härtefallbefreiung kommt daher in diesen Fällen in der Regel nicht in Betracht.",
+          "source_url": "https://www.rundfunkbeitrag.de/buergerinnen-und-buerger/informationen/informationen-fuer-studierende",
+          "source_title": "Informationen für Studierende - Rundfunkbeitrag",
+          "checked": "2026-12-02"
+        },
+        {
+          "id": "r24",
+          "claim_en": "Recent: the Beitragsservice announced on 5 Nov 2026 a fourth nationwide registration-data matching; letters go out from mid-December 2026 to people whose dwelling has no fee account.",
+          "quote_de": "werden ab Mitte Dezember Personen in ganz Deutschland angeschrieben und um Klärung ihrer Beitragspflicht gebeten",
+          "source_url": "https://www.rundfunkbeitrag.de/presse-und-aktuelles/presse",
+          "source_title": "Presse - Rundfunkbeitrag",
+          "checked": "2026-12-02"
+        }
+      ]
+    }
+  ],
+  "unverified": [
+    {
+      "claim": "Typical time between Anmeldung and arrival of the tax ID letter (e.g. 'about 2-4 weeks').",
+      "why": "No BZSt page fetched today gives a typical delivery time; the BZSt only says it is assigned once the registration office transmits the data and to contact it after three months (facts s1, s2). The 4-week figure (s9) applies only to re-notification requests."
+    },
+    {
+      "claim": "Requesting or receiving the tax ID is free of charge.",
+      "why": "None of the BZSt pages fetched (main page, FAQ, re-notification form, English page) mentions any fee either way."
+    },
+    {
+      "claim": "English-language Berlin service page for Anmeldung.",
+      "why": "The English link on service.berlin.de (https://service.berlin.de/dienstleistung/120686/en/) returned HTTP 404 on 2026-12-02; all Berlin facts come from the German page."
+    },
+    {
+      "claim": "BZSt English FAQ on the tax ID.",
+      "why": "https://www.bzst.de/EN/Private_individuals/Tax_identification_number/FAQ/faq_node.html returned HTTP 404; German FAQ used instead."
+    },
+    {
+      "claim": "Consolidated current text of the Rundfunkbeitragsstaatsvertrag (official gazette version).",
+      "why": "The RBStV text used is the PDF published on rundfunkbeitrag.de ('Eine Information von ARD, ZDF und Deutschlandradio'), marked as status 11.2020; amendments after that date (if any) to §§ 2-12 were not checked against an official state law portal."
+    },
+    {
+      "claim": "Opening a bank account, signing a phone contract or getting health insurance requires the Meldebescheinigung/Anmeldung.",
+      "why": "Commonly stated but outside the sources fetched; no official page checked states it, so it is not listed under 'unlocks'."
+    },
+    {
+      "claim": "Which state broadcaster (Landesrundfunkanstalt) is responsible for Berlin.",
+      "why": "Not stated on any page fetched; not needed for the process because registration goes through the nationwide Beitragsservice."
+    }
+  ]
+}

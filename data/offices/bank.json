@@ -1,0 +1,228 @@
+{
+  "checked": "2026-12-02",
+  "office": {
+    "id": "bank",
+    "name_en": "Ankommen bank account guide",
+    "short_en": "bank account",
+    "topic_en": "opening a bank account (Basiskonto)",
+    "lede_en": "Your legal right to a basic bank account in Germany, what the bank may ask for, how long it may take and what to do if it refuses.",
+    "primary": "#7c2d12"
+  },
+  "steps": [
+    {
+      "id": "bankkonto",
+      "title_en": "Open a bank account (right to a basic account)",
+      "title_de": "Bankkonto eröffnen (Anspruch auf ein Basiskonto)",
+      "applies": null,
+      "summary_en": "Anyone lawfully resident in the EU has a right to a basic payment account (Basiskonto), including people without a fixed address, asylum seekers and people with a Duldung. A bank may refuse only on legal grounds, for example when you already have a usable account in Germany. A registration certificate is not legally required.",
+      "deadline": {
+        "text_en": "You have no legal deadline to open an account. The bank must offer you the Basiskonto without delay, and no later than 10 business days (Geschäftstage) after receiving your application. It must confirm receipt.",
+        "basis": "ZKG §31(2)",
+        "fact": "b29"
+      },
+      "deadline_variants": [],
+      "documents": [
+        {
+          "en": "Valid passport or national ID card (official photo ID that fulfils the German passport/ID duty)",
+          "de": "Gültiger amtlicher Ausweis mit Lichtbild (z. B. Pass, Personalausweis, Pass- oder Ausweisersatz)",
+          "fact": "b38",
+          "who": null
+        },
+        {
+          "en": "Your details: first and last name, place and date of birth, nationality, and home address (or a postal address if you have no fixed home)",
+          "de": "Angaben: Vor- und Nachname, Geburtsort, Geburtsdatum, Staatsangehörigkeit, Wohnanschrift",
+          "fact": "b37",
+          "who": null
+        },
+        {
+          "en": "Basiskonto application form (Annex 3 ZKG). The bank must give it to you free of charge.",
+          "de": "Antragsformular nach Anlage 3 ZKG",
+          "fact": "b30",
+          "who": null
+        }
+      ],
+      "notes": [
+        {
+          "en": "No passport or ID? For a Basiskonto, a Duldung certificate or an arrival certificate (Ankunftsnachweis) is accepted.",
+          "who": {
+            "groups": [
+              "non_eu"
+            ]
+          },
+          "fact": "b41"
+        },
+        {
+          "en": "A registered address (Meldebescheinigung) is not required by law; if you have a home, you give its address.",
+          "fact": "b39"
+        },
+        {
+          "en": "A Fiktionsbescheinigung is not enough to prove your identity for opening an account.",
+          "who": {
+            "groups": [
+              "non_eu"
+            ]
+          },
+          "fact": "b49"
+        },
+        {
+          "en": "The broadcasting fee must, as a rule, be paid cashless, for example by direct debit from your account.",
+          "fact": "b45"
+        }
+      ],
+      "cost_en": "No fixed price. Banks may charge only 'appropriate' fees for a Basiskonto (ZKG §41), judged by usual market fees and how the account is used. The legislature set no maximum, so prices vary a lot. A BaFin administrative procedure after a refusal is free of charge.",
+      "cost_fact": "b43",
+      "how_en": [
+        "Ask explicitly for a 'Basiskonto nach dem Zahlungskontengesetz'. The special protections apply only if you apply for it as a Basiskonto or agree on this with the bank.",
+        "Fill in the official application form (Annex 3 ZKG). The bank must provide it free of charge, and once it is complete the bank cannot claim your application is incomplete.",
+        "Prove your identity with a valid passport or ID and give your details and address. A Meldebescheinigung is not legally required.",
+        "The bank must offer the account within 10 business days. It may refuse only on legal grounds, for example if you already have a usable payment account in Germany.",
+        "If the bank refuses: apply to BaFin for an administrative procedure (free of charge), sue in a civil court, or contact a consumer arbitration body."
+      ],
+      "berlin": {
+        "how_en": [
+          "No Berlin-specific procedure. The Basiskonto right and identification rules are federal."
+        ],
+        "links": [
+          {
+            "label": "BaFin: Basiskonto",
+            "url": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/konten-zahlungen/konten/basiskonto/basiskonto_node.html"
+          },
+          {
+            "label": "Bundesportal: Complaints about Basiskonto",
+            "url": "https://verwaltung.bund.de/leistungsverzeichnis/DE/leistung/99142052261000"
+          }
+        ]
+      },
+      "facts": [
+        "b38",
+        "b41",
+        "b37",
+        "b30",
+        "b39",
+        "b49",
+        "b45",
+        "b29",
+        "b33",
+        "b43",
+        "b44",
+        "b48",
+        "b32",
+        "b47"
+      ]
+    }
+  ],
+  "facts": {
+    "b29": {
+      "id": "b29",
+      "claim_en": "The bank must offer the Basiskonto without delay, and no later than ten business days after receiving the application. It must confirm receipt and enclose a copy of the application.",
+      "quote_de": "spätestens jedoch innerhalb von zehn Geschäftstagen nach Eingang des in Absatz 1 genannten Antrags, anzubieten",
+      "source_url": "https://www.gesetze-im-internet.de/zkg/__31.html",
+      "source_title": "§ 31 ZKG - Einzelnorm",
+      "checked": "2026-12-02"
+    },
+    "b30": {
+      "id": "b30",
+      "claim_en": "The bank must give you the official application form (Annex 3) free of charge. If you complete it fully, the bank cannot claim the application is incomplete.",
+      "quote_de": "so hat der Verpflichtete dem Berechtigten das Formular nach Anlage 3 unentgeltlich zu übermitteln",
+      "source_url": "https://www.gesetze-im-internet.de/zkg/__33.html",
+      "source_title": "§ 33 ZKG - Einzelnorm",
+      "checked": "2026-12-02"
+    },
+    "b32": {
+      "id": "b32",
+      "claim_en": "The Basiskonto protections apply only if you explicitly apply for the account as a Basiskonto under the ZKG, or agree on this with your bank.",
+      "quote_de": "Voraussetzung ist, dass Sie das Konto ausdrücklich als Basiskonto nach dem Zahlungskontengesetz (ZKG) beantragen oder dies mit Ihrer Bank vereinbaren.",
+      "source_url": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/konten-zahlungen/konten/basiskonto/basiskonto_node.html",
+      "source_title": "Basiskonto - BaFin",
+      "checked": "2026-12-02"
+    },
+    "b33": {
+      "id": "b33",
+      "claim_en": "A bank may refuse a Basiskonto if the applicant already holds a payment account at a bank in Germany that they can actually use for the basic services.",
+      "quote_de": "Ein Verpflichteter kann den Antrag auf Abschluss eines Basiskontovertrags ablehnen, wenn der Berechtigte bereits Inhaber eines Zahlungskontos bei einem im Geltungsbereich dieses Gesetzes ansässigen Institut ist",
+      "source_url": "https://www.gesetze-im-internet.de/zkg/__35.html",
+      "source_title": "§ 35 ZKG - Einzelnorm",
+      "checked": "2026-12-02"
+    },
+    "b37": {
+      "id": "b37",
+      "claim_en": "For a natural person the bank must collect: first and last name, place of birth, date of birth, nationality, and a home address. For a Basiskonto applicant with no fixed home, a postal address where they can be reached is enough.",
+      "quote_de": "a) Vorname und Nachname, b) Geburtsort, c) Geburtsdatum, d) Staatsangehörigkeit und e) eine Wohnanschrift",
+      "source_url": "https://www.gesetze-im-internet.de/gwg_2017/__11.html",
+      "source_title": "§ 11 GwG - Einzelnorm",
+      "checked": "2026-12-02"
+    },
+    "b38": {
+      "id": "b38",
+      "claim_en": "Identity is verified against a valid official ID with a photo that fulfils the German passport/ID duty. Examples are a German passport or ID card, a passport recognised under foreign-nationals law, or a passport/ID substitute.",
+      "quote_de": "eines gültigen amtlichen Ausweises, der ein Lichtbild des Inhabers enthält und mit dem die Pass- und Ausweispflicht im Inland erfüllt wird",
+      "source_url": "https://www.gesetze-im-internet.de/gwg_2017/__12.html",
+      "source_title": "§ 12 GwG - Einzelnorm",
+      "checked": "2026-12-02"
+    },
+    "b39": {
+      "id": "b39",
+      "claim_en": "BaFin: a residence registered under registration law (Meldegesetz) is not required to open the account. If you have a fixed home, you must give that address.",
+      "quote_de": "Ein Wohnsitz im Sinne des Meldegesetzes ist nicht erforderlich. Wer einen festen Wohnsitz hat, muss die Wohnanschrift angeben.",
+      "source_url": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/konten-zahlungen/konten/basiskonto/basiskonto_node.html",
+      "source_title": "Basiskonto - BaFin",
+      "checked": "2026-12-02"
+    },
+    "b41": {
+      "id": "b41",
+      "claim_en": "For a Basiskonto, an asylum seeker without a passport/ID can be identified with an arrival certificate (§63a AsylG). A foreign national without one can use a Duldung certificate (§60a(4) AufenthG).",
+      "quote_de": "bei einem Asylsuchenden, der nicht im Besitz eines der in § 12 Absatz 1 Satz 1 Nummer 1 des Geldwäschegesetzes genannten Dokumente ist, ein Ankunftsnachweis nach § 63a des Asylgesetzes",
+      "source_url": "https://www.gesetze-im-internet.de/zidpr_fv/BJNR618800016.html",
+      "source_title": "ZIdPrüfV - Verordnung über die Bestimmung von Dokumenten, die zur Überprüfung der Identität einer nach dem Geldwäschegesetz zu identifizierenden Person zum Zwecke des Abschlusses eines Zahlungskontovertrags zugelassen werden",
+      "checked": "2026-12-02"
+    },
+    "b43": {
+      "id": "b43",
+      "claim_en": "Fees for a Basiskonto must be appropriate, judged especially by usual market fees and how the account is used.",
+      "quote_de": "Das Entgelt für die von § 38 erfassten Dienste muss angemessen sein.",
+      "source_url": "https://www.gesetze-im-internet.de/zkg/__41.html",
+      "source_title": "§ 41 ZKG - Einzelnorm",
+      "checked": "2026-12-02"
+    },
+    "b44": {
+      "id": "b44",
+      "claim_en": "The legislature set no maximum price for a Basiskonto, so prices vary a lot.",
+      "quote_de": "Da der Gesetzgeber keine Höchstgrenze für die Kosten für ein Basiskonto festgelegt hat, variieren die Preise für ein Basiskonto stark.",
+      "source_url": "https://verwaltung.bund.de/leistungsverzeichnis/DE/leistung/99142052261000",
+      "source_title": "Bundesportal | Beschwerden rund um das Thema Basiskonto, Kontowechselhilfe und Entgelttransparenz einreichen",
+      "checked": "2026-12-02"
+    },
+    "b45": {
+      "id": "b45",
+      "claim_en": "The Rundfunkbeitrag must, as a rule, be paid cashless. Only people who can prove they have no access to a current account may pay in cash. Proof is at least two refusal letters from two banks saying they cannot open a Basiskonto.",
+      "quote_de": "Der Rundfunkbeitrag muss grundsätzlich bargeldlos gezahlt werden.",
+      "source_url": "https://www.rundfunkbeitrag.de/buergerinnen-und-buerger/informationen/zahlung",
+      "source_title": "Informationen zur Zahlung - Rundfunkbeitrag",
+      "checked": "2026-12-02"
+    },
+    "b47": {
+      "id": "b47",
+      "claim_en": "If the bank refuses, you can apply to BaFin for an administrative procedure, sue in a civil court, or contact the consumer arbitration body.",
+      "quote_de": "Wurde Ihr Antrag abgelehnt, haben Sie drei Möglichkeiten, dagegen vorzugehen:",
+      "source_url": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/konten-zahlungen/konten/basiskonto/basiskonto_node.html",
+      "source_title": "Basiskonto - BaFin",
+      "checked": "2026-12-02"
+    },
+    "b48": {
+      "id": "b48",
+      "claim_en": "The BaFin administrative procedure is free of charge. You pay your own postage, lawyer or advice costs.",
+      "quote_de": "Das Verwaltungsverfahren bei der BaFin ist gebührenfrei.",
+      "source_url": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/konten-zahlungen/konten/basiskonto/basiskonto_node.html",
+      "source_title": "Basiskonto - BaFin",
+      "checked": "2026-12-02"
+    },
+    "b49": {
+      "id": "b49",
+      "claim_en": "BaFin: a Fiktionsbescheinigung (§81(5) AufenthG) is not enough to verify identity for account opening.",
+      "quote_de": "Eine Fiktionsbescheinigung nach § 81 Absatz 5 Aufenthaltsgesetz reicht hingegen nicht aus.",
+      "source_url": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/konten-zahlungen/konten/basiskonto/basiskonto_node.html",
+      "source_title": "Basiskonto - BaFin",
+      "checked": "2026-12-02"
+    }
+  }
+}

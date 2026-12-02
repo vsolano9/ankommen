@@ -1,0 +1,581 @@
+{
+  "checked": "2026-12-02",
+  "steps": [
+    {
+      "title_en": "Register your address",
+      "title_de": "Anmeldung einer Wohnung",
+      "id": "anmeldung",
+      "office": "buergeramt",
+      "requires": [],
+      "due": {
+        "event": "move_in",
+        "days": 14,
+        "direction": "after",
+        "text_en": "Within two weeks of moving in (BMG § 17). Registering late can be fined.",
+        "fact": "a1"
+      },
+      "what_en": "Register your address at a Bürgeramt with your landlord's move-in confirmation (Wohnungsgeberbestätigung) and your passport or ID. Free in Berlin; you get the confirmation at once.",
+      "facts": [
+        "a9",
+        "a17",
+        "a19",
+        "a20"
+      ]
+    },
+    {
+      "title_en": "Receive your tax ID",
+      "title_de": "Steuerliche Identifikationsnummer (IdNr) erhalten",
+      "id": "steuer_id",
+      "office": null,
+      "requires": [
+        "anmeldung"
+      ],
+      "due": null,
+      "due_variants": [
+        {
+          "who": {
+            "activities": [
+              "employee"
+            ]
+          },
+          "due": {
+            "text_en": "Give it to your employer when you start. If it has not arrived through no fault of yours, the employer may use estimated tax data for up to three calendar months; after that, tax class VI applies retroactively (EStG § 39c).",
+            "fact": "s15"
+          }
+        }
+      ],
+      "what_en": "Nothing to apply for: the Federal Central Tax Office (BZSt) sends your 11-digit tax ID by letter after you register. Put your surname on your mailbox. If nothing arrives within three months of registering, write to the BZSt with a copy of your ID and your registration confirmation.",
+      "facts": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s12",
+        "s16"
+      ]
+    },
+    {
+      "title_en": "Register for the broadcasting fee",
+      "title_de": "Wohnung zum Rundfunkbeitrag anmelden",
+      "id": "rundfunkbeitrag",
+      "office": null,
+      "requires": [],
+      "due": {
+        "event": "move_in",
+        "months": 1,
+        "from_month_start": true,
+        "direction": "after",
+        "text_en": "Report your home without undue delay. The fee is owed from the first day of the month you move in, and not reporting within one month of that is an offence.",
+        "fact": "r8"
+      },
+      "what_en": "One broadcasting fee per home (EUR 18.36 a month). If a flatmate already pays for the home, you do not register. Otherwise register online at rundfunkbeitrag.de. Students on BAföG who do not live with their parents can apply for an exemption; it is never automatic.",
+      "facts": [
+        "r1",
+        "r6",
+        "r7",
+        "r9",
+        "r14",
+        "r16",
+        "r21"
+      ]
+    },
+    {
+      "title_en": "Get your Swiss residence document",
+      "title_de": "Aufenthaltserlaubnis-Schweiz",
+      "id": "aufenthaltserlaubnis_schweiz",
+      "office": null,
+      "applies": {
+        "groups": [
+          "ch"
+        ]
+      },
+      "requires": [
+        "anmeldung"
+      ],
+      "due": null,
+      "what_en": "Swiss citizens and their family members staying in Germany for more than three months receive an Aufenthaltserlaubnis-Schweiz from the immigration office (in Berlin, the Landesamt für Einwanderung).",
+      "facts": [
+        "b78"
+      ]
+    },
+    {
+      "title_en": "Get health insurance",
+      "title_de": "Krankenversicherung abschließen",
+      "id": "krankenversicherung",
+      "office": "krankenkasse",
+      "requires": [],
+      "due": null,
+      "due_variants": [
+        {
+          "who": {
+            "activities": [
+              "employee"
+            ]
+          },
+          "due": {
+            "event": "start",
+            "days": 14,
+            "direction": "after",
+            "text_en": "Tell your employer your Krankenkasse within two weeks of starting work (SGB V § 175); otherwise the employer picks one for you.",
+            "fact": "b9"
+          }
+        },
+        {
+          "who": {
+            "activities": [
+              "student"
+            ]
+          },
+          "due": {
+            "event": "start",
+            "days": 0,
+            "direction": "before",
+            "text_en": "Before you enrol: your Krankenkasse reports your insurance status to the university, which needs it for enrolment.",
+            "fact": "b17"
+          }
+        },
+        {
+          "who": {
+            "activities": [
+              "self_employed",
+              "other"
+            ]
+          },
+          "due": {
+            "text_en": "Insurance is compulsory while you live here; taking out private cover more than one month after the duty starts costs a surcharge (VVG § 193).",
+            "fact": "b3"
+          }
+        }
+      ],
+      "what_en": "Employees and students choose a Krankenkasse; if you are not compulsorily insured, take out other cover such as a private policy. The Krankenkasse confirms your membership and later sends your health card (eGK).",
+      "facts": [
+        "b1",
+        "b4",
+        "b7",
+        "b20"
+      ]
+    },
+    {
+      "title_en": "Open a bank account (right to a basic account)",
+      "title_de": "Bankkonto eröffnen (Anspruch auf ein Basiskonto)",
+      "id": "bankkonto",
+      "office": "bank",
+      "requires": [],
+      "due": null,
+      "what_en": "Ask for a Basiskonto: anyone lawfully resident in the EU has a right to one, and the bank must offer it within ten business days of a complete application unless a legal refusal ground applies, such as already having a usable account in Germany. Bring your passport or ID and your address; a registration certificate is not legally required.",
+      "facts": [
+        "b27",
+        "b29",
+        "b33",
+        "b38",
+        "b39"
+      ]
+    },
+    {
+      "title_en": "Apply for a residence permit (non-EU citizens)",
+      "title_de": "Aufenthaltstitel beantragen (Drittstaatsangehörige)",
+      "id": "aufenthaltstitel",
+      "office": "auslaenderbehoerde",
+      "applies": {
+        "groups": [
+          "non_eu"
+        ]
+      },
+      "requires": [
+        "anmeldung",
+        "krankenversicherung"
+      ],
+      "due": {
+        "event": "visa_expiry",
+        "days": 0,
+        "direction": "before",
+        "text_en": "Apply before your entry visa expires, ideally six to eight weeks before; online applications open four months before. Applying on time keeps your stay legal until the decision.",
+        "fact": "b58"
+      },
+      "what_en": "Apply online at the Berlin immigration office (Landesamt für Einwanderung) with your passport, proof of address, German health insurance, and your job contract or university admission. EUR 100 for a first card.",
+      "facts": [
+        "b52",
+        "b56",
+        "b62",
+        "b68",
+        "b82"
+      ]
+    }
+  ],
+  "facts": {
+    "a1": {
+      "id": "a1",
+      "claim_en": "Anyone who moves into a dwelling must register with the registration office within two weeks of moving in.",
+      "quote_de": "Wer eine Wohnung bezieht, hat sich innerhalb von zwei Wochen nach dem Einzug bei der Meldebehörde anzumelden.",
+      "source_url": "https://www.gesetze-im-internet.de/bmg/__17.html",
+      "source_title": "§ 17 BMG - Einzelnorm (Bundesmeldegesetz)",
+      "checked": "2026-12-02"
+    },
+    "a17": {
+      "id": "a17",
+      "claim_en": "Berlin: a rental contract does not replace the landlord confirmation (Wohnungsgeberbestätigung).",
+      "quote_de": "Die Vorlage eines Mietvertrages ersetzt nicht die Wohnungsgeberbestätigung.",
+      "source_url": "https://service.berlin.de/dienstleistung/120686/",
+      "source_title": "Wohnsitz - Alleinige Wohnung oder Hauptwohnung anmelden - Service Berlin",
+      "checked": "2026-12-02"
+    },
+    "a19": {
+      "id": "a19",
+      "claim_en": "Berlin: registration has no fee.",
+      "quote_de": "Gebühren keine",
+      "source_url": "https://service.berlin.de/dienstleistung/120686/",
+      "source_title": "Wohnsitz - Alleinige Wohnung oder Hauptwohnung anmelden - Service Berlin",
+      "checked": "2026-12-02"
+    },
+    "a20": {
+      "id": "a20",
+      "claim_en": "Berlin in person: after the documents are checked you receive the registration confirmation (Meldebestätigung) immediately; average processing time is listed as 'immediately'.",
+      "quote_de": "Nach Prüfung der Unterlagen erhalten Sie sofort die Meldebestätigung.",
+      "source_url": "https://service.berlin.de/dienstleistung/120686/",
+      "source_title": "Wohnsitz - Alleinige Wohnung oder Hauptwohnung anmelden - Service Berlin",
+      "checked": "2026-12-02"
+    },
+    "a9": {
+      "id": "a9",
+      "claim_en": "Not registering, registering incorrectly or registering late (§ 17(1)) is an administrative offence; § 54(3) sets a fine of up to EUR 1,000 for it (up to EUR 50,000 only for offering a fake registration address).",
+      "quote_de": "in den übrigen Fällen mit einer Geldbuße bis zu tausend Euro geahndet werden",
+      "source_url": "https://www.gesetze-im-internet.de/bmg/__54.html",
+      "source_title": "§ 54 BMG - Einzelnorm (Bundesmeldegesetz)",
+      "checked": "2026-12-02"
+    },
+    "b1": {
+      "id": "b1",
+      "claim_en": "Everyone resident in Germany must take out and keep health cost insurance covering at least outpatient and inpatient treatment, for themselves and for dependants they legally represent.",
+      "quote_de": "Jede Person mit Wohnsitz im Inland ist verpflichtet, bei einem in Deutschland zum Geschäftsbetrieb zugelassenen Versicherungsunternehmen für sich selbst",
+      "source_url": "https://www.gesetze-im-internet.de/vvg_2008/__193.html",
+      "source_title": "§ 193 VVG - Einzelnorm",
+      "checked": "2026-12-02"
+    },
+    "b17": {
+      "id": "b17",
+      "claim_en": "Before enrolment, every prospective student must prove to the university that they are (or will be) in statutory health insurance, or that they are not, because they are exempt or not subject to compulsory insurance.",
+      "quote_de": "Jeder Studieninteressierte hat gegenüber der staatlichen oder staatlich anerkannten Hochschule vor der Einschreibung nachzuweisen, dass er in der gesetzlichen Krankenversicherung versichert ist",
+      "source_url": "https://www.gesetze-im-internet.de/sgb_5/__199a.html",
+      "source_title": "§ 199a SGB 5 - Einzelnorm",
+      "checked": "2026-12-02"
+    },
+    "b20": {
+      "id": "b20",
+      "claim_en": "The Krankenkasse issues an electronic health card (eGK) to every insured person.",
+      "quote_de": "Die Krankenkasse stellt für jeden Versicherten eine elektronische Gesundheitskarte aus.",
+      "source_url": "https://www.gesetze-im-internet.de/sgb_5/__291.html",
+      "source_title": "§ 291 SGB 5 - Einzelnorm",
+      "checked": "2026-12-02"
+    },
+    "b27": {
+      "id": "b27",
+      "claim_en": "Every consumer lawfully resident in the EU is entitled to a Basiskonto. This includes people without a fixed address, asylum seekers, and people without a residence title who cannot be deported for legal or factual reasons.",
+      "quote_de": "Berechtigter ist jeder Verbraucher mit rechtmäßigem Aufenthalt in der Europäischen Union einschließlich Personen ohne festen Wohnsitz und Asylsuchende",
+      "source_url": "https://www.gesetze-im-internet.de/zkg/__31.html",
+      "source_title": "§ 31 ZKG - Einzelnorm",
+      "checked": "2026-12-02"
+    },
+    "b29": {
+      "id": "b29",
+      "claim_en": "The bank must offer the Basiskonto without delay, and no later than ten business days after receiving the application. It must confirm receipt and enclose a copy of the application.",
+      "quote_de": "spätestens jedoch innerhalb von zehn Geschäftstagen nach Eingang des in Absatz 1 genannten Antrags, anzubieten",
+      "source_url": "https://www.gesetze-im-internet.de/zkg/__31.html",
+      "source_title": "§ 31 ZKG - Einzelnorm",
+      "checked": "2026-12-02"
+    },
+    "b3": {
+      "id": "b3",
+      "claim_en": "Applying for private health cover more than one month after the duty arises costs a one-off premium surcharge: one monthly premium for each further started month uninsured, and one sixth of a monthly premium per month from the sixth month.",
+      "quote_de": "Wird der Vertragsabschluss später als einen Monat nach Entstehen der Pflicht nach Absatz 3 Satz 1 beantragt, ist ein Prämienzuschlag zu entrichten.",
+      "source_url": "https://www.gesetze-im-internet.de/vvg_2008/__193.html",
+      "source_title": "§ 193 VVG - Einzelnorm",
+      "checked": "2026-12-02"
+    },
+    "b33": {
+      "id": "b33",
+      "claim_en": "A bank may refuse a Basiskonto if the applicant already holds a payment account at a bank in Germany that they can actually use for the basic services.",
+      "quote_de": "Ein Verpflichteter kann den Antrag auf Abschluss eines Basiskontovertrags ablehnen, wenn der Berechtigte bereits Inhaber eines Zahlungskontos bei einem im Geltungsbereich dieses Gesetzes ansässigen Institut ist",
+      "source_url": "https://www.gesetze-im-internet.de/zkg/__35.html",
+      "source_title": "§ 35 ZKG - Einzelnorm",
+      "checked": "2026-12-02"
+    },
+    "b38": {
+      "id": "b38",
+      "claim_en": "Identity is verified against a valid official ID with a photo that fulfils the German passport/ID duty. Examples are a German passport or ID card, a passport recognised under foreign-nationals law, or a passport/ID substitute.",
+      "quote_de": "eines gültigen amtlichen Ausweises, der ein Lichtbild des Inhabers enthält und mit dem die Pass- und Ausweispflicht im Inland erfüllt wird",
+      "source_url": "https://www.gesetze-im-internet.de/gwg_2017/__12.html",
+      "source_title": "§ 12 GwG - Einzelnorm",
+      "checked": "2026-12-02"
+    },
+    "b39": {
+      "id": "b39",
+      "claim_en": "BaFin: a residence registered under registration law (Meldegesetz) is not required to open the account. If you have a fixed home, you must give that address.",
+      "quote_de": "Ein Wohnsitz im Sinne des Meldegesetzes ist nicht erforderlich. Wer einen festen Wohnsitz hat, muss die Wohnanschrift angeben.",
+      "source_url": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/konten-zahlungen/konten/basiskonto/basiskonto_node.html",
+      "source_title": "Basiskonto - BaFin",
+      "checked": "2026-12-02"
+    },
+    "b4": {
+      "id": "b4",
+      "claim_en": "Workers, salaried employees and trainees employed for pay are compulsorily insured in statutory health insurance.",
+      "quote_de": "Versicherungspflichtig sind 1. Arbeiter, Angestellte und zu ihrer Berufsausbildung Beschäftigte, die gegen Arbeitsentgelt beschäftigt sind",
+      "source_url": "https://www.gesetze-im-internet.de/sgb_5/__5.html",
+      "source_title": "§ 5 SGB 5 - Einzelnorm",
+      "checked": "2026-12-02"
+    },
+    "b52": {
+      "id": "b52",
+      "claim_en": "If you apply to extend your title, or for a different one, before it expires, the previous title counts as continuing until the authority decides. This does not apply to a Schengen visa (§6(1)).",
+      "quote_de": "gilt der bisherige Aufenthaltstitel vom Zeitpunkt seines Ablaufs bis zur Entscheidung der Ausländerbehörde als fortbestehend. Dies gilt nicht für ein Visum nach § 6 Absatz 1.",
+      "source_url": "https://www.gesetze-im-internet.de/aufenthg_2004/__81.html",
+      "source_title": "§ 81 AufenthG - Einzelnorm",
+      "checked": "2026-12-02"
+    },
+    "b56": {
+      "id": "b56",
+      "claim_en": "Berlin LEA: register your Berlin flat (at any Bürgeramt) before the appointment if possible.",
+      "quote_de": "Melden Sie bitte möglichst vor dem Termin Ihre Berliner Wohnung an.",
+      "source_url": "https://www.berlin.de/einwanderung/aufenthalt/befristet/",
+      "source_title": "Aufenthaltserlaubnisse und Blaue Karte EU - Berlin.de",
+      "checked": "2026-12-02"
+    },
+    "b58": {
+      "id": "b58",
+      "claim_en": "Berlin LEA: if you will stay longer than your D-visa is valid, apply for the residence title within the visa's validity, ideally six to eight weeks before it expires.",
+      "quote_de": "Dann beantragen Sie innerhalb der Gültigkeit Ihres Visums die Erteilung des Aufenthaltstitels. Dieser Antrag sollte sechs bis acht Wochen vor Ablauf des Visums gestellt werden.",
+      "source_url": "https://www.berlin.de/einwanderung/termine/termin-vereinbaren/",
+      "source_title": "Termin vereinbaren - Berlin.de",
+      "checked": "2026-12-02"
+    },
+    "b62": {
+      "id": "b62",
+      "claim_en": "Berlin Blue Card requirement: you must have German statutory or comparable private health insurance; foreign insurance is generally not enough.",
+      "quote_de": "Sie sind in Deutschland krankenversichert, entweder in der gesetzlichen Krankenversicherung oder in einer vergleichbaren privaten Krankenversicherung. Eine ausländische Krankenversicherung genügt grundsätzlich nicht.",
+      "source_url": "https://service.berlin.de/dienstleistung/324659/",
+      "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de",
+      "checked": "2026-12-02"
+    },
+    "b68": {
+      "id": "b68",
+      "claim_en": "Berlin fee: EUR 100 for the first issue of a Blue Card as an electronic card (eAT), or EUR 56 as a sticker. A digital passport photo at the on-site terminal costs EUR 6 extra. The study permit page lists the same amounts.",
+      "quote_de": "100,00 Euro: bei erstmaliger Ausstellung der Blauen Karte als elektronischer Aufenthaltstitel",
+      "source_url": "https://service.berlin.de/dienstleistung/324659/",
+      "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de",
+      "checked": "2026-12-02"
+    },
+    "b7": {
+      "id": "b7",
+      "claim_en": "People who are compulsorily insured become members of the Krankenkasse they choose.",
+      "quote_de": "Versicherungspflichtige (§ 5) und Versicherungsberechtigte (§ 9) sind Mitglied der von ihnen gewählten Krankenkasse",
+      "source_url": "https://www.gesetze-im-internet.de/sgb_5/__173.html",
+      "source_title": "§ 173 SGB 5 - Einzelnorm",
+      "checked": "2026-12-02"
+    },
+    "b78": {
+      "id": "b78",
+      "claim_en": "Berlin LEA: Swiss citizens and their family members receive an 'Aufenthaltserlaubnis-Schweiz' if they want to stay in Germany longer than three months.",
+      "quote_de": "Schweizer Staatsangehörige und ihre Familienangehörigen erhalten eine Aufenthaltserlaubnis-Schweiz",
+      "source_url": "https://www.berlin.de/einwanderung/aufenthalt/freizuegigkeit-eu-ewr-schweiz/",
+      "source_title": "Informationen für Staatsangehörige der Europäischen Union, der Staaten des Europäischen Wirtschaftsraums sowie der Schweiz - Berlin.de",
+      "checked": "2026-12-02"
+    },
+    "b82": {
+      "id": "b82",
+      "claim_en": "Berlin Blue Card / employment pages: online applications are possible at the earliest 4 months before the D-visa (or current Blue Card) expires.",
+      "quote_de": "Die Antragstellung ist frühestens 4 Monate vor Ablauf des nationalen D-Visums oder der aktuellen Blauen Karte EU möglich.",
+      "source_url": "https://service.berlin.de/dienstleistung/324659/",
+      "source_title": "Blaue Karte EU beantragen - Dienstleistungen - Service Berlin - Berlin.de",
+      "checked": "2026-12-02"
+    },
+    "b9": {
+      "id": "b9",
+      "claim_en": "If you have not told your employer (the body obliged to register you) your chosen Krankenkasse within two weeks of compulsory insurance starting, the employer registers you: with your last Krankenkasse, or if you had none, with an eligible Krankenkasse it chooses. It must then inform you in text form.",
+      "quote_de": "Hat der Versicherungspflichtige der zur Meldung verpflichteten Stelle nicht spätestens zwei Wochen nach Eintritt der Versicherungspflicht Angaben über die gewählte Krankenkasse gemacht",
+      "source_url": "https://www.gesetze-im-internet.de/sgb_5/__175.html",
+      "source_title": "§ 175 SGB 5 - Einzelnorm",
+      "checked": "2026-12-02"
+    },
+    "r1": {
+      "id": "r1",
+      "claim_en": "The broadcasting fee is EUR 18.36 per month per dwelling, no matter how many people live there.",
+      "quote_de": "Für jede Wohnung wird monatlich ein Rundfunkbeitrag von 18,36 € erhoben, unabhängig davon, wie viele Personen in dieser Wohnung leben.",
+      "source_url": "https://www.rundfunkbeitrag.de/",
+      "source_title": "Startseite - Der Rundfunkbeitrag",
+      "checked": "2026-12-02"
+    },
+    "r14": {
+      "id": "r14",
+      "claim_en": "First-time registration is done with the online form on rundfunkbeitrag.de.",
+      "quote_de": "Sie möchten sich erstmalig für den Rundfunkbeitrag anmelden? Nutzen Sie bitte dieses Online-Formular.",
+      "source_url": "https://www.rundfunkbeitrag.de/buergerinnen-und-buerger/formulare/anmelden",
+      "source_title": "Wohnung anmelden - Rundfunkbeitrag",
+      "checked": "2026-12-02"
+    },
+    "r16": {
+      "id": "r16",
+      "claim_en": "Recipients of BAföG (and vocational training allowance) who do not live with their parents are exempted on application.",
+      "quote_de": "nicht bei den Eltern wohnende Empfänger von a.) Ausbildungsförderung nach dem Bundesausbildungsförderungsgesetz",
+      "source_url": "https://www.rundfunkbeitrag.de/pxy/assets/4e51a426980e625defa738110a5aac106c558895/Rundfunkbeitragsstaatsvertrag.pdf",
+      "source_title": "Rundfunkbeitragsstaatsvertrag (RBStV) - Eine Information von ARD, ZDF und Deutschlandradio (PDF, Stand 11.2020)",
+      "checked": "2026-12-02"
+    },
+    "r21": {
+      "id": "r21",
+      "claim_en": "Exemption or reduction is never automatic: fill in the online application, print it and send it with proof (e.g. the BAföG notice).",
+      "quote_de": "Eine Befreiung von der Rundfunkbeitragspflicht oder eine Ermäßigung des Rundfunkbeitrags wird nicht automatisch gewährt.",
+      "source_url": "https://www.rundfunkbeitrag.de/buergerinnen-und-buerger/formulare/befreiung-oder-ermaessigung-beantragen",
+      "source_title": "Befreiung oder Ermäßigung beantragen - Rundfunkbeitrag",
+      "checked": "2026-12-02"
+    },
+    "r6": {
+      "id": "r6",
+      "claim_en": "Holding a dwelling must be reported in writing to the responsible state broadcaster without undue delay (registration).",
+      "quote_de": "Das Innehaben einer Wohnung, einer Betriebsstätte oder eines beitragspflichtigen Kraftfahrzeugs ist unverzüglich schriftlich der zuständigen Landesrundfunkanstalt anzuzeigen (Anmeldung)",
+      "source_url": "https://www.rundfunkbeitrag.de/pxy/assets/4e51a426980e625defa738110a5aac106c558895/Rundfunkbeitragsstaatsvertrag.pdf",
+      "source_title": "Rundfunkbeitragsstaatsvertrag (RBStV) - Eine Information von ARD, ZDF und Deutschlandradio (PDF, Stand 11.2020)",
+      "checked": "2026-12-02"
+    },
+    "r7": {
+      "id": "r7",
+      "claim_en": "The fee is owed from the first day of the month in which you first hold the dwelling.",
+      "quote_de": "Die Pflicht zur Entrichtung des Rundfunkbeitrags beginnt mit dem Ersten des Monats, in dem der Beitragsschuldner erstmals die Wohnung, die Betriebsstätte oder das Kraftfahrzeug innehat.",
+      "source_url": "https://www.rundfunkbeitrag.de/pxy/assets/4e51a426980e625defa738110a5aac106c558895/Rundfunkbeitragsstaatsvertrag.pdf",
+      "source_title": "Rundfunkbeitragsstaatsvertrag (RBStV) - Eine Information von ARD, ZDF und Deutschlandradio (PDF, Stand 11.2020)",
+      "checked": "2026-12-02"
+    },
+    "r8": {
+      "id": "r8",
+      "claim_en": "Not reporting the start of the fee obligation within one month is an administrative offence (fine possible, only on the broadcaster's request); so is not paying a due fee for more than six months.",
+      "quote_de": "den Beginn der Beitragspflicht entgegen § 8 Abs. 1 und 3 nicht innerhalb eines Monats anzeigt",
+      "source_url": "https://www.rundfunkbeitrag.de/pxy/assets/4e51a426980e625defa738110a5aac106c558895/Rundfunkbeitragsstaatsvertrag.pdf",
+      "source_title": "Rundfunkbeitragsstaatsvertrag (RBStV) - Eine Information von ARD, ZDF und Deutschlandradio (PDF, Stand 11.2020)",
+      "checked": "2026-12-02"
+    },
+    "r9": {
+      "id": "r9",
+      "claim_en": "One holder's registration also covers the other holders of the same dwelling.",
+      "quote_de": "Die Anzeige eines Beitragsschuldners für eine Wohnung, eine Betriebsstätte oder ein Kraftfahrzeug wirkt auch für weitere anzeigepflichtige Beitragsschuldner",
+      "source_url": "https://www.rundfunkbeitrag.de/pxy/assets/4e51a426980e625defa738110a5aac106c558895/Rundfunkbeitragsstaatsvertrag.pdf",
+      "source_title": "Rundfunkbeitragsstaatsvertrag (RBStV) - Eine Information von ARD, ZDF und Deutschlandradio (PDF, Stand 11.2020)",
+      "checked": "2026-12-02"
+    },
+    "s1": {
+      "id": "s1",
+      "claim_en": "After a first registration in Germany, the BZSt assigns the tax ID once the registration office has sent it the required data; no application is needed.",
+      "quote_de": "Das BZSt teilt Ihnen Ihre IdNr zu, sobald die Meldebehörde dem BZSt die benötigten Daten übermittelt hat.",
+      "source_url": "https://www.bzst.de/DE/Privatpersonen/SteuerlicheIdentifikationsnummer/FAQ/faq_node.html",
+      "source_title": "BZSt - Fragen und Antworten (IdNr)",
+      "checked": "2026-12-02"
+    },
+    "s12": {
+      "id": "s12",
+      "claim_en": "On starting a job the employee must give each employer their tax ID and date of birth (and say whether it is a first or further job) so the ELStAM can be retrieved.",
+      "quote_de": "Der Arbeitnehmer hat jedem seiner Arbeitgeber bei Eintritt in das Dienstverhältnis zum Zweck des Abrufs der Lohnsteuerabzugsmerkmale mitzuteilen",
+      "source_url": "https://www.bzst.de/DE/Privatpersonen/ELStAM/ELStAM_node.html",
+      "source_title": "BZSt - ELStAM",
+      "checked": "2026-12-02"
+    },
+    "s15": {
+      "id": "s15",
+      "claim_en": "If the missing tax ID is not the employee's fault (e.g. it has not been issued yet), the employer uses the expected tax data for at most three calendar months.",
+      "quote_de": "die voraussichtlichen Lohnsteuerabzugsmerkmale im Sinne des § 38b längstens für die Dauer von drei Kalendermonaten zu Grunde zu legen",
+      "source_url": "https://www.gesetze-im-internet.de/estg/__39c.html",
+      "source_title": "§ 39c EStG - Einzelnorm (Einkommensteuergesetz)",
+      "checked": "2026-12-02"
+    },
+    "s16": {
+      "id": "s16",
+      "claim_en": "If the tax ID and date of birth are still not provided after those three months, tax class VI applies retroactively.",
+      "quote_de": "Hat nach Ablauf der drei Kalendermonate der Arbeitnehmer die Identifikationsnummer sowie den Tag der Geburt nicht mitgeteilt, ist rückwirkend Satz 1 anzuwenden.",
+      "source_url": "https://www.gesetze-im-internet.de/estg/__39c.html",
+      "source_title": "§ 39c EStG - Einzelnorm (Einkommensteuergesetz)",
+      "checked": "2026-12-02"
+    },
+    "s2": {
+      "id": "s2",
+      "claim_en": "If no tax ID has arrived three months after registering, you can send the BZSt a copy of your ID document and your registration confirmation; the BZSt then contacts the registration office.",
+      "quote_de": "Sollte Ihnen trotz Anmeldung bei der Meldebehörde nach drei Monaten keine IdNr mitgeteilt worden sein, können Sie dem BZSt eine Kopie Ihres Ausweisdokumentes und der Meldebestätigung zusenden.",
+      "source_url": "https://www.bzst.de/DE/Privatpersonen/SteuerlicheIdentifikationsnummer/FAQ/faq_node.html",
+      "source_title": "BZSt - Fragen und Antworten (IdNr)",
+      "checked": "2026-12-02"
+    },
+    "s3": {
+      "id": "s3",
+      "claim_en": "Your surname must be on the mailbox for the letter to be delivered.",
+      "quote_de": "Für eine erfolgreiche Zustellung muss der Nachname am Briefkasten angebracht sein.",
+      "source_url": "https://www.bzst.de/DE/Privatpersonen/SteuerlicheIdentifikationsnummer/FAQ/faq_node.html",
+      "source_title": "BZSt - Fragen und Antworten (IdNr)",
+      "checked": "2026-12-02"
+    },
+    "s4": {
+      "id": "s4",
+      "claim_en": "For data-protection reasons the tax ID is only communicated by letter (post).",
+      "quote_de": "Bitte haben Sie Verständnis dafür, dass Ihnen die IdNr aus datenschutzrechtlichen Gründen nur per Brief mitgeteilt werden kann.",
+      "source_url": "https://www.bzst.de/DE/Privatpersonen/SteuerlicheIdentifikationsnummer/steuerlicheidentifikationsnummer_node.html",
+      "source_title": "BZSt - Identifikationsnummer",
+      "checked": "2026-12-02"
+    }
+  },
+  "unverified": [
+    {
+      "claim": "Typical time between Anmeldung and arrival of the tax ID letter (e.g. 'about 2-4 weeks').",
+      "why": "No BZSt page fetched today gives a typical delivery time; the BZSt only says it is assigned once the registration office transmits the data and to contact it after three months (facts s1, s2). The 4-week figure (s9) applies only to re-notification requests."
+    },
+    {
+      "claim": "Requesting or receiving the tax ID is free of charge.",
+      "why": "None of the BZSt pages fetched (main page, FAQ, re-notification form, English page) mentions any fee either way."
+    },
+    {
+      "claim": "English-language Berlin service page for Anmeldung.",
+      "why": "The English link on service.berlin.de (https://service.berlin.de/dienstleistung/120686/en/) returned HTTP 404 on 2026-12-02; all Berlin facts come from the German page."
+    },
+    {
+      "claim": "BZSt English FAQ on the tax ID.",
+      "why": "https://www.bzst.de/EN/Private_individuals/Tax_identification_number/FAQ/faq_node.html returned HTTP 404; German FAQ used instead."
+    },
+    {
+      "claim": "Consolidated current text of the Rundfunkbeitragsstaatsvertrag (official gazette version).",
+      "why": "The RBStV text used is the PDF published on rundfunkbeitrag.de ('Eine Information von ARD, ZDF und Deutschlandradio'), marked as status 11.2020; amendments after that date (if any) to §§ 2-12 were not checked against an official state law portal."
+    },
+    {
+      "claim": "Opening a bank account, signing a phone contract or getting health insurance requires the Meldebescheinigung/Anmeldung.",
+      "why": "Commonly stated but outside the sources fetched; no official page checked states it, so it is not listed under 'unlocks'."
+    },
+    {
+      "claim": "Which state broadcaster (Landesrundfunkanstalt) is responsible for Berlin.",
+      "why": "Not stated on any page fetched; not needed for the process because registration goes through the nationwide Beitragsservice."
+    },
+    {
+      "claim": "Opening a bank account lets your employer pay your salary and your landlord collect rent.",
+      "why": "No official source checked today says so. GewO §107(1) (fact b50) only requires wages to be paid in euros, not into an account. make-it-in-germany.com, which likely covers this, returned a bot-protection page (Radware) to every fetch, so no text was used. Present it as practical advice, not a legal rule, or re-check with a browser."
+    },
+    {
+      "claim": "Any make-it-in-germany.com process facts (health insurance, bank account pages).",
+      "why": "Both fetches returned a 'Radware Page' bot-protection challenge (HTTP 200, no content). Treated as unread."
+    },
+    {
+      "claim": "A biometric passport photo must be brought to the Berlin LEA.",
+      "why": "The Berlin Blue Card and study permit pages checked do not list a photo among the required documents. They list an extra EUR 6 fee for a digital passport photo taken at the self-service terminal on site (fact b68). Whether you may bring your own photo is not stated on the pages checked."
+    },
+    {
+      "claim": "Statutory health insurance contribution rates (general rate, average additional contribution) for 2026.",
+      "why": "Not fetched in this pass; the BMG Versicherungspflichtgrenze URL tried (/versicherungspflichtgrenze.html) returned 404."
+    },
+    {
+      "claim": "How EU citizens' home-country health insurance (EHIC / S1) counts against the German insurance duty.",
+      "why": "Not checked against an official page today. Only VVG §193 and SGB V were read."
+    },
+    {
+      "claim": "Whether banks in practice ask for a Meldebescheinigung.",
+      "why": "The law (GwG §11(4)) requires a home address, and BaFin says a residence under registration law is not required (fact b39). No official source checked documents that banks routinely ask for registration proof. Anecdotal practice is not citable, so this conflict cannot be quantified."
+    },
+    {
+      "claim": "The final 2027 Versicherungspflichtgrenze.",
+      "why": "BMAS shows the cabinet draft (EUR 84,150 a year) but lists the final regulation as 'not yet published', pending Bundesrat approval (fact b24). Re-check after publication in the Bundesgesetzblatt."
+    },
+    {
+      "claim": "The BaFin English Basiskonto page.",
+      "why": "The old URL /EN/Verbraucher/Bank/Produkte/Basiskonto/basiskonto_node_en.html returned 404; only the German page was used."
+    }
+  ]
+}

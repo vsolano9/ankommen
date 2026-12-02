@@ -1,0 +1,241 @@
+/* Ankommen: the Bürgeramt waiting ticket as the signature. Steps are numbered tickets;
+   the outbox shows every request with a stamp. One accent (ticket yellow) marks what is
+   due next; red only for overdue. Hairline rules, a serif for headlines, mono for numbers. */
+
+:root {
+  --paper: #f4f3ef;
+  --card: #fffefb;
+  --ink: #17202a;
+  --muted: #55606b;
+  --rule: #d6d3ca;
+  --ticket: #f2c300;
+  --ticket-ink: #2a2300;
+  --overdue: #b42318;
+  --ok: #1f6f43;
+  --brand: #14532d;
+  --radius: 6px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 40px;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.55 var(--sans);
+}
+
+a { color: var(--brand); text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--ticket); outline-offset: 2px; }
+
+.site-header, main, .site-footer {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-left: var(--space-5);
+  padding-right: var(--space-5);
+}
+
+.site-header {
+  padding-top: var(--space-5);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--rule);
+}
+
+.family {
+  display: inline-block;
+  font: 700 14px/1 var(--mono);
+  letter-spacing: 0.02em;
+  color: var(--ticket-ink);
+  background: var(--ticket);
+  padding: 6px 10px;
+  border-radius: 3px;
+  text-decoration: none;
+}
+
+h1, h2, h3 { font-family: var(--serif); line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(32px, 4.4vw, 48px); max-width: 24ch; margin-top: var(--space-4); letter-spacing: -0.01em; }
+h2 { font-size: 26px; margin-bottom: var(--space-3); }
+h3 { font-size: 20px; }
+h4 { font: 700 15px/1.3 var(--sans); margin: var(--space-4) 0 var(--space-2); }
+
+.lede { font-size: 19px; max-width: 68ch; margin: var(--space-4) 0 var(--space-3); }
+.unofficial {
+  font-size: 15px;
+  color: var(--muted);
+  max-width: 72ch;
+  padding-left: var(--space-3);
+  border-left: 3px solid var(--rule);
+  margin: 0;
+}
+
+main { padding-top: var(--space-5); padding-bottom: var(--space-6); }
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: var(--space-5);
+  margin-bottom: var(--space-5);
+}
+
+.desk-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 0 var(--space-5);
+  align-items: start;
+}
+.desk-grid > .plan-panel, .desk-grid > section:last-child { grid-column: 1 / -1; }
+.plan-panel .plan-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 500px), 1fr)); }
+
+fieldset { border: 0; padding: 0; margin: 0 0 var(--space-4); }
+legend { font-weight: 700; margin-bottom: var(--space-2); }
+fieldset label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  margin-right: var(--space-4);
+}
+input[type="radio"] { width: 18px; height: 18px; accent-color: var(--brand); }
+
+.dates { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--space-3); }
+.dates label, #private label { display: grid; gap: var(--space-1); font-weight: 600; font-size: 15px; }
+input[type="date"], #private input {
+  font: 16px var(--sans);
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid #a9a598;
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--ink);
+}
+.hint { font-weight: 400; color: var(--muted); font-size: 14px; }
+.form-error { color: var(--overdue); min-height: 1.5em; margin: var(--space-2) 0 0; font-weight: 600; }
+
+.private-box { margin-top: var(--space-3); border-top: 1px solid var(--rule); padding-top: var(--space-3); }
+.private-box summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+#private { display: grid; gap: var(--space-3); }
+#private p { margin: 0; font-size: 15px; color: var(--muted); }
+
+/* Plan: each step is a waiting ticket. */
+.plan-list { list-style: none; margin: 0; padding: 0; counter-reset: ticket; display: grid; gap: var(--space-4); }
+.plan-step {
+  counter-increment: ticket;
+  position: relative;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--card);
+  padding: var(--space-4) var(--space-4) var(--space-3) 104px;
+  min-height: 112px;
+}
+.plan-step::before {
+  content: "A" counter(ticket, decimal-leading-zero);
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 26px/1 var(--mono);
+  color: var(--muted);
+  background: #ecebe5;
+  border-right: 2px dashed var(--rule);
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+.plan-step:first-child::before, .plan-step.status-due_soon::before { background: var(--ticket); color: var(--ticket-ink); }
+.plan-step.status-overdue::before { background: var(--overdue); color: #fff; }
+.plan-head { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); align-items: baseline; justify-content: space-between; }
+.badge {
+  font: 700 13px/1 var(--mono);
+  padding: 5px 8px;
+  border-radius: 3px;
+  border: 1px solid var(--rule);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.status-overdue .badge { border-color: var(--overdue); color: var(--overdue); }
+.status-due_soon .badge { border-color: var(--ticket-ink); color: var(--ticket-ink); background: #fff6cc; }
+.due { margin: var(--space-2) 0 0; }
+.due strong { font-family: var(--mono); }
+.after { margin: var(--space-1) 0 0; font-size: 14px; color: var(--muted); }
+.what { margin: var(--space-2) 0 0; }
+.office { margin: var(--space-2) 0 0; font-weight: 600; }
+.de { font: italic 400 0.85em var(--serif); color: var(--muted); }
+.plan-empty { color: var(--muted); margin: 0; }
+.checked { color: var(--muted); font-size: 14px; margin: var(--space-4) 0 0; }
+
+.sources { margin-top: var(--space-3); font-size: 15px; }
+.sources summary { cursor: pointer; color: var(--muted); min-height: 32px; display: flex; align-items: center; }
+.sources ol { margin: var(--space-2) 0 0; padding-left: var(--space-5); }
+.sources li { margin-bottom: var(--space-2); }
+blockquote {
+  margin: var(--space-1) 0 0;
+  padding-left: var(--space-3);
+  border-left: 2px solid var(--rule);
+  font: italic 15px/1.45 var(--serif);
+  color: var(--muted);
+}
+
+/* Office pages: the requirement card. */
+.requirements { display: grid; gap: var(--space-5); margin-bottom: var(--space-5); }
+.step-card { background: var(--card); border: 1px solid var(--rule); border-top: 4px solid var(--brand); border-radius: var(--radius); padding: var(--space-5); }
+.step-card .summary { font-size: 18px; max-width: 70ch; }
+.deadline { background: #fff6cc; border-left: 4px solid var(--ticket); padding: var(--space-2) var(--space-3); margin: var(--space-3) 0; }
+.not-applies { font-size: 18px; }
+.refusal { color: var(--overdue); }
+
+/* Outbox: every request with a stamp. */
+.request-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.request { border: 1px solid var(--rule); border-radius: var(--radius); padding: var(--space-3) var(--space-4); background: var(--card); }
+.request-head { margin: 0; }
+.request-head strong {
+  display: inline-block;
+  font: 700 13px/1 var(--mono);
+  padding: 5px 8px;
+  border: 2px solid currentColor;
+  border-radius: 3px;
+  transform: rotate(-2deg);
+  margin-right: var(--space-2);
+}
+.outcome-allowed .request-head strong { color: var(--ok); }
+.outcome-declined .request-head strong { color: var(--muted); }
+.outcome-blocked .request-head strong { color: var(--overdue); }
+.request blockquote { font-style: normal; font-family: var(--mono); font-size: 14px; }
+.why { margin: var(--space-2) 0 0; color: var(--overdue); font-weight: 600; font-size: 15px; }
+
+.site-footer { padding-bottom: var(--space-6); color: var(--muted); font-size: 15px; border-top: 1px solid var(--rule); padding-top: var(--space-4); }
+code { font-family: var(--mono); font-size: 0.9em; overflow-wrap: anywhere; }
+
+@media (max-width: 820px) {
+  .desk-grid { grid-template-columns: minmax(0, 1fr); }
+  .site-header, main, .site-footer { padding-left: var(--space-4); padding-right: var(--space-4); }
+  .panel { padding: var(--space-4); }
+  .plan-step { padding-left: 80px; }
+  .plan-step::before { width: 64px; font-size: 20px; }
+}
+
+/* Done marks and the privacy check. */
+.done-mark { display: inline-flex; align-items: center; gap: var(--space-1); min-height: 44px; font-size: 15px; font-weight: 600; }
+.done-mark input { width: 20px; height: 20px; accent-color: var(--ok); }
+.plan-step.status-done { opacity: 0.62; }
+.plan-step.status-done::before { background: #dfe9e2; color: var(--ok); content: "✓"; }
+.plan-step.status-done h3 { text-decoration: line-through; text-decoration-thickness: 1px; }
+.guard-check { margin-top: var(--space-5); border-top: 1px solid var(--rule); padding-top: var(--space-4); }
+.guard-check label { font-weight: 600; display: block; margin-bottom: var(--space-2); }
+.guard-row { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.guard-row input { flex: 1 1 260px; min-height: 44px; font: 16px var(--sans); padding: 0 var(--space-3); border: 1px solid #a9a598; border-radius: var(--radius); }
+.guard-row button { min-height: 44px; padding: 0 var(--space-4); font: 700 16px var(--sans); border: 0; border-radius: var(--radius); background: var(--brand); color: #fff; cursor: pointer; }
+.guard-result { min-height: 1.5em; margin: var(--space-2) 0 0; font-weight: 600; }
+.guard-result.pass { color: var(--ok); }
+.guard-result.block { color: var(--overdue); }

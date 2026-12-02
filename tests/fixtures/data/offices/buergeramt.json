@@ -1,0 +1,35 @@
+{
+  "checked": "2026-01-01",
+  "office": {
+    "id": "buergeramt",
+    "name_en": "Fixture Registration Guide",
+    "short_en": "registration",
+    "topic_en": "registering your address",
+    "lede_en": "Test fixture. Not real facts.",
+    "primary": "#1d4ed8"
+  },
+  "steps": [
+    {
+      "id": "anmeldung",
+      "title_en": "Register your address",
+      "title_de": "Anmeldung",
+      "applies": null,
+      "summary_en": "Fixture summary.",
+      "deadline": { "text_en": "Within N days (fixture).", "basis": "Fixture §1", "fact": "f1" },
+      "documents": [
+        { "en": "Passport", "de": "Reisepass", "who": { "groups": ["non_eu"] }, "fact": "f1" },
+        { "en": "ID card or passport", "de": "Personalausweis oder Reisepass", "who": { "groups": ["eu"] }, "fact": "f1" },
+        { "en": "Landlord confirmation", "de": "Wohnungsgeberbestätigung", "fact": "f2" }
+      ],
+      "notes": [ { "en": "Students note (fixture).", "who": { "activities": ["student"] }, "fact": "f2" } ],
+      "cost_en": "Free (fixture).",
+      "cost_fact": "f2",
+      "how_en": ["Book", "Go"],
+      "berlin": { "how_en": ["Berlin line"], "links": [ { "label": "Example", "url": "https://example.org/" } ] }
+    }
+  ],
+  "facts": {
+    "f1": { "claim_en": "c1", "quote_de": "Zitat eins", "source_url": "https://example.org/a", "source_title": "Source A", "checked": "2026-01-01" },
+    "f2": { "claim_en": "c2", "quote_de": "Zitat zwei", "source_url": "https://example.org/b", "source_title": "Source B", "checked": "2026-01-01" }
+  }
+}

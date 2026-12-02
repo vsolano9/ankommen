@@ -1,0 +1,89 @@
+{
+  "brand": "Ankommen arrival desk",
+  "networks": [
+    {
+      "name": "{{NETWORK}}",
+      "front_man": "{{FRONT}}",
+      "hocon": "./{{NETWORK}}.network.json",
+      "description": "Puts a newcomer's first steps in Germany in order with their deadlines, and asks each office's agent site what to bring, without sending personal details.",
+      "tags": [
+        "agentified-website",
+        "ankommen",
+        "germany",
+        "newcomers",
+        "coordinator"
+      ],
+      "sample_queries": [
+        "I'm a nurse from the Philippines. I move into my flat in Berlin on 1 February and start at the hospital on 15 February. What do I do first?",
+        "Soy estudiante de España y llego a Berlín el 1 de octubre. ¿Qué tengo que hacer y cuándo?",
+        "What documents do I bring to register my address, and do I need a bank account before my residence permit?",
+        "Write an email in German to my landlord asking for the Wohnungsgeberbestätigung.",
+        "Can you book my Bürgeramt appointment for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "{{ORIGIN_buergeramt}}",
+    "{{ORIGIN_krankenkasse}}",
+    "{{ORIGIN_bank}}",
+    "{{ORIGIN_auslaenderbehoerde}}"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls the Ankommen office sites in allowed_peers only after the visitor agrees on a card; this page stops any request that contains the visitor's private details."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "{{NETWORK}}",
+    "front_man": "{{FRONT}}",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#14532d"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "{{NETWORK}}",
+        "front_man": "{{FRONT}}",
+        "aliases": [
+          "{{NETWORK}}",
+          "{{FRONT}}"
+        ],
+        "url": "{{NETWORK}}"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_situation",
+      "set_situation",
+      "get_plan",
+      "mark_step_done",
+      "get_private_details"
+    ]
+  }
+}
