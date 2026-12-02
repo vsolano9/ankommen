@@ -1,7 +1,7 @@
 // Checks the published data and the built sites: every situation gets a cited answer,
 // every cited source was fetched (HTTP 200) during research, quotes are short, and every
 // site's network passes the agentify-website skill's build check.
-import { test } from "node:test";
+import { test, before } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { spawnSync } from "node:child_process";
@@ -16,6 +16,16 @@ const CONFIG = read("config/sites.json");
 const DESK = read("data/desk.json");
 const OFFICES = Object.fromEntries(readdirSync(join(ROOT, "data", "offices")).map((name) => [name.replace(".json", ""), read(`data/offices/${name}`)]));
 const SITUATIONS = GROUPS.flatMap((group) => ACTIVITIES.map((activity) => ({ group, activity })));
+// Build every site once before the tests that read dist/, so the suite never depends on
+// an earlier local build (CI starts from a clean checkout).
+before(() => {
+  const run = spawnSync(process.execPath, [join(ROOT, "scripts", "build.mjs"), "--target", "local"], { encoding: "utf8" });
+  if (run.status !== 0) {
+    throw new Error(`build failed:
+${run.stdout}${run.stderr}`);
+  }
+});
+
 const FETCHED = new Map(readFileSync(join(ROOT, "data", "research", "src-pages", "index.txt"), "utf8")
   .split("\n").filter(Boolean).map((line) => line.split("\t")).map(([file, status, url]) => [url, status]));
 
