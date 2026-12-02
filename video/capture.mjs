@@ -134,6 +134,7 @@ async function typeInChat(text, delay) {
 async function finishTurn(onCard) {
   await page.waitForSelector("[data-turn-active=\"true\"]", { timeout: 15000 }).catch(() => {});
   let seen = false;
+  let cardsShown = 0;
   const started = Date.now();
   while (Date.now() - started < 240000) {
     const card = page.locator(".ns-consent .ns-consent-actions button[data-d=\"allow\"]").first();
@@ -149,7 +150,8 @@ async function finishTurn(onCard) {
         return rect.top + window.scrollY - (window.innerHeight - rect.height) / 2;
       });
       await scrollToY(y, 700);
-      await page.waitForTimeout(2600);
+      // The first card stays longer: the narration is about approving it.
+      await page.waitForTimeout(cardsShown++ === 0 ? 3600 : 2600);
       await card.click();
       await page.waitForTimeout(1400);
       continue;
@@ -233,8 +235,9 @@ await page.waitForTimeout(2500);
 if (await page.locator(".ns-settings[open] > summary").count()) {
   await page.click(".ns-settings[open] > summary");
 }
-await scrollToY(await yFor(".builders", "top", 24), 1600);
+// Open the builders box first, so the page is tall enough to bring it to the top.
 await page.click(".builders summary");
+await scrollToY(await yFor(".builders", "top", 24), 1600);
 await page.waitForTimeout(3800);
 mark("office_end");
 await cast.send("Page.stopScreencast").catch(() => {});
