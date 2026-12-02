@@ -6,6 +6,8 @@ import { Plan } from "./shared/plan.js";
 import { PlanView } from "./desk-view.js";
 import { EgressGuard } from "./shared/egress-guard.js";
 import { GROUPS, ACTIVITIES } from "./shared/requirements.js";
+import { Calendar } from "./shared/calendar.js";
+import { OFFICE_PAGES } from "./data/links.js";
 
 /**
  * The browser storage key for the visitor's situation and done steps. Private details are
@@ -159,7 +161,45 @@ export class DeskPage {
     if (!plan.ok) {
       return plan;
     }
-    return { ...plan, steps: plan.steps.map((step) => ({ ...step, done: this.done.has(step.id) })) };
+    return {
+      ...plan,
+      steps: plan.steps.map((step) => ({
+        ...step,
+        done: this.done.has(step.id),
+        office_page: step.office && OFFICE_PAGES[step.office] ? OFFICE_PAGES[step.office].url : null,
+      })),
+    };
+  }
+
+  /**
+   * The plan's open deadlines as an iCalendar file.
+   *
+   * :return: The .ics text, or null when no open step has a date yet.
+   */
+  calendarFile() {
+    const plan = this.plan();
+    if (!plan.ok) {
+      return null;
+    }
+    const origin = typeof location === "undefined" ? "" : `${location.origin}/`;
+    return Calendar.ics(plan.steps, { now: new Date(), origin });
+  }
+
+  /**
+   * Forget everything this page knows about the visitor: situation, ticked steps, private
+   * details and the browser copy. The request log stays, as a record of this visit.
+   */
+  reset() {
+    this.situation = { group: "", activity: "", move_in: "", start: "", visa_expiry: "" };
+    this.privateDetails = { name: "", address: "" };
+    this.done = new Set();
+    try {
+      globalThis.localStorage?.removeItem(STORE_KEY);
+    } catch {
+      // Nothing stored.
+    }
+    this.render();
+    return { ok: true };
   }
 
   /**
@@ -191,6 +231,20 @@ export class DeskPage {
   logRequest(entry) {
     this.requests.push({ ...entry, at: new Date().toISOString() });
     PlanView.requests(this.requests);
+  }
+
+  /**
+   * Record how an allowed request ended: answered, failed or skipped.
+   *
+   * :param requestText: The request text the partner received.
+   * :param result: {outcome, detail} from CallOutcome.classify.
+   */
+  settleRequest(requestText, result) {
+    const entry = [...this.requests].reverse().find((item) => item.outcome === "allowed" && !item.result && item.request === requestText);
+    if (entry) {
+      entry.result = result;
+      PlanView.requests(this.requests);
+    }
   }
 
   /**
@@ -234,6 +288,13 @@ export class DeskPage {
       event.preventDefault();
       const text = String(new FormData(guardForm).get("request") || "");
       PlanView.guardResult(text ? this.checkRequest(text) : null);
+    });
+    document.querySelector("#reset")?.addEventListener("click", () => {
+      this.reset();
+      PlanView.formError("");
+    });
+    document.querySelector("#calendar")?.addEventListener("click", () => {
+      PlanView.download(this.calendarFile(), "ankommen-deadlines.ics");
     });
     this.restore();
     this.render();

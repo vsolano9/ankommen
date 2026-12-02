@@ -80,8 +80,10 @@ export class Requirements {
     const documents = step.documents.filter((doc) => Requirements.appliesTo(doc.who, who));
     const notes = (step.notes || []).filter((note) => Requirements.appliesTo(note.who, who));
     const deadline = (step.deadline_variants || []).find((variant) => Requirements.appliesTo(variant.who, who)) || step.deadline;
+    const glance = (step.glance || []).filter((item) => Requirements.appliesTo(item.who, who));
     const factIds = [
       deadline && deadline.fact,
+      ...glance.map((item) => item.fact),
       step.cost_fact,
       ...documents.map((doc) => doc.fact),
       ...notes.map((note) => note.fact),
@@ -94,6 +96,7 @@ export class Requirements {
       title_de: step.title_de,
       applies: true,
       summary: step.summary_en,
+      glance: glance.map((item) => ({ label: item.label, value: item.value_en })),
       deadline: deadline ? { text: deadline.text_en, basis: deadline.basis } : null,
       documents: documents.map((doc) => ({ en: doc.en, de: doc.de })),
       notes: notes.map((note) => note.en),

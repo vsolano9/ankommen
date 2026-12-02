@@ -14,6 +14,13 @@ const OUTCOME_TEXT = {
   blocked: "Blocked on this page",
 };
 
+const RESULT_TEXT = {
+  answered: "Answered",
+  failed: "No answer",
+  skipped: "Skipped",
+  declined: "Not sent",
+};
+
 /**
  * View helpers for the desk page.
  */
@@ -70,6 +77,7 @@ export class PlanView {
    * :param desk: The desk data, for its checked date.
    */
   static plan(plan, desk) {
+    PlanView.board(plan);
     const root = document.querySelector("#plan");
     if (!root) {
       return;
@@ -89,6 +97,63 @@ export class PlanView {
   }
 
   /**
+   * Show the visitor's first open steps on the hero's queue board, or the example order
+   * until there is a plan. The board is decoration (aria-hidden); the plan list is the
+   * accessible version.
+   *
+   * :param plan: Plan.build's result.
+   */
+  static board(plan) {
+    const rows = document.querySelector("#board-rows");
+    const label = document.querySelector("#board-label");
+    if (!rows || !label) {
+      return;
+    }
+    if (!PlanView.exampleRows) {
+      // Keep the page's example order, to show again when there is no plan.
+      PlanView.exampleRows = [...rows.children].map((row) => row.cloneNode(true));
+    }
+    if (!plan.ok) {
+      rows.replaceChildren(...PlanView.exampleRows.map((row) => row.cloneNode(true)));
+      label.textContent = "Example order";
+      return;
+    }
+    const open = plan.steps.map((step, index) => ({ step, number: `A${String(index + 1).padStart(2, "0")}` }))
+      .filter((entry) => !entry.step.done)
+      .slice(0, 4);
+    rows.replaceChildren();
+    open.forEach((entry, index) => {
+      const row = FactsView.el("li", index === 0 ? "called" : "");
+      const dest = FactsView.el("span", "dest", PlanView.shortName(entry.step));
+      dest.lang = "de";
+      row.append(FactsView.el("span", "num", entry.number), FactsView.el("span", "arrow", "→"), dest);
+      rows.append(row);
+    });
+    if (!open.length) {
+      rows.append(FactsView.el("li", "called", "Alles erledigt. All done."));
+    }
+    label.textContent = "Your queue";
+  }
+
+  /**
+   * A short German name for a step, for the queue board.
+   *
+   * :param step: A plan entry.
+   * :return: The name.
+   */
+  static shortName(step) {
+    return {
+      anmeldung: "Anmeldung",
+      steuer_id: "Steuer-ID",
+      rundfunkbeitrag: "Rundfunkbeitrag",
+      krankenversicherung: "Krankenkasse",
+      bankkonto: "Bankkonto",
+      aufenthaltstitel: "Aufenthaltstitel",
+      aufenthaltserlaubnis_schweiz: "Aufenthaltserl. Schweiz",
+    }[step.id] || step.title_de || step.title;
+  }
+
+  /**
    * Render one plan step.
    *
    * :param step: A plan entry.
@@ -99,7 +164,7 @@ export class PlanView {
     const item = FactsView.el("li", `plan-step status-${step.done ? "done" : step.status}`);
     const head = FactsView.el("div", "plan-head");
     const title = FactsView.el("h3", "", step.title);
-    title.append(" ", FactsView.el("span", "de", step.title_de));
+    title.append(" ", FactsView.de(step.title_de));
     const mark = FactsView.el("label", "done-mark");
     const box = FactsView.el("input");
     box.type = "checkbox";
@@ -157,14 +222,50 @@ export class PlanView {
     for (const entry of requests) {
       const item = FactsView.el("li", `request outcome-${entry.outcome}`);
       const head = FactsView.el("p", "request-head");
-      head.append(FactsView.el("strong", "", OUTCOME_TEXT[entry.outcome] || entry.outcome), ` · ${entry.label} (${entry.host})`);
+      head.append(FactsView.el("strong", "", OUTCOME_TEXT[entry.outcome] || entry.outcome));
+      if (entry.result) {
+        head.append(" ", FactsView.el("strong", `result result-${entry.result.outcome}`, RESULT_TEXT[entry.result.outcome] || entry.result.outcome));
+      } else if (entry.outcome === "allowed") {
+        head.append(" ", FactsView.el("span", "result-pending", "waiting for the office agent…"));
+      }
+      head.append(` · ${entry.label} (${entry.host})`);
       item.append(head, FactsView.el("blockquote", "", entry.request));
+      if (entry.result && entry.result.detail) {
+        item.append(FactsView.el("p", "why", entry.result.detail));
+      }
       if (entry.why) {
         item.append(FactsView.el("p", "why", entry.why));
       }
       list.append(item);
     }
     root.append(list);
+  }
+
+  /**
+   * Offer a text file for download, or say why there is none.
+   *
+   * :param text: The file contents, or null.
+   * :param name: The file name.
+   */
+  static download(text, name) {
+    const note = document.querySelector("#calendar-note");
+    if (!text) {
+      if (note) {
+        note.textContent = "Add your move-in date first: the calendar holds steps with a date.";
+      }
+      return;
+    }
+    const url = URL.createObjectURL(new Blob([text], { type: "text/calendar;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = name;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+    if (note) {
+      note.textContent = `Saved ${name}. Open it to add the dates, each with a reminder 3 days before.`;
+    }
   }
 
   /**

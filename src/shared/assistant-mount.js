@@ -74,6 +74,7 @@ export class AssistantMount {
       if (!needsKey) {
         AssistantMount.greet();
       }
+      AssistantMount.watchErrors();
       return booted.engine;
     } catch (error) {
       // The page must keep working without the assistant.
@@ -81,6 +82,45 @@ export class AssistantMount {
       console.error("Assistant startup failed", error);
       return null;
     }
+  }
+
+  /**
+   * Plain-language hints for the provider errors visitors meet most, added under the
+   * runtime's own error message. Free models are often busy (HTTP 429).
+   */
+  static ERROR_HINTS = [
+    { test: /HTTP 429|rate-limited|rate limit/i, hint: "This model is busy right now (too many requests). Wait a minute and send your message again, or choose another provider or model in ⚙ AI model settings." },
+    { test: /HTTP 40[13]|invalid api key|unauthori[sz]ed|forbidden/i, hint: "The AI provider did not accept the key. Check or replace it in ⚙ AI model settings." },
+    { test: /HTTP 402|insufficient|credit|quota/i, hint: "The AI provider says the account has no credit left for this model. Choose a free model or another provider in ⚙ AI model settings." },
+    { test: /Failed to fetch|NetworkError|Load failed/i, hint: "Your browser could not reach the AI provider. Check the connection, or choose another provider in ⚙ AI model settings." },
+  ];
+
+  /**
+   * Watch the chat for provider errors and add a hint under each one, once.
+   */
+  static watchErrors() {
+    const box = document.querySelector("#ns-msgs");
+    if (!box || typeof MutationObserver === "undefined") {
+      return;
+    }
+    const check = () => {
+      for (const message of box.querySelectorAll(".ns-msg.bot:not([data-hinted])")) {
+        const text = message.textContent || "";
+        if (!/LLM HTTP|Provider returned error|Error from LLM|⚠️/.test(text)) {
+          continue;
+        }
+        const match = AssistantMount.ERROR_HINTS.find((item) => item.test.test(text));
+        message.dataset.hinted = "1";
+        if (match) {
+          const hint = document.createElement("p");
+          hint.className = "assistant-hint";
+          hint.setAttribute("role", "note");
+          hint.textContent = match.hint;
+          message.after(hint);
+        }
+      }
+    };
+    new MutationObserver(check).observe(box, { childList: true, subtree: true, characterData: true });
   }
 
   /**

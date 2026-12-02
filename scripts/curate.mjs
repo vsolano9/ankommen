@@ -113,6 +113,9 @@ function officeStep(research, id, curation) {
   for (const id of curation.extra_facts || []) {
     cited.add(id);
   }
+  for (const item of curation.glance || []) {
+    cited.add(item.fact);
+  }
   const step = {
     id,
     title_en: source.title_en,
@@ -123,6 +126,7 @@ function officeStep(research, id, curation) {
     summary_en: curation.summary_en,
     deadline,
     deadline_variants: curation.deadline_variants || [],
+    glance: curation.glance || [],
     documents,
     notes,
     cost_en: stripRefs(source.cost_en, cited),

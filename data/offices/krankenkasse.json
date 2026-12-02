@@ -43,6 +43,61 @@
           "fact": "b3"
         }
       ],
+      "glance": [
+        {
+          "label": "Deadline",
+          "value_en": "2 weeks after starting work",
+          "who": {
+            "activities": [
+              "employee"
+            ]
+          },
+          "fact": "b9"
+        },
+        {
+          "label": "Deadline",
+          "value_en": "Before you enrol",
+          "who": {
+            "activities": [
+              "student"
+            ]
+          },
+          "fact": "b17"
+        },
+        {
+          "label": "Deadline",
+          "value_en": "Insured from the start; late cover costs a surcharge",
+          "who": {
+            "activities": [
+              "self_employed",
+              "other"
+            ]
+          },
+          "fact": "b3"
+        },
+        {
+          "label": "Choice",
+          "value_en": "You pick the Krankenkasse",
+          "who": {
+            "activities": [
+              "employee",
+              "student"
+            ]
+          },
+          "fact": "b7"
+        },
+        {
+          "label": "Card",
+          "value_en": "The Krankenkasse issues your eGK",
+          "who": {
+            "activities": [
+              "employee",
+              "student"
+            ]
+          },
+          "fact": "b20"
+        }
+      ],
       "documents": [
         {
           "en": "Confirmation of membership from the Krankenkasse; it also reports your membership to the employer electronically",

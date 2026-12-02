@@ -24,6 +24,11 @@ export const CURATION = {
       },
       steps: {
         anmeldung: {
+          glance: [
+            { label: "Deadline", value_en: "2 weeks after moving in", fact: "a1" },
+            { label: "Cost", value_en: "Free in Berlin", fact: "a19" },
+            { label: "Where", value_en: "A Bürgeramt, by appointment", fact: "a15" },
+          ],
           summary_en: "Everyone who moves into a home in Germany registers the address at the registration office (Bürgeramt in Berlin) and receives a free confirmation of registration (Meldebestätigung).",
           documents: [
             {},
@@ -48,6 +53,13 @@ export const CURATION = {
       },
       steps: {
         krankenversicherung: {
+          glance: [
+            { label: "Deadline", value_en: "2 weeks after starting work", who: { activities: ["employee"] }, fact: "b9" },
+            { label: "Deadline", value_en: "Before you enrol", who: { activities: ["student"] }, fact: "b17" },
+            { label: "Deadline", value_en: "Insured from the start; late cover costs a surcharge", who: { activities: ["self_employed", "other"] }, fact: "b3" },
+            { label: "Choice", value_en: "You pick the Krankenkasse", who: STATUTORY, fact: "b7" },
+            { label: "Card", value_en: "The Krankenkasse issues your eGK", who: STATUTORY, fact: "b20" },
+          ],
           summary_en: "Everyone who lives in Germany must have health insurance. Employees under the income limit are compulsorily insured in statutory insurance and choose a Krankenkasse; students usually are too. People whose main occupation is self-employment are not compulsorily insured there but must still have cover.",
           deadline_variants: [
             { who: { activities: ["student"] }, text_en: "Before you enrol: prove your insurance status to the university; your Krankenkasse reports it.", basis: "SGB V § 199a", fact: "b17" },
@@ -84,6 +96,11 @@ export const CURATION = {
       },
       steps: {
         bankkonto: {
+          glance: [
+            { label: "Right", value_en: "A basic account for anyone lawfully in the EU", fact: "b27" },
+            { label: "Speed", value_en: "Offer within 10 business days", fact: "b29" },
+            { label: "Bring", value_en: "Passport or ID, and your address", fact: "b38" },
+          ],
           summary_en: "Anyone lawfully resident in the EU has a right to a basic payment account (Basiskonto), including people without a fixed address, asylum seekers and people with a Duldung. A bank may refuse only on legal grounds, for example when you already have a usable account in Germany. A registration certificate is not legally required.",
           documents: [
             {},
@@ -112,6 +129,11 @@ export const CURATION = {
       },
       steps: {
         aufenthaltstitel: {
+          glance: [
+            { label: "Deadline", value_en: "Before your entry visa expires", fact: "b58" },
+            { label: "Cost", value_en: "EUR 100 for a first card", fact: "b68" },
+            { label: "Where", value_en: "Online, Landesamt für Einwanderung", fact: "b60" },
+          ],
           applies: NON_EU,
           not_applies_en: "EU and EEA citizens with freedom of movement, as workers or as non-workers with enough means to live on, need no residence permit; they register their address. Swiss citizens staying longer than three months receive an Aufenthaltserlaubnis-Schweiz from the immigration office instead.",
           not_applies_fact: "b75",

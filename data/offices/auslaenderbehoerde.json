@@ -27,6 +27,23 @@
         "fact": "b58"
       },
       "deadline_variants": [],
+      "glance": [
+        {
+          "label": "Deadline",
+          "value_en": "Before your entry visa expires",
+          "fact": "b58"
+        },
+        {
+          "label": "Cost",
+          "value_en": "EUR 100 for a first card",
+          "fact": "b68"
+        },
+        {
+          "label": "Where",
+          "value_en": "Online, Landesamt für Einwanderung",
+          "fact": "b60"
+        }
+      ],
       "documents": [
         {
           "en": "Online application (the form generates a PDF confirmation; save and print it)",

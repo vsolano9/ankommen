@@ -21,6 +21,23 @@
         "fact": "b29"
       },
       "deadline_variants": [],
+      "glance": [
+        {
+          "label": "Right",
+          "value_en": "A basic account for anyone lawfully in the EU",
+          "fact": "b27"
+        },
+        {
+          "label": "Speed",
+          "value_en": "Offer within 10 business days",
+          "fact": "b29"
+        },
+        {
+          "label": "Bring",
+          "value_en": "Passport or ID, and your address",
+          "fact": "b38"
+        }
+      ],
       "documents": [
         {
           "en": "Valid passport or national ID card (official photo ID that fulfils the German passport/ID duty)",
@@ -103,6 +120,7 @@
         "b45",
         "b29",
         "b33",
+        "b27",
         "b43",
         "b44",
         "b48",
@@ -112,6 +130,14 @@
     }
   ],
   "facts": {
+    "b27": {
+      "id": "b27",
+      "claim_en": "Every consumer lawfully resident in the EU is entitled to a Basiskonto. This includes people without a fixed address, asylum seekers, and people without a residence title who cannot be deported for legal or factual reasons.",
+      "quote_de": "Berechtigter ist jeder Verbraucher mit rechtmäßigem Aufenthalt in der Europäischen Union einschließlich Personen ohne festen Wohnsitz und Asylsuchende",
+      "source_url": "https://www.gesetze-im-internet.de/zkg/__31.html",
+      "source_title": "§ 31 ZKG - Einzelnorm",
+      "checked": "2026-12-02"
+    },
     "b29": {
       "id": "b29",
       "claim_en": "The bank must offer the Basiskonto without delay, and no later than ten business days after receiving the application. It must confirm receipt and enclose a copy of the application.",

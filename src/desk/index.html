@@ -13,11 +13,23 @@
     <script type="module" src="site.js"></script>
   </head>
   <body class="desk">
-    <header class="site-header">
+    <header class="site-header hero">
+      <div class="hero-text">
       <span class="family">Ankommen</span>
       <h1>Your first weeks in Germany, in the right order</h1>
       <p class="lede">Registering your address unlocks your tax ID, which your employer needs; a residence permit needs registration and health insurance first. Each office explains only its own step. This desk puts them in order, counts your deadlines, and asks each office's agent site what you need to bring.</p>
       <p class="unofficial">Unofficial guide for Berlin and federal rules. Every fact quotes an official source, checked {{CHECKED}}. Each office has the final word. Not legal advice.</p>
+      </div>
+      <div class="queue-board" aria-hidden="true">
+        <p class="board-head"><span class="board-dot"></span><span id="board-label">Example order</span></p>
+        <ol id="board-rows">
+          <li class="called"><span class="num">A01</span><span class="arrow">→</span><span class="dest" lang="de">Anmeldung</span></li>
+          <li><span class="num">A02</span><span class="arrow">→</span><span class="dest" lang="de">Krankenkasse</span></li>
+          <li><span class="num">A03</span><span class="arrow">→</span><span class="dest" lang="de">Steuer-ID</span></li>
+          <li><span class="num">A04</span><span class="arrow">→</span><span class="dest" lang="de">Aufenthaltstitel</span></li>
+        </ol>
+        <p class="board-foot">Bitte warten Sie, bis Ihre Nummer aufgerufen wird.</p>
+      </div>
     </header>
     <main class="desk-grid">
       <section class="panel" aria-labelledby="situation-heading">
@@ -42,6 +54,7 @@
             <label id="visa-field" hidden>Visa ends <span class="hint">(visa-free entry: entry date + 90 days)</span> <input type="date" name="visa_expiry"></label>
           </div>
           <p id="situation-error" class="form-error" role="alert"></p>
+          <button type="button" id="reset" class="quiet-button">Clear my details</button>
         </form>
         <details class="private-box">
           <summary>Private details for letters (optional)</summary>
@@ -67,7 +80,13 @@
         </div>
       </section>
       <section class="panel plan-panel" aria-labelledby="plan-heading">
-        <h2 id="plan-heading">3. Your steps</h2>
+        <div class="plan-top">
+          <h2 id="plan-heading">3. Your steps</h2>
+          <div class="plan-tools">
+            <button type="button" id="calendar" class="quiet-button">Add deadlines to my calendar (.ics)</button>
+            <p id="calendar-note" class="tool-note" role="status"></p>
+          </div>
+        </div>
         <div id="plan" aria-live="polite"></div>
       </section>
       <section class="panel" aria-labelledby="requests-heading">
@@ -85,7 +104,7 @@
       </section>
     </main>
     <footer class="site-footer">
-      <p>Office sites: <a href="{{ORIGIN_buergeramt}}/">registration</a> · <a href="{{ORIGIN_krankenkasse}}/">health insurance</a> · <a href="{{ORIGIN_bank}}/">bank account</a> · <a href="{{ORIGIN_auslaenderbehoerde}}/">residence permit</a>. Any agent site can call them. Agent network: <code>{{NETWORK_URL}}</code>. Not affiliated with any German authority, insurer or bank.</p>
+      <p>Office sites: <a href="{{ORIGIN_buergeramt}}/">registration</a> · <a href="{{ORIGIN_krankenkasse}}/">health insurance</a> · <a href="{{ORIGIN_bank}}/">bank account</a> · <a href="{{ORIGIN_auslaenderbehoerde}}/">residence permit</a>. Any agent site can call them; each office page shows how. Source: <a href="https://github.com/vsolano9/ankommen">github.com/vsolano9/ankommen</a>. Agent network: <code>{{NETWORK_URL}}</code>. Not affiliated with any German authority, insurer or bank.</p>
     </footer>
   </body>
 </html>

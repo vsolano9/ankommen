@@ -44,6 +44,13 @@ assert.match(firstStep, /1 October 2027/);
 const registration = await page.locator(".plan-step h3", { hasText: "Register your address" }).locator("xpath=ancestor::li[1]").innerText();
 assert.match(registration, /9 October 2027/);
 
+const [download] = await Promise.all([page.waitForEvent("download"), page.click("#calendar")]);
+const ics = readFileSync(await download.path(), "utf8");
+assert.equal(download.suggestedFilename(), "ankommen-deadlines.ics");
+assert.match(ics, /BEGIN:VCALENDAR/);
+assert.match(ics, /DTSTART;VALUE=DATE:20271009/, "registration deadline in the calendar");
+assert.match(await page.locator("#calendar-note").innerText(), /Saved ankommen-deadlines\.ics/);
+
 await page.locator(".plan-step").first().locator("input[data-done]").check();
 assert.equal(await page.locator(".plan-step.status-done").count(), 1);
 
@@ -67,6 +74,12 @@ await page.reload();
 assert.equal(await page.locator(".plan-step").count(), 6, "situation restored after reload");
 assert.equal(await page.locator(".plan-step.status-done").count(), 1, "done mark restored after reload");
 assert.equal(await page.inputValue("#private input[name=name]"), "", "private details are gone after reload");
+
+await page.click("#reset");
+assert.equal(await page.locator(".plan-step").count(), 0, "Clear my details empties the plan");
+assert.equal(await page.evaluate(() => localStorage.getItem("ankommen-desk-v1")), null, "and forgets the browser copy");
+assert.match(await page.locator("#board-rows").innerText(), /A01/, "the board shows the example order again");
+assert.match(await page.locator("#board-label").innerText(), /Example order/);
 
 await context.unrouteAll({ behavior: "ignoreErrors" });
 await browser.close();

@@ -4,7 +4,6 @@
 import { App } from "./desk-page.js";
 import { DESK } from "./data/desk.js";
 import { GROUPS, ACTIVITIES } from "./shared/requirements.js";
-import { OFFICE_PAGES } from "./data/links.js";
 
 const DATE = { type: "string", maxLength: 10 };
 
@@ -47,7 +46,7 @@ class SiteActions {
       description: "Read the visitor's ordered steps with due dates worked out from their dates, what each step is, which office site has the details and its page link (office_page), sources, and done true for steps the visitor finished. Changes nothing. Call it after get_situation, before you give steps or dates. Never work out a date yourself.",
       effect: "read",
       inputSchema: { type: "object", properties: {}, additionalProperties: false },
-      execute: SiteActions.planWithLinks,
+      execute: () => App.page.plan(),
     });
     actions.register({
       name: "mark_step_done",
@@ -71,22 +70,6 @@ class SiteActions {
       inputSchema: { type: "object", properties: {}, additionalProperties: false },
       execute: () => App.page.getPrivateDetails(),
     });
-  }
-
-  /**
-   * Read the plan and add each office's page link, so the agent can send the visitor there.
-   *
-   * :return: The plan, or {ok: false, reason, field}.
-   */
-  static planWithLinks() {
-    const plan = App.page.plan();
-    if (!plan.ok) {
-      return plan;
-    }
-    return {
-      ...plan,
-      steps: plan.steps.map((step) => ({ ...step, office_page: step.office && OFFICE_PAGES[step.office] ? OFFICE_PAGES[step.office].url : null })),
-    };
   }
 }
 

@@ -25,6 +25,18 @@ export class FactsView {
   }
 
   /**
+   * A German term, marked as German so screen readers pronounce it right.
+   *
+   * :param text: The German text.
+   * :return: A span element.
+   */
+  static de(text) {
+    const span = FactsView.el("span", "de", text);
+    span.lang = "de";
+    return span;
+  }
+
+  /**
    * Create a link that opens an official source in a new tab.
    *
    * :param url: The address (https only; anything else renders as text).
@@ -56,13 +68,22 @@ export class FactsView {
     }
     const heading = FactsView.el("h3", "", result.title);
     if (result.title_de) {
-      heading.append(" ", FactsView.el("span", "de", result.title_de));
+      heading.append(" ", FactsView.de(result.title_de));
     }
     card.append(heading);
     if (!result.applies) {
       card.append(FactsView.el("p", "not-applies", result.why_not));
       card.append(FactsView.sources(result.sources));
       return card;
+    }
+    if (result.glance && result.glance.length) {
+      const strip = FactsView.el("dl", "glance");
+      for (const item of result.glance) {
+        const cell = FactsView.el("div", "glance-item");
+        cell.append(FactsView.el("dt", "", item.label), FactsView.el("dd", "", item.value));
+        strip.append(cell);
+      }
+      card.append(strip);
     }
     card.append(FactsView.el("p", "summary", result.summary));
     if (result.deadline) {
@@ -76,7 +97,7 @@ export class FactsView {
       for (const doc of result.documents) {
         const item = FactsView.el("li", "", doc.en);
         if (doc.de) {
-          item.append(" ", FactsView.el("span", "de", doc.de));
+          item.append(" ", FactsView.de(doc.de));
         }
         list.append(item);
       }
@@ -133,7 +154,9 @@ export class FactsView {
       const item = FactsView.el("li");
       item.append(FactsView.link(source.url, source.title));
       if (source.quote_de) {
-        item.append(FactsView.el("blockquote", "", source.quote_de));
+        const quote = FactsView.el("blockquote", "", source.quote_de);
+        quote.lang = "de";
+        item.append(quote);
       }
       list.append(item);
     }

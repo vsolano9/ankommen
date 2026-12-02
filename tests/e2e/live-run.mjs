@@ -133,6 +133,7 @@ for (const message of [opts.message, ...opts.followups]) {
 }
 const transcript = await page.locator("#ns-msgs .ns-msg").allInnerTexts();
 const outbox = await page.locator("#requests").innerText();
+const hints = await page.locator(".assistant-hint").allInnerTexts();
 const plan = await page.locator("#plan").innerText();
 const shot = join(opts.out, `run-${Date.now()}.png`);
 await page.screenshot({ path: shot, fullPage: true });
@@ -156,7 +157,7 @@ for (const request of officeRequests) {
   if (request.authorization) failures.push(`Authorization header sent to ${request.url}`);
   if (request.cookie) failures.push(`Cookie sent to ${request.url}`);
 }
-const report = { desk: DESK, officeRequests: officeRequests.length, message: opts.message, followups: opts.followups, cards, transcript, outbox, plan, partnerHits, consoleErrors, screenshot: shot, failures };
+const report = { desk: DESK, officeRequests: officeRequests.length, hints, message: opts.message, followups: opts.followups, cards, transcript, outbox, plan, partnerHits, consoleErrors, screenshot: shot, failures };
 writeFileSync(join(opts.out, `run-${Date.now()}.json`), JSON.stringify(report, null, 2));
 console.log(JSON.stringify(report, null, 2));
 process.exit(failures.length ? 1 : 0);

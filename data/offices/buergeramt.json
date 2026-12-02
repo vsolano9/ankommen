@@ -21,6 +21,23 @@
         "fact": "a1"
       },
       "deadline_variants": [],
+      "glance": [
+        {
+          "label": "Deadline",
+          "value_en": "2 weeks after moving in",
+          "fact": "a1"
+        },
+        {
+          "label": "Cost",
+          "value_en": "Free in Berlin",
+          "fact": "a19"
+        },
+        {
+          "label": "Where",
+          "value_en": "A Bürgeramt, by appointment",
+          "fact": "a15"
+        }
+      ],
       "documents": [
         {
           "en": "Completed and signed registration form (Meldeschein / Anmeldeformular)",
@@ -106,6 +123,7 @@
         "a9",
         "a1",
         "a19",
+        "a15",
         "a7",
         "a3",
         "a4",
@@ -113,7 +131,6 @@
         "a13",
         "a14",
         "a22",
-        "a15",
         "a20",
         "a23"
       ]

@@ -13,11 +13,18 @@
     <script type="module" src="site.js"></script>
   </head>
   <body>
-    <header class="site-header">
-      <a class="family" href="{{DESK_URL}}">Ankommen</a>
-      <h1>{{SITE_NAME}}</h1>
-      <p class="lede">{{LEDE_EN}}</p>
-      <p class="unofficial">Unofficial guide. Every fact quotes an official source, linked below, checked {{CHECKED}}. The office has the final word.</p>
+    <header class="site-header hero">
+      <div class="hero-text">
+        <a class="family" href="{{DESK_URL}}">Ankommen</a>
+        <h1>{{SITE_NAME}}</h1>
+        <p class="lede">{{LEDE_EN}}</p>
+        <p class="unofficial">Unofficial guide. Every fact quotes an official source, linked below, checked {{CHECKED}}. The office has the final word.</p>
+      </div>
+      <aside class="desk-card" aria-label="Your whole order">
+        <p class="desk-card-title">Just arrived in Germany?</p>
+        <p>This is one step. The arrival desk puts all your first steps in order, with your deadlines, and asks this guide for you.</p>
+        <p><a href="{{DESK_URL}}">Open the arrival desk</a></p>
+      </aside>
     </header>
     <main>
       <section aria-labelledby="situation-heading" class="panel">
@@ -53,6 +60,20 @@
           <div data-ns-slot="settings"></div>
         </div>
       </section>
+      <details class="panel builders">
+        <summary>For agent builders: call this guide from your own site</summary>
+        <p>Any open agentic website can run this guide's agent network in its visitor's browser, after the visitor agrees on a consent card. Its action bridge shares one read with every site: <code>get_requirements(step, group, activity)</code>, which returns the public, cited facts for a situation category and nothing about any person.</p>
+        <dl class="builder-facts">
+          <dt>Network</dt><dd><code>{{NETWORK_URL}}</code></dd>
+          <dt>Manifest</dt><dd><code>{{ORIGIN}}/agent-manifest.json</code></dd>
+          <dt>Step id</dt><dd><code>{{FIRST_STEP}}</code>; groups <code>eu</code>, <code>ch</code>, <code>non_eu</code>; activities <code>employee</code>, <code>student</code>, <code>self_employed</code>, <code>other</code></dd>
+        </dl>
+        <p>In your network's calling agent and manifest (Neuro SAN HOCON and <code>agent-manifest.json</code>, as in the agentic-web repository's agentify-website skill):</p>
+        <pre><code>"tools": ["{{NETWORK_URL}}"]
+"link_labels": { "{{NETWORK_URL}}": "{{SITE_NAME}}" }
+"allowed_peers": ["{{ORIGIN}}"]</code></pre>
+        <p>Check the connection with the skill's <code>check_partner.mjs {{NETWORK_URL}} --origin &lt;your origin&gt;</code>. Source and data: <a href="https://github.com/vsolano9/ankommen">github.com/vsolano9/ankommen</a>.</p>
+      </details>
     </main>
     <footer class="site-footer">
       <p>Part of <a href="{{DESK_URL}}">Ankommen</a>, an open agentic web project. Agent network: <code>{{NETWORK_URL}}</code>. Not affiliated with any German authority, insurer or bank. Not legal advice.</p>
