@@ -130,17 +130,18 @@ async function typeInChat(text, delay) {
  * of the view, left on screen, then allowed, so the approval is visible.
  *
  * :param onCard: Called once when the first card appears.
+ * :param onAllowed: Called once after the first card's approval has been on screen.
  */
-async function finishTurn(onCard) {
+async function finishTurn(onCard, onAllowed) {
   await page.waitForSelector("[data-turn-active=\"true\"]", { timeout: 15000 }).catch(() => {});
-  let seen = false;
   let cardsShown = 0;
   const started = Date.now();
   while (Date.now() - started < 240000) {
+    // The form fills before any card: mark it first, so the marks stay in order.
+    if (!marks.form_filled && await page.locator("#situation input[name=group]:checked").count()) mark("form_filled");
     const card = page.locator(".ns-consent .ns-consent-actions button[data-d=\"allow\"]").first();
     if (await card.count()) {
-      if (!seen && onCard) onCard();
-      seen = true;
+      if (cardsShown === 0 && onCard) onCard();
       const y = await page.evaluate(() => {
         const cards = document.querySelectorAll("#ns-msgs .ns-consent");
         const last = cards[cards.length - 1];
@@ -151,27 +152,50 @@ async function finishTurn(onCard) {
       });
       await scrollToY(y, 700);
       // The first card stays longer: the narration is about approving it.
-      await page.waitForTimeout(cardsShown++ === 0 ? 3600 : 2600);
+      await page.waitForTimeout(cardsShown === 0 ? 3600 : 2600);
       await card.click();
       await page.waitForTimeout(1400);
+      if (cardsShown === 0 && onAllowed) onAllowed();
+      cardsShown += 1;
       continue;
     }
-    if (!marks.form_filled && await page.locator("#situation input[name=group]:checked").count()) mark("form_filled");
     if (!(await page.locator("[data-turn-active=\"true\"]").count())) return;
     await page.waitForTimeout(250);
   }
   throw new Error("turn did not finish");
 }
 
+/**
+ * Bring the chat box to the middle of the view and scroll the last answer to the part
+ * that says what to bring (or to the answer's start), so it can be read.
+ */
+async function showAnswer() {
+  await scrollToY(await yFor("#ns-msgs", "center"), 900);
+  await page.evaluate(() => {
+    const box = document.querySelector("#ns-msgs");
+    const answers = box.querySelectorAll(".ns-msg.bot");
+    const answer = answers[answers.length - 1];
+    if (!answer) return;
+    const parts = [...answer.querySelectorAll("h1, h2, h3, h4, p, strong, li")];
+    const target = parts.find((el) => /bring|documents|mitbringen/i.test(el.textContent || "")) || answer;
+    const top = target.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - 12;
+    box.scrollTo({ top, behavior: "smooth" });
+  });
+  await page.waitForTimeout(700);
+}
+
 await page.goto(`${DESK}/`);
 await waitUntil(page, () => /connected/i.test(document.querySelector("#assistant-status")?.textContent || ""), { timeout: 30000, message: "assistant did not connect" });
+// No red spellcheck lines under English text in a German-locale browser.
+await page.evaluate(() => document.querySelectorAll("textarea, input").forEach((el) => { el.spellcheck = false; }));
 await page.waitForTimeout(800);
 let cast = await startScreencast();
 await page.waitForTimeout(600);
 mark("hero");
-await page.waitForTimeout(2500);
-// A slow move from the hero and its queue board down to the desk.
-await scrollToY(await yFor("#ns-input", "bottom", 28), 7000);
+await page.waitForTimeout(1500);
+// A slow move from the hero and its queue board down to the desk. The chat box ends well
+// above the bottom edge, where the captions sit.
+await scrollToY(await yFor("#ns-input", "bottom", 200), 8000);
 await page.waitForTimeout(600);
 mark("app");
 
@@ -180,11 +204,13 @@ await typeInChat("I'm a nurse from the Philippines. I move into my flat in Berli
 await page.waitForTimeout(500);
 mark("sent");
 await page.click("#ns-send");
-await finishTurn(() => mark("card"));
+await finishTurn(() => mark("card"), () => mark("card_allowed"));
+await showAnswer();
+mark("answer_shown");
+await page.waitForTimeout(4200);
 mark("answered");
-await page.waitForTimeout(2500);
-await scrollTo("#plan-heading", 12, 1600);
-await page.waitForTimeout(2200);
+await scrollTo("#plan-heading", 12, 1400);
+await page.waitForTimeout(2400);
 await page.click("#calendar");
 await page.waitForTimeout(2200);
 await scrollTo("#requests-heading", 12, 1400);
@@ -195,9 +221,11 @@ mark("private");
 await scrollToY(await yFor(".private-box", "center"), 1200);
 await page.click(".private-box summary");
 await page.waitForTimeout(300);
+await page.evaluate(() => document.querySelectorAll("textarea, input").forEach((el) => { el.spellcheck = false; }));
 await scrollToY(await yFor(".private-box", "center"), 500);
+// A placeholder street (Musterstraße is German for "Example Street"), not a real address.
 await page.type("#private input[name=name]", "Maria Santos", { delay: 45 });
-await page.type("#private input[name=address]", "Kastanienallee 12, 10435 Berlin", { delay: 30 });
+await page.type("#private input[name=address]", "Musterstraße 1, 10115 Berlin", { delay: 30 });
 await page.waitForTimeout(500);
 await scrollToY(await yFor("#guard-check", "center"), 1400);
 await page.type("#guard-request", "Can Maria Santos register her flat?", { delay: 35 });
@@ -206,19 +234,21 @@ await page.waitForTimeout(3000);
 mark("guard_end");
 
 mark("letter");
-await scrollToY(await yFor("#ns-input", "bottom", 28), 1400);
+await scrollToY(await yFor("#ns-input", "bottom", 200), 1400);
 await typeInChat("Write a short email in German to my landlord asking for the Wohnungsgeberbestätigung.", 26);
 await page.click("#ns-send");
 await finishTurn();
 // The turn can report done a moment before the letter renders: wait for the letter itself.
 await waitUntil(page, () => /Sehr geehrte|Betreff/.test(document.querySelector("#ns-msgs")?.innerText || ""), { timeout: 90000, message: "the letter never appeared" });
+await page.waitForTimeout(800);
 await page.evaluate(() => {
   const box = document.querySelector("#ns-msgs");
-  const hit = [...box.querySelectorAll("*")].reverse().find((el) => /^(Betreff|Sehr geehrte)/.test((el.innerText || "").trim()) && el.children.length < 4);
+  const hit = [...box.querySelectorAll("*")].reverse().find((el) => /^(Berlin,|Betreff|Sehr geehrte)/.test((el.innerText || "").trim()) && el.children.length < 4);
   if (hit) box.scrollTop = hit.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - 12;
 });
 await scrollToY(await yFor("#ns-msgs", "center"), 600);
-await page.waitForTimeout(4500);
+// Longer than the letter line, so its footage (the tail of this beat) is all settled letter.
+await page.waitForTimeout(6500);
 mark("letter_end");
 
 await cast.send("Page.stopScreencast").catch(() => {});
@@ -227,9 +257,9 @@ await page.waitForTimeout(1200);
 cast = await startScreencast();
 await page.waitForTimeout(400);
 mark("office");
-await page.waitForTimeout(2000);
-await scrollTo("#requirements", 12, 1800);
-await page.waitForTimeout(2500);
+await page.waitForTimeout(1500);
+await scrollTo("#requirements", 12, 1200);
+await page.waitForTimeout(1500);
 // The office page has no key, so the runtime opens its setup panel; close it as a visitor
 // would, so the builders box is not pushed to the bottom edge.
 if (await page.locator(".ns-settings[open] > summary").count()) {
@@ -237,8 +267,8 @@ if (await page.locator(".ns-settings[open] > summary").count()) {
 }
 // Open the builders box first, so the page is tall enough to bring it to the top.
 await page.click(".builders summary");
-await scrollToY(await yFor(".builders", "top", 24), 1600);
-await page.waitForTimeout(3800);
+await scrollToY(await yFor(".builders", "top", 24), 1400);
+await page.waitForTimeout(4500);
 mark("office_end");
 await cast.send("Page.stopScreencast").catch(() => {});
 await page.waitForTimeout(300);

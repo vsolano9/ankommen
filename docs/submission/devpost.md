@@ -5,7 +5,7 @@ Status: ready for Victor to paste into the Devpost form. All links are live.
 - **Project name:** Ankommen
 - **Tagline:** Your first weeks in Germany, in the right order. An arrival desk that asks each office's agent site what you need, designed to keep your personal details on the page.
 - **Site URL:** https://ankommen-desk.pages.dev/
-- **Video (YouTube, under 2 minutes):** VIDEO_LINK
+- **Video (YouTube, 1:29):** https://youtu.be/KJMnNqEnoFU
   - A real session on the live site with a real model.
   - The narration is an AI voice clone of Victor's own voice (ElevenLabs), disclosed on the title card, the end card and in the description. The organisers' Q&A says a voiceover tool is fine.
 - **Repository:** https://github.com/vsolano9/ankommen (Apache-2.0)
@@ -61,7 +61,7 @@ Ankommen is five open agentic websites, each on its own origin.
   - self-hosted fonts and no third-party requests besides the visitor's own AI provider
 - **A two-agent desk network:** the front agent plus a `letter_writer` specialist.
 - **Tests:**
-  - 35 unit and site tests (CI on GitHub). They check that every situation gets a cited answer, that every cited source was fetched with HTTP 200, and that every network passes the skill's build check.
+  - 41 unit and site tests (CI on GitHub). They check that every situation gets a cited answer, that every cited source was fetched with HTTP 200, that every page script parses, and that every network passes the skill's build check.
   - Browser checks run under the production policy: plan, calendar export, privacy check, reset, and all five pages at desktop and phone width.
   - Live runs with real models covered multi-office plans, a declined card, a privacy refusal, a Spanish conversation over two messages, a German letter, a Swiss self-employed case, and provider errors.
   - Models used: DeepSeek, plus free OpenRouter models.
@@ -81,6 +81,7 @@ I built Ankommen with AI coding agents (Claude Code) under my direction. They wr
 
 - **What not to give the model.** Early versions let the model work out dates. Now it never does, and the plan states where each date comes from. Small models also added tips of their own, so the desk now asks the office for documents instead of listing them.
 - **Disagreeing sources.** The Berlin immigration office's pages give 6 weeks, 8 weeks and 4 months as the earliest time to apply. We quote the safe common reading and link all of them.
+- **Advice is not a rule.** The immigration office asks you to register your address first "if possible" and accepts a tenancy agreement with the landlord's confirmation instead. The plan keeps registration first only as a preference and never moves a deadline for it.
 - **The consent bypass.** The runtime's "Always allow" bypassed our first privacy check, which led to ConsentGuard.
 - **Busy free models.** Free models are often rate-limited. The chat now explains what to do when a provider says it is busy or rejects a key.
 

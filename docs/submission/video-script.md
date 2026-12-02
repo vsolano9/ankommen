@@ -1,22 +1,28 @@
-> **Produced 2026-12-02:** `video/capture.mjs` + `video/narration.json` + `video/cards.mjs` + `video/assemble.py` made the 1:28 master (https://youtu.be/OW_P0O28wxM), with narration in Victor's ElevenLabs voice clone, disclosed. The table below is the original plan for a self-recorded take.
+# Demo video: Ankommen (1:29)
 
-# Video script: Ankommen (target 1:45, hard limit under 2:00)
+Published 2 December 2026: https://youtu.be/KJMnNqEnoFU (public on @TheChosenVictor, AI-altered content label: Yes).
 
-The challenge requires the entrant explaining the project and footage of it running in a browser. **Victor records the narration in his own voice** (no synthetic or cloned voice). Screen recording of https://ankommen-desk.pages.dev/ in Chrome, 1920x1080, with a low-limit key in AI model settings set up before recording. About 300 spoken words at a calm pace.
+It is one real session on the live sites with a real model (DeepSeek, on Victor's own key), sped up where the model was working. The narration is an AI clone of Victor Solano's own voice (ElevenLabs, made from his recordings), disclosed on the title card, the end card and in the YouTube description.
 
-Before recording: clear site data for the desk (so the form is empty), open the desk, and have the settings saved. Hide bookmarks. Use a key with a spending limit.
+## How it is made
+
+- `video/capture.mjs` records the production desk and one office site in headless Chrome (CDP screencast, 1920x1080) and marks each story beat.
+- `video/narration.json` holds the eight lines; each plays over the footage between two marks.
+- `video/cards.mjs` renders the title and end cards.
+- `video/assemble.py` cuts the beats, speeds up long waits, holds a frame when footage is short, and burns in captions timed from faster-whisper word timestamps of the exact takes.
+- To use Victor's own recorded voice instead, put WAV takes at `<work>/vo/<id>.wav` and run `assemble.py` again.
+
+## Shot list
 
 | Time | Screen | Narration |
 | --- | --- | --- |
-| 0:00–0:12 | Desk hero, slow scroll to the empty form | "I live in Germany. Everyone who moves here learns that registering your address unlocks your tax ID, and your residence permit needs registration and health insurance first. Each office explains only its own step. Ankommen is the desk in between." |
-| 0:12–0:30 | Type in chat: *"I'm a nurse from the Philippines. I move into my flat in Berlin on 1 February 2027 and start at the hospital on 15 February. My visa ends 30 April. What do I do first?"*, then Send | "I describe my move in my own words. The desk fills in the form for me. The model never computes a date: the order and the deadlines come from code and cited law, so even a small model gets them right." |
-| 0:30–0:45 | Form fills; tickets A01–A06 appear with dates; point at A01 "By 15 February" | "Here's my plan: numbered tickets, like the Bürgeramt's waiting system, each with its deadline counted from my dates, and a source for every rule." |
-| 0:45–1:05 | Consent card appears: "Contact Ankommen registration guide?" with the request text; click Allow | "For what to bring, the desk asks the registration office's own agent site, on another origin. I approve it first. The office's agent runs in my browser on my key; the office never sees the key." |
-| 1:05–1:20 | Answer with document list and sources; scroll to "What left this page" | "And this panel shows, word for word, every request the desk handed to an office agent: the step, my situation category and the city. Nothing personal." |
-| 1:20–1:35 | Open "Private details", type a name; in the privacy check type a request with that name, click Check: red "stopped" line | "The page enforces that, not the model. If a request contains the name or address from my private box, an email or an IBAN, the page stops it before any card appears." |
-| 1:35–1:45 | Ask: *"Write my landlord an email asking for the Wohnungsgeberbestätigung"*; the German letter appears | "It also drafts the German letters I need, from details the page never hands to an office site." |
-| 1:45–1:55 | Office site page, then back to the desk | "Every office site can be called by any agentic site: an employer, a university, a relocation service. Built with AI coding agents under my direction. Ankommen." |
-
-Cut list if long: drop the 1:45 office-site shot first, then shorten the plan explanation.
-
-Upload to YouTube as public, with the title "Ankommen: an open agentic arrival desk for Germany" and the description from `devpost.md`'s tagline plus the site URL. Mark the AI-use disclosure per YouTube's settings (the product uses AI; the narration is real). Then paste the link into the Devpost form.
+| 0:00 | Title card: what Ankommen is, and the disclosure of the AI voice clone | — |
+| 0:04 | Desk hero with the queue board, then a slow scroll down to the desk | “Everyone who moves to Germany learns this the hard way. Registering your address unlocks your tax ID, and a residence permit needs health insurance and proof of your address. Each office explains only its own step. Ankommen is the desk in between.” |
+| 0:18 | Typing the move into the chat in plain words | “I describe my move in my own words: a nurse from the Philippines, moving to Berlin on the first of February.” |
+| 0:24 | The form fills itself (situation, dates); the desk reads the plan | “The desk fills in the form for me. The model never computes a deadline. The order and the deadlines come from code and cited law, so even a small model gets them right.” |
+| 0:34 | Consent card for the registration guide, on another origin; Allow | “For what to bring, the desk asks the registration office's own agent site, on another origin. I approve it first. Its agent runs in my browser, on my key. The office never sees the key.” |
+| 0:45 | The plan as numbered tickets with dates and sources; the calendar file; the “What left this page” panel | “Here is my plan: numbered tickets, with deadlines counted from my dates and a source for every rule, ready for my calendar. And this panel shows, word for word, what the desk handed to each office, and whether it answered: only the step, my situation and the city.” |
+| 1:00 | Private box filled in; the privacy check stops a request with the name | “And the page itself, not the model, stops any request that contains the name or address from my private box, an email or an IBAN, before any card appears.” |
+| 1:09 | The German letter to the landlord, dated and signed from the private box | “It also drafts the German letters I need, like asking my landlord for the move-in confirmation.” |
+| 1:14 | The registration guide's own page, then its “For agent builders” box | “And every office site can be called by any agentic site: an employer, a university, a relocation service. Ankommen. Built with AI coding agents under my direction.” |
+| 1:25 | End card: links, credits and disclosure | — |

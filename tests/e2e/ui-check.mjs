@@ -32,6 +32,8 @@ page.on("console", (message) => {
 await page.goto(`${DESK}/`);
 await waitUntil(page, () => !/Connecting the assistant/.test(document.querySelector("#assistant-status")?.textContent || ""), { timeout: 20000, message: "assistant status never changed" });
 assert.doesNotMatch(await page.locator("#assistant-status").innerText(), /could not load/, "the assistant boots under the page's policy");
+await waitUntil(page, () => !document.querySelector("#assistant-demo")?.hidden, { timeout: 5000, message: "no demo link for a visitor without a key" });
+assert.match(await page.locator("#assistant-demo a").getAttribute("href"), /^https:\/\/youtu\.be\//);
 assert.equal(await page.locator("#visa-field").isVisible(), false, "visa field hidden until non-EU is chosen");
 await page.check("input[name=group][value=non_eu]");
 await page.check("input[name=activity][value=student]");

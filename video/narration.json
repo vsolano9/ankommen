@@ -5,43 +5,53 @@
       "id": "n1",
       "from": "hero",
       "to": "app",
-      "text": "Everyone who moves to Germany learns this the hard way. Registering your address unlocks your tax ID, and a residence permit needs health insurance and proof of your address. Each office explains only its own step. Ankommen is the desk in between."
+      "text": "Many newcomers to Germany learn this the hard way. Registering your address unlocks your tax ID, and a residence permit needs health insurance and proof of your address. Each office explains only its own step. Ankommen is the desk in between."
     },
     {
       "id": "n2",
       "from": "typing",
-      "to": "sent",
-      "text": "I describe my move in my own words: a nurse from the Philippines, moving to Berlin on the first of February."
+      "to": "form_filled",
+      "text": "Maria, a nurse from the Philippines, describes her move in her own words: moving to Berlin on the first of February."
     },
     {
       "id": "n3",
-      "from": "sent",
+      "from": "form_filled",
       "to": "card",
-      "text": "The desk fills in the form for me. The model never computes a deadline. The order and the deadlines come from code and cited law, so even a small model gets them right."
+      "text": "The desk fills in the form for her. The deadlines in her plan come from code and cited law, never from the model."
     },
     {
       "id": "n4",
       "from": "card",
       "to": "answered",
-      "text": "For what to bring, the desk asks the registration office's own agent site, on another origin. I approve it first. Its agent runs in my browser, on my key. The office never sees the key."
+      "keep": [
+        [
+          "card",
+          "card_allowed"
+        ],
+        [
+          "answer_shown",
+          "answered"
+        ]
+      ],
+      "text": "For what to bring, the desk asks the registration office's own agent site, on another origin. She approves it first. Its agent runs in her browser, on her key. The office never sees the key."
     },
     {
       "id": "n5",
       "from": "answered",
       "to": "outbox_end",
-      "text": "Here is my plan: numbered tickets, with deadlines counted from my dates and a source for every rule, ready for my calendar. And this panel shows, word for word, what the desk handed to each office, and whether it answered: only the step, my situation and the city."
+      "text": "Here is her plan: numbered tickets, with deadlines counted from her dates and a source for every rule, ready for her calendar. And this panel shows, word for word, what the desk handed to each office, and whether it answered: only the step, her situation and the city."
     },
     {
       "id": "n6",
       "from": "private",
       "to": "guard_end",
-      "text": "And the page itself, not the model, stops any request that contains the name or address from my private box, an email or an IBAN, before any card appears."
+      "text": "And the page itself, not the model, stops any request that contains the name or address from her private box, an email or an IBAN, before any card appears."
     },
     {
       "id": "n7",
       "from": "letter",
       "to": "letter_end",
-      "text": "It also drafts the German letters I need, like asking my landlord for the move-in confirmation."
+      "text": "It also drafts the German letters she needs, like asking her landlord for the move-in confirmation."
     },
     {
       "id": "n8",

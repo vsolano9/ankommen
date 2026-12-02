@@ -9,6 +9,7 @@ faster-whisper word timestamps of the exact takes used. Writes ankommen-demo.mp4
 """
 
 import argparse
+import difflib
 import json
 import re
 import shutil
@@ -25,9 +26,12 @@ END_SECONDS = 4.0
 # How each line's footage window is chosen: "fit" uses [from, to]; "tail" uses the last
 # seconds before "to" (for a long wait that ends in the result worth seeing).
 MODES = {"n7": "tail"}
-# Where a short window holds its extra time: at the start or the end of the segment.
-PAD_AT_START = {"n1"}
+# A line's footage is sped up to fit its narration, up to MAX_SPEED. A line may name "keep"
+# spans ([from mark, to mark]) that play at normal speed; then only the rest is sped up,
+# with no cap, since it is waiting. Short footage holds its last frame.
 MAX_SPEED = 2.5
+# Captions start at the speech onset: a caption may lead its voice by at most this much.
+CAPTION_LEAD = 0.04
 
 
 def run(args):
@@ -43,39 +47,64 @@ def duration(path):
     return float(run([FFPROBE, "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)]).strip())
 
 
-def frames_list(capture, a, b, out_txt):
-    """Write an ffconcat list of the frames shown between times a and b."""
-    frames = capture["frames"]
-    frames_dir = Path(capture["dir"]) / "frames"
-    chosen = [f for f in frames if f["t"] <= a][-1:] + [f for f in frames if a < f["t"] < b]
-    lines = ["ffconcat version 1.0"]
-    for i, frame in enumerate(chosen):
-        start = max(frame["t"], a)
-        end = chosen[i + 1]["t"] if i + 1 < len(chosen) else b
-        lines.append(f"file '{(frames_dir / frame['file']).as_posix()}'")
-        lines.append(f"duration {max(end - start, 0.001):.4f}")
-    lines.append(f"file '{(frames_dir / chosen[-1]['file']).as_posix()}'")
-    Path(out_txt).write_text("\n".join(lines), encoding="utf-8")
+def speed_plan(capture, line, length):
+    """The line's footage window and the speed of each part of it.
 
-
-def segment(capture, line, length, out, tmp):
-    """Render one line's footage, fitted to the line's length."""
+    :return: (a, b, keep, fast): the window, the spans that play at normal speed, and the
+        speed of everything else.
+    """
     marks = capture["marks"]
     a, b = marks[line["from"]], marks[line["to"]]
     if MODES.get(line["id"]) == "tail":
         a = max(a, b - length)
+    keep = []
+    for x, y in line.get("keep", []):
+        if x in marks and y in marks and min(b, marks[y]) > max(a, marks[x]):
+            keep.append((max(a, marks[x]), min(b, marks[y])))
+    kept = sum(y - x for x, y in keep)
+    rest = (b - a) - kept
+    if keep and length - kept > 0.5 and rest > 0:
+        return a, b, keep, max(1.0, rest / (length - kept))
     window = b - a
-    speed = min(MAX_SPEED, window / length) if window > length else 1.0
-    played = window / speed
-    pad = max(0.0, length - played)
+    return a, b, [], min(MAX_SPEED, window / length) if window > length else 1.0
+
+
+def frames_list(capture, a, b, keep, fast, out_txt):
+    """Write an ffconcat list of the frames shown between times a and b, each lasting as
+    long as it plays: normal speed inside the keep spans, divided by fast elsewhere.
+
+    :return: The played length in seconds.
+    """
+    frames = capture["frames"]
+    frames_dir = Path(capture["dir"]) / "frames"
+    chosen = [f for f in frames if f["t"] <= a][-1:] + [f for f in frames if a < f["t"] < b]
+    lines = ["ffconcat version 1.0"]
+    played = 0.0
+    for i, frame in enumerate(chosen):
+        start = max(frame["t"], a)
+        end = chosen[i + 1]["t"] if i + 1 < len(chosen) else b
+        inside = sum(max(0.0, min(end, y) - max(start, x)) for x, y in keep)
+        length = inside + (end - start - inside) / fast
+        played += length
+        lines.append(f"file '{(frames_dir / frame['file']).as_posix()}'")
+        lines.append(f"duration {max(length, 0.001):.4f}")
+    lines.append(f"file '{(frames_dir / chosen[-1]['file']).as_posix()}'")
+    Path(out_txt).write_text("\n".join(lines), encoding="utf-8")
+    return played
+
+
+def segment(capture, line, length, out, tmp):
+    """Render one line's footage, fitted to the line's length."""
+    a, b, keep, fast = speed_plan(capture, line, length)
     listing = tmp / f"{line['id']}.ffconcat"
-    frames_list(capture, a, b, listing)
-    where = "start" if line["id"] in PAD_AT_START else "stop"
-    vf = (f"setpts=PTS/{speed:.5f},fps={FPS},tpad={where}_mode=clone:{where}_duration={pad:.3f},"
+    played = frames_list(capture, a, b, keep, fast, listing)
+    pad = max(0.0, length - played)
+    vf = (f"fps={FPS},tpad=stop_mode=clone:stop_duration={pad:.3f},"
           f"scale=1920:1080:in_range=pc:out_range=tv,format=yuv420p,trim=duration={length:.3f}")
     run([FFMPEG, "-nostdin", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(listing), "-vf", vf,
          "-c:v", "libx264", "-crf", "16", "-preset", "medium", "-r", str(FPS), str(out)])
-    return {"id": line["id"], "window": round(window, 2), "speed": round(speed, 2), "pad": round(pad, 2)}
+    return {"id": line["id"], "window": round(b - a, 2), "speed": round(fast, 2),
+            "kept": round(sum(y - x for x, y in keep), 2), "pad": round(pad, 2)}
 
 
 def still(png, length, out):
@@ -85,18 +114,83 @@ def still(png, length, out):
          "-r", str(FPS), str(out)])
 
 
-def words_with_times(wav):
+def take_audio(wav):
+    """A take as 16 kHz mono float samples (decoded with ffmpeg: this machine's PyAV is
+    newer than faster-whisper expects)."""
+    import numpy as np
+    raw = subprocess.run([FFMPEG, "-nostdin", "-v", "error", "-i", str(wav), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(raw, dtype=np.float32)
+
+
+def words_with_times(samples):
     """faster-whisper word timestamps for one take."""
     from faster_whisper import WhisperModel
     if not hasattr(words_with_times, "model"):
         words_with_times.model = WhisperModel("small.en", device="cpu", compute_type="int8")
-    import numpy as np
-    # Decode with ffmpeg: this machine's PyAV is newer than faster-whisper expects.
-    raw = subprocess.run([FFMPEG, "-nostdin", "-v", "error", "-i", str(wav), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
-                         capture_output=True, check=True).stdout
-    samples = np.frombuffer(raw, dtype=np.float32)
     segments, _ = words_with_times.model.transcribe(samples, word_timestamps=True, language="en")
     return [w for s in segments for w in s.words]
+
+
+def loudness(samples):
+    """The take's level in dB per 10 ms."""
+    import numpy as np
+    hop = 160
+    count = len(samples) // hop
+    rms = np.sqrt(np.mean(samples[: count * hop].reshape(count, hop) ** 2, axis=1) + 1e-12)
+    return 20 * np.log10(rms)
+
+
+def speech_onset(db, t):
+    """Where the word that whisper starts at t really starts. Whisper's word starts often
+    run early into the previous word or pause, which makes captions lead their voice.
+
+    The end of a pause (50 ms or more, 30 dB under the take's peak) near t is the onset;
+    in continuous speech, the quietest point just before and after t.
+
+    :param db: loudness(samples).
+    :param t: Whisper's start time in seconds.
+    :return: The onset in seconds.
+    """
+    import numpy as np
+    floor = db.max() - 30
+    lo, hi = max(0, int((t - 0.30) * 100)), min(len(db) - 1, int((t + 0.45) * 100))
+    best, k = None, lo
+    while k <= hi:
+        if db[k] < floor:
+            j = k
+            while j <= hi and db[j] < floor:
+                j += 1
+            if j - k >= 5 and j <= hi and (best is None or abs(j / 100 - t) < abs(best - t)):
+                best = j / 100
+            k = j
+        else:
+            k += 1
+    if best is not None:
+        return best
+    lo, hi = max(0, int((t - 0.10) * 100)), min(len(db) - 1, int((t + 0.35) * 100))
+    return (lo + int(np.argmin(db[lo:hi + 1]))) / 100
+
+
+def tokens(text):
+    """Lower-case words without punctuation, for matching the script to what was heard."""
+    return [w for w in (re.sub(r"[^a-z0-9']", "", part.lower()) for part in text.split()) if w]
+
+
+def heard_index(script, heard):
+    """For each script word, the index of the heard word it matches (difflib alignment;
+    words heard differently, such as numbers, map in proportion within their run)."""
+    mapping = [0] * len(script)
+    matcher = difflib.SequenceMatcher(None, script, heard, autojunk=False)
+    for op, i1, i2, j1, j2 in matcher.get_opcodes():
+        for k in range(i2 - i1):
+            if op == "equal":
+                mapping[i1 + k] = j1 + k
+            elif op == "replace":
+                mapping[i1 + k] = min(j2 - 1, j1 + (k * (j2 - j1)) // (i2 - i1))
+            else:
+                mapping[i1 + k] = min(j1, len(heard) - 1)
+    return mapping
 
 
 def caption_chunks(text, limit=64):
@@ -124,20 +218,22 @@ def ass_time(seconds):
 
 
 def captions(lines, takes, starts, out):
-    """Write an ASS file with each line's chunks timed by its take's word timestamps."""
+    """Write an ASS file with each line's chunks timed to its take: each chunk starts at the
+    speech onset of its first word and ends after its last word."""
     events = []
     for line in lines:
-        words = words_with_times(takes[line["id"]])
-        chunks = caption_chunks(line["text"])
-        total_words = sum(len(c.split()) for c in chunks)
-        heard = len(words)
+        samples = take_audio(takes[line["id"]])
+        words = words_with_times(samples)
+        db = loudness(samples)
+        heard = [re.sub(r"[^a-z0-9']", "", w.word.lower()) for w in words]
+        script = tokens(line["text"])
+        mapping = heard_index(script, heard)
         index = 0
-        for chunk in chunks:
-            count = len(chunk.split())
-            first = min(heard - 1, round(index * heard / total_words))
-            last = min(heard - 1, round((index + count) * heard / total_words) - 1)
+        for chunk in caption_chunks(line["text"]):
+            count = len(tokens(chunk))
+            first, last = mapping[index], mapping[index + count - 1]
             index += count
-            begin = starts[line["id"]] + words[first].start
+            begin = starts[line["id"]] + max(0.0, speech_onset(db, words[first].start) - CAPTION_LEAD)
             end = starts[line["id"]] + words[last].end + 0.15
             events.append([begin, end, chunk])
     # Never show two captions at once: end each one just before the next begins.
@@ -212,7 +308,7 @@ def main():
 
     events = captions(narration["lines"], takes, starts, tmp / "captions.ass")
     final = work / "ankommen-demo.mp4"
-    ass = (tmp / "captions.ass").as_posix().replace(":", "\:")
+    ass = (tmp / "captions.ass").as_posix().replace(":", r"\:")
     run([FFMPEG, "-nostdin", "-y", "-v", "error", "-i", str(tmp / "video.mp4"), "-vf", f"subtitles='{ass}'",
          "-c:v", "libx264", "-crf", "18", "-preset", "slow", "-pix_fmt", "yuv420p", "-an", str(tmp / "burned.mp4")])
     # Stereo AAC: ffmpeg 9.1's default AAC coder hung on this mono track (verified 2026-12-02).

@@ -75,6 +75,11 @@ export class AssistantMount {
       if (!needsKey) {
         AssistantMount.greet();
       }
+      // Pages that offer a demo video show it to visitors without a key.
+      const demo = document.querySelector("#assistant-demo");
+      if (demo) {
+        demo.hidden = !needsKey;
+      }
       AssistantMount.watchErrors();
       return booted.engine;
     } catch (error) {

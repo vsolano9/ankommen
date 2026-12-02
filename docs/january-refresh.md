@@ -3,6 +3,8 @@
 Some values the sites show change on 1 January. Re-check them against official pages,
 update the data with citations, and redeploy before the judging week.
 
+Scheduled: a T3 task starts this refresh on 4 January 2027 at 08:00 UTC.
+
 ## Values to re-check
 
 | Value | Where it shows | 2026 value in the data | Official sources to read |

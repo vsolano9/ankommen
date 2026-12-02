@@ -30,7 +30,7 @@ const CARDS = {
     <span class="chip">Ankommen</span>
     <h1>Your first weeks in Germany, in the right order</h1>
     <p>An open agentic website: an arrival desk and four office sites that agents can call.</p>
-    <p class="small">Real session on the live site with a real AI model. Narration: AI voice clone of Victor Solano (ElevenLabs), made from his own recordings.</p>
+    <p class="small">Real session on the live site with a real AI model; waits shortened. Narration: AI voice clone of Victor Solano (ElevenLabs), made from his own recordings.</p>
   </div>`,
   end: `<div class="wrap">
     <span class="chip">Ankommen</span>
