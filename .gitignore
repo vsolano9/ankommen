@@ -3,3 +3,4 @@ dist/
 .env
 *.log
 data/research/src-pages/*.html
+data/research/src-pages/*.pdf

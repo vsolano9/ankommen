@@ -100,7 +100,7 @@ For production, set the HTTPS origins in `config/sites.json` and run `node scrip
 ## Data and sources
 
 - **Researched facts:** `data/research/part-*.json`. Each fact has an English claim, a short German quote, the source URL and the date checked.
-- **Source pages:** saved during research and listed in `data/research/src-pages/index.txt` with HTTP status, fetch time and SHA-256. The pages themselves stay out of this repository, since they belong to their publishers.
+- **Source pages:** saved during research and listed in `data/research/src-pages/index.txt` with HTTP status, fetch time and SHA-256. The repository keeps this index, not copies of the pages, which belong to their publishers.
 - **Curation:** `scripts/curation.mjs` decides only who each line applies to and the desk's due-date rules, each tied to a fact id.
 - **Checks:** `tests/site/sites.test.mjs` fails when a cited source was not fetched with HTTP 200.
 
