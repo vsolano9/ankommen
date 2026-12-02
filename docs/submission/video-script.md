@@ -1,6 +1,6 @@
 # Demo video: Ankommen (1:26)
 
-Published 2 December 2026: https://youtu.be/mGSgoHaItro (public on @TheChosenVictor, AI-altered content label: Yes).
+Published 2 December 2026: https://youtu.be/OHUMEeaT36I (public on @TheChosenVictor, AI-altered content label: Yes).
 
 It is one real session on the live sites with a real model (DeepSeek, on Victor's own key), with the waits for the model shortened. The narration is an AI clone of Victor Solano's own voice (ElevenLabs, made from his recordings), disclosed on the title card, the end card and in the YouTube description.
 

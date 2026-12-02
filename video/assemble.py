@@ -144,23 +144,27 @@ def loudness(samples):
     return 20 * np.log10(rms)
 
 
-def speech_onset(db, t):
+def speech_onset(db, t, earliest=0.0):
     """Where the word that whisper starts at t really starts. Whisper's word starts often
-    run early into the previous word or pause, which makes captions lead their voice.
+    run early into the previous word or pause, or late, which puts captions off the voice.
 
-    Captions start at clause breaks, where the voice pauses: the end of the longest pause
-    (50 ms or more, 38 dB under the take's peak) near t is the onset. In continuous speech,
-    it is the quietest point within 0.2 s of t.
+    Captions start at clause breaks, where the voice usually pauses: the end of the longest
+    pause (50 ms or more, 38 dB under the take's peak) near t is the onset. In continuous
+    speech, it is the quietest 30 ms within 0.2 s of t. Neither may come before the end of
+    the previous word, so a dip inside that word (such as between the /s/ and the vowel of
+    "site") cannot start the caption.
 
     :param db: loudness(samples).
     :param t: Whisper's start time in seconds.
+    :param earliest: Whisper's end time of the previous word in this take, if any.
     :return: The onset in seconds.
     """
     import numpy as np
     # 38 dB under the peak: room tone between phrases, not a voiceless consonant such as
     # the /f/ of "from", which reaches 27 to 43 dB under it.
     floor = db.max() - 38
-    lo, hi = max(0, int((t - 0.35) * 100)), min(len(db) - 1, int((t + 0.45) * 100))
+    first = int(max(earliest, t - 0.35) * 100)
+    lo, hi = max(0, first), min(len(db) - 1, int((t + 0.45) * 100))
     pauses, k = [], lo
     while k <= hi:
         if db[k] < floor:
@@ -174,9 +178,10 @@ def speech_onset(db, t):
             k += 1
     if pauses:
         return max(pauses)[2]
-    # Whisper's start can be early or late by about 0.2 s here, so look both ways.
-    lo, hi = max(0, int((t - 0.20) * 100)), min(len(db) - 1, int((t + 0.20) * 100))
-    return (lo + int(np.argmin(db[lo:hi + 1]))) / 100
+    smooth = np.convolve(db, np.ones(3) / 3, mode="same")
+    lo = max(0, int(max(earliest, t - 0.20) * 100))
+    hi = min(len(db) - 1, max(lo, int((t + 0.20) * 100)))
+    return (lo + int(np.argmin(smooth[lo:hi + 1]))) / 100
 
 
 def tokens(text):
@@ -245,7 +250,8 @@ def captions(lines, takes, starts, out):
             count = len(tokens(chunk))
             first, last = first_heard[index], last_heard[index + count - 1]
             index += count
-            begin = starts[line["id"]] + max(0.0, speech_onset(db, words[first].start) - CAPTION_LEAD)
+            earliest = words[first - 1].end if first > 0 else 0.0
+            begin = starts[line["id"]] + max(0.0, speech_onset(db, words[first].start, earliest) - CAPTION_LEAD)
             end = starts[line["id"]] + words[last].end + 0.15
             events.append([begin, end, chunk])
     # Never show two captions at once: end each one just before the next begins. A short
