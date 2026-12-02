@@ -4,7 +4,8 @@
 //
 //   node scripts/deploy.mjs [--only <site>]
 //
-// Needs wrangler logged in. Rebuild for local afterwards (npm run build) before serving.
+// Needs wrangler logged in. Runs the unit tests first. Rebuild for local afterwards
+// (npm run build) before serving, then check production: node tests/e2e/ui-check.mjs --prod.
 
 import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -30,6 +31,9 @@ function run(command, args) {
   }
 }
 
+// The unit tests parse every page script: the build check alone does not run them, and
+// one syntax error stops the assistant from loading.
+run(process.execPath, ["--test", "tests/unit/"]);
 run(process.execPath, [join(ROOT, "scripts", "build.mjs"), "--target", "prod", "--check", ...(only ? ["--only", only] : [])]);
 for (const [id, site] of Object.entries(config.sites)) {
   if (only && id !== only) continue;

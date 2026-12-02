@@ -30,7 +30,7 @@ Victor's entry for the Open Agentic Web Challenge (Cognizant / MIT NANDA / Mozil
 ```shell
 npm run data        # research -> data/
 npm run build       # dist/<site>/ for local origins; build:prod for HTTPS origins
-npm test            # unit + site tests (40), includes build_network --check for all five networks
+npm test            # unit + site tests (41), includes build_network --check for all five networks
 npm run serve       # all five sites; desk at http://127.0.0.1:8080/
 node tests/e2e/ui-check.mjs                    # keyless desk check (needs serve)
 node tests/e2e/screens.mjs                     # desktop + phone screenshots, overflow check
