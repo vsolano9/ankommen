@@ -5,7 +5,7 @@ Status: ready for Victor to paste into the Devpost form. All links are live.
 - **Project name:** Ankommen
 - **Tagline:** Your first weeks in Germany, in the right order. An arrival desk that asks each office's agent site what you need, designed to keep your personal details on the page.
 - **Site URL:** https://ankommen-desk.pages.dev/
-- **Video (YouTube, 1:26):** https://youtu.be/OHUMEeaT36I
+- **Video (YouTube, 1:26):** https://youtu.be/vcjnp-z1vRQ
   - A real session on the live site with a real model.
   - The narration is an AI voice clone of Victor's own voice (ElevenLabs), disclosed on the title card, the end card and in the description. The organisers' Q&A says a voiceover tool is fine.
 - **Repository:** https://github.com/vsolano9/ankommen (Apache-2.0)
@@ -63,6 +63,8 @@ Ankommen is five open agentic websites, each on its own origin.
 - **Tests:**
   - 41 unit and site tests (CI on GitHub). They check that every situation gets a cited answer, that every cited source was fetched with HTTP 200, that every page script parses, and that every network passes the skill's build check.
   - Browser checks run under the production policy: plan, calendar export, privacy check, reset, and all five pages at desktop and phone width.
+  - A keyless test shows the runtime's limits on screen with its in-browser mock model: an invalid network refused at load, a partner outside `allowed_peers` refused and never contacted, a fifth partner in one message skipped, and a call cycle stopped.
+  - Every deploy goes to a staging copy first, is checked in a browser there, and only then reaches production, where it is checked again.
   - Live runs with real models covered multi-office plans, a declined card, a privacy refusal, a Spanish conversation over two messages, a German letter, a Swiss self-employed case, and provider errors.
   - Models used: DeepSeek, plus free OpenRouter models.
 - **Freshness:** values that change on 1 January 2027 are tracked. The 2027 health-insurance income limit (Bundesrat, 20 November 2026) is already shown, and a refresh before judging is scheduled.

@@ -2,7 +2,7 @@
 
 **Your first weeks in Germany, in the right order.**
 
-[Live site](https://ankommen-desk.pages.dev/) · [Demo video (1:26)](https://youtu.be/OHUMEeaT36I) · [For agent builders](#reuse-it) · [Add a city](docs/add-a-city.md)
+[Live site](https://ankommen-desk.pages.dev/) · [Demo video (1:26)](https://youtu.be/vcjnp-z1vRQ) · [For agent builders](#reuse-it) · [Add a city](docs/add-a-city.md)
 
 ![The Ankommen arrival desk: the visitor's situation, the chat, and a queue board of their next steps](docs/readme/desk.png)
 
@@ -101,7 +101,7 @@ For production, set the HTTPS origins in `config/sites.json` and run `node scrip
 ## Data and sources
 
 - **Researched facts:** `data/research/part-*.json`. Each fact has an English claim, a short German quote, the source URL and the date checked.
-- **Source pages:** saved during research and listed in `data/research/src-pages/index.txt` with HTTP status, fetch time and SHA-256. The repository keeps this index, not copies of the pages, which belong to their publishers.
+- **Source pages:** saved during research and listed in `data/research/src-pages/index.txt` with HTTP status, fetch time and SHA-256. The repository keeps this index, not copies of the pages, which belong to their publishers. Early commits in the history also hold copies of four official documents: the broadcasting-fee state treaty, the fee service's exemption leaflet, a Bundesrat printed paper and a Federal Gazette notice.
 - **Curation:** `scripts/curation.mjs` decides only who each line applies to and the desk's due-date rules, each tied to a fact id.
 - **Checks:** `tests/site/sites.test.mjs` fails when a cited source was not fetched with HTTP 200.
 

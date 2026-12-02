@@ -1,6 +1,6 @@
 # Demo video: Ankommen (1:26)
 
-Published 2 December 2026: https://youtu.be/OHUMEeaT36I (public on @TheChosenVictor, AI-altered content label: Yes).
+Published 2 December 2026: https://youtu.be/vcjnp-z1vRQ (public on @TheChosenVictor, AI-altered content label: Yes).
 
 It is one real session on the live sites with a real model (DeepSeek, on Victor's own key), with the waits for the model shortened. The narration is an AI clone of Victor Solano's own voice (ElevenLabs, made from his recordings), disclosed on the title card, the end card and in the YouTube description.
 
@@ -23,6 +23,6 @@ It is one real session on the live sites with a real model (DeepSeek, on Victor'
 | 0:29 | Consent card for the registration guide, on another origin; Allow; the office's answer on what to bring | “For what to bring, the desk asks the registration office's own agent site, on another origin. She approves it first. Its agent runs in her browser, on her key. The office never sees the key.” |
 | 0:41 | The plan as numbered tickets with dates and sources; the calendar file; the “What left this page” panel | “Here is her plan: numbered tickets, with deadlines counted from her dates and a source for every rule, ready for her calendar. And this panel shows, word for word, what the desk handed to each office, and whether it answered: only the step, her situation and the city.” |
 | 0:57 | Private box filled in; the privacy check stops a request with the name | “And the page itself, not the model, stops any request that contains the name or address from her private box, an email or an IBAN, before any card appears.” |
-| 1:06 | The German letter to the landlord, dated and signed from the private box | “It also drafts the German letters she needs, like asking her landlord for the move-in confirmation.” |
+| 1:06 | The German letter to the landlord, dated today, with nothing left to fill in | “It also drafts the German letters she needs, like asking her landlord for the move-in confirmation.” |
 | 1:12 | The registration guide's own page, then its “For agent builders” box | “And every office site can be called by any agentic site: an employer, a university, a relocation service. Ankommen. Built with AI coding agents under my direction.” |
 | 1:22 | End card: links, credits and disclosure | — |
