@@ -43,7 +43,7 @@ class SiteActions {
     });
     actions.register({
       name: "get_plan",
-      description: "Read the visitor's ordered steps with due dates worked out from their dates, what each step is, which office site has the details and its page link (office_page), sources, and done true for steps the visitor finished. Changes nothing. Call it after get_situation, before you give steps or dates. Never work out a date yourself.",
+      description: "Read the visitor's ordered steps with due dates worked out from their dates, what each step is, which office site has the details and its page link (office_page), sources, and done true for steps the visitor finished. after lists steps that must come first; ideally_after lists steps best done first but not required (say "ideally after", never "needs"). Changes nothing. Call it after get_situation, before you give steps or dates. Never work out a date yourself.",
       effect: "read",
       inputSchema: { type: "object", properties: {}, additionalProperties: false },
       execute: () => App.page.plan(),
