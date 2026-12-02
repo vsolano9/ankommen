@@ -28,7 +28,8 @@ END_SECONDS = 4.0
 MODES = {"n7": "tail"}
 # A line's footage is sped up to fit its narration, up to MAX_SPEED. A line may name "keep"
 # spans ([from mark, to mark]) that play at normal speed; then only the rest is sped up,
-# with no cap, since it is waiting. Short footage holds its last frame.
+# with no cap, since it is waiting. Short footage holds its last frame, or its first with
+# "hold": "start".
 MAX_SPEED = 2.5
 # Captions start at the speech onset: a caption may lead its voice by at most this much.
 CAPTION_LEAD = 0.04
@@ -99,7 +100,9 @@ def segment(capture, line, length, out, tmp):
     listing = tmp / f"{line['id']}.ffconcat"
     played = frames_list(capture, a, b, keep, fast, listing)
     pad = max(0.0, length - played)
-    vf = (f"fps={FPS},tpad=stop_mode=clone:stop_duration={pad:.3f},"
+    # Short footage holds a frame: the last one, or the first when the line says "hold": "start".
+    where = "start" if line.get("hold") == "start" else "stop"
+    vf = (f"fps={FPS},tpad={where}_mode=clone:{where}_duration={pad:.3f},"
           f"scale=1920:1080:in_range=pc:out_range=tv,format=yuv420p,trim=duration={length:.3f}")
     run([FFMPEG, "-nostdin", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(listing), "-vf", vf,
          "-c:v", "libx264", "-crf", "16", "-preset", "medium", "-r", str(FPS), str(out)])
@@ -146,15 +149,17 @@ def speech_onset(db, t):
     run early into the previous word or pause, which makes captions lead their voice.
 
     Captions start at clause breaks, where the voice pauses: the end of the longest pause
-    (50 ms or more, 30 dB under the take's peak) near t is the onset. In continuous speech,
-    it is the quietest point just before and after t.
+    (50 ms or more, 38 dB under the take's peak) near t is the onset. In continuous speech,
+    it is the quietest point within 0.2 s of t.
 
     :param db: loudness(samples).
     :param t: Whisper's start time in seconds.
     :return: The onset in seconds.
     """
     import numpy as np
-    floor = db.max() - 30
+    # 38 dB under the peak: room tone between phrases, not a voiceless consonant such as
+    # the /f/ of "from", which reaches 27 to 43 dB under it.
+    floor = db.max() - 38
     lo, hi = max(0, int((t - 0.35) * 100)), min(len(db) - 1, int((t + 0.45) * 100))
     pauses, k = [], lo
     while k <= hi:
@@ -169,7 +174,8 @@ def speech_onset(db, t):
             k += 1
     if pauses:
         return max(pauses)[2]
-    lo, hi = max(0, int((t - 0.10) * 100)), min(len(db) - 1, int((t + 0.35) * 100))
+    # Whisper's start can be early or late by about 0.2 s here, so look both ways.
+    lo, hi = max(0, int((t - 0.20) * 100)), min(len(db) - 1, int((t + 0.20) * 100))
     return (lo + int(np.argmin(db[lo:hi + 1]))) / 100
 
 
@@ -242,9 +248,11 @@ def captions(lines, takes, starts, out):
             begin = starts[line["id"]] + max(0.0, speech_onset(db, words[first].start) - CAPTION_LEAD)
             end = starts[line["id"]] + words[last].end + 0.15
             events.append([begin, end, chunk])
-    # Never show two captions at once: end each one just before the next begins.
+    # Never show two captions at once: end each one just before the next begins. A short
+    # caption stays up to 1.2 s when there is room before the next one, so it can be read.
     events.sort(key=lambda event: event[0])
     for current, following in zip(events, events[1:]):
+        current[1] = max(current[1], min(current[0] + 1.2, following[0] - 0.04))
         current[1] = min(current[1], following[0] - 0.04)
     header = """[Script Info]
 ScriptType: v4.00+

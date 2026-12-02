@@ -17,7 +17,8 @@
       "id": "n3",
       "from": "form_filled",
       "to": "card",
-      "text": "The desk fills in the form for her. The deadlines in her plan come from code and cited law, never from the model."
+      "text": "The desk fills in the form for her. The deadlines in her plan come from code and cited law, never from the model.",
+      "hold": "start"
     },
     {
       "id": "n4",
