@@ -44,6 +44,9 @@ export class DeskPage {
     this.privateDetails = { name: "", address: "" };
     this.requests = [];
     this.done = new Set();
+    // Set by site.js: clears the chat after "Clear my details"; returns false while the
+    // assistant is still answering.
+    this.onReset = null;
   }
 
   /**
@@ -187,18 +190,27 @@ export class DeskPage {
 
   /**
    * Forget everything this page knows about the visitor: situation, ticked steps, private
-   * details and the browser copy. The request log stays, as a record of this visit.
+   * details, the browser copy and the request log. site.js clears the chat (onReset).
    */
   reset() {
     this.situation = { group: "", activity: "", move_in: "", start: "", visa_expiry: "" };
     this.privateDetails = { name: "", address: "" };
     this.done = new Set();
+    this.requests = [];
     try {
       globalThis.localStorage?.removeItem(STORE_KEY);
     } catch {
       // Nothing stored.
     }
     this.render();
+    if (typeof document !== "undefined") {
+      PlanView.requests(this.requests);
+      PlanView.guardResult(null);
+      const guardInput = document.querySelector("#guard-request");
+      if (guardInput) {
+        guardInput.value = "";
+      }
+    }
     return { ok: true };
   }
 
@@ -238,9 +250,11 @@ export class DeskPage {
    *
    * :param requestText: The request text the partner received.
    * :param result: {outcome, detail} from CallOutcome.classify.
+   * :param host: The office's host, or null to match on the text alone.
    */
-  settleRequest(requestText, result) {
-    const entry = [...this.requests].reverse().find((item) => item.outcome === "allowed" && !item.result && item.request === requestText);
+  settleRequest(requestText, result, host = null) {
+    const entry = [...this.requests].reverse().find((item) => item.outcome === "allowed" && !item.result
+      && item.request === requestText && (!host || item.host === host));
     if (entry) {
       entry.result = result;
       PlanView.requests(this.requests);
@@ -291,7 +305,8 @@ export class DeskPage {
     });
     document.querySelector("#reset")?.addEventListener("click", () => {
       this.reset();
-      PlanView.formError("");
+      const chatCleared = this.onReset ? this.onReset() : true;
+      PlanView.formError(chatCleared ? "" : "Your details are cleared. The assistant is still answering: select Clear my details again when it has finished, to clear the chat as well.");
     });
     document.querySelector("#calendar")?.addEventListener("click", () => {
       PlanView.download(this.calendarFile(), "ankommen-deadlines.ics");

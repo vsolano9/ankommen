@@ -35,3 +35,14 @@ test("never returns 'always' to the runtime, so the runtime cannot skip the hook
   const declined = ConsentGuard.wrap(async () => "decline");
   assert.equal(await declined(info("x")), "decline");
 });
+
+test("forget() clears Always allow, so the host shows its card again", async () => {
+  let cards = 0;
+  const hook = ConsentGuard.wrap(async () => { cards += 1; return "always"; });
+  await hook(info("Basiskonto"));
+  await hook(info("Anmeldung"));
+  assert.equal(cards, 1);
+  hook.forget();
+  await hook(info("Anmeldung"));
+  assert.equal(cards, 2);
+});

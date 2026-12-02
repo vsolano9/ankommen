@@ -30,7 +30,7 @@ Victor's entry for the Open Agentic Web Challenge (Cognizant / MIT NANDA / Mozil
 ```shell
 npm run data        # research -> data/
 npm run build       # dist/<site>/ for local origins; build:prod for HTTPS origins
-npm test            # 28 unit + site tests, includes build_network --check for all five networks
+npm test            # unit + site tests (40), includes build_network --check for all five networks
 npm run serve       # all five sites; desk at http://127.0.0.1:8080/
 node tests/e2e/ui-check.mjs                    # keyless desk check (needs serve)
 node tests/e2e/screens.mjs                     # desktop + phone screenshots, overflow check
@@ -44,9 +44,9 @@ node vendor/agentify-website/scripts/check_partner.mjs <network URL> --origin <c
 - Never edit `vendor/agentify-website/`, generated `dist/`, generated `data/offices/*.json` or `data/desk.json` by hand: change research, `scripts/curation.mjs`, `src/` or templates and rebuild.
 - Every fact shown must cite a researched fact id whose source was fetched with HTTP 200 (`tests/site` enforces it). Curated wording may not claim more than the cited fact. No invented deadlines, fees or documents.
 - Office sites must stay labelled unofficial and must not imitate any authority, insurer or bank (names stay "Ankommen ... guide").
-- Partner requests carry only step, group, activity and city. The egress guard (`src/shared/egress-guard.js`) must run before every consent card through `ConsentGuard.wrap` (`src/shared/consent-guard.js`), which also survives the runtime's Always allow.
+- Partner requests carry only step, group, activity and city (the desk instructions ask for that; the page enforces the private-box, email, phone and IBAN checks). The egress guard (`src/shared/egress-guard.js`) must run before every consent card through `ConsentGuard.wrap` (`src/shared/consent-guard.js`), which also survives the runtime's Always allow.
 - Never write an API key to disk or a log; live runs pass `DEEPSEEK_API_KEY` from the environment into the tab's sessionStorage only.
-- Honest AI disclosure in README and submission: built with AI coding agents under Victor's direction. Video: Victor delegated the video (2026-12-02, "handle the video on your own"); narration uses his ElevenLabs voice clone, disclosed on the title card, the end card and in the YouTube description. The overview page says "not AI generated"; the Official Rules (which prevail) say "should include the Entrant explaining", and the organisers' Q&A says a voiceover tool is fine. Re-record in his real voice if he wants to remove that risk.
+- Honest AI disclosure in README and submission: built with AI coding agents under Victor's direction. Video: Victor delegated the video (2026-12-02, "handle the video on your own"); narration uses his ElevenLabs voice clone, disclosed on the title card, the end card and in the YouTube description. The Official Rules ask for the entrant explaining the project, and the organisers' Q&A allows a voiceover tool. `video/assemble.py` can take his own recorded lines instead if he prefers.
 - Publishing (public GitHub repo, Devpost submission, deploys to new public URLs beyond the agreed Cloudflare Pages projects) needs Victor's go.
 
 ## Current state

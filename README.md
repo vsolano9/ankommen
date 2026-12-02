@@ -6,11 +6,11 @@
 
 ![The Ankommen arrival desk: the visitor's situation, the chat, and a queue board of their next steps](docs/readme/desk.png)
 
-Registering your address unlocks your tax ID, which your employer needs. A residence permit needs registration and health insurance first. The bank, the insurer and the immigration office each explain only their own step, in German. **Ankommen** is an [open agentic website](https://github.com/cognizant-ai-labs/agentic-web) that sits between them:
+Registering your address unlocks your tax ID, which your employer needs. A residence permit needs German health insurance and proof of your address, ideally your registration. The bank, the insurer and the immigration office each explain only their own step, in German. **Ankommen** is an [open agentic website](https://github.com/cognizant-ai-labs/agentic-web) that sits between them:
 
 - The **arrival desk** puts a newcomer's steps in order and counts their deadlines from their own dates.
 - It asks each **office site's** agent what to bring, after the visitor approves each one, and answers in the visitor's own language.
-- Requests to the office sites carry only the situation category: EU, Swiss or non-EU citizen, main activity and city.
+- Requests to the office sites are designed to carry only the situation category (EU, Swiss or non-EU citizen, main activity and city), and the page stops any that contain the visitor's private details.
 
 It is an unofficial guide for Berlin and federal rules. Every fact quotes an official source that was fetched and saved during research. Each office has the final word. It is not legal advice.
 
@@ -32,7 +32,7 @@ The desk also works without a model:
 - the form builds the plan
 - ticked steps stay in the visitor's browser
 - open deadlines export to a calendar file with reminders
-- "Clear my details" forgets everything
+- "Clear my details" forgets the situation, ticked steps, private details, the chat and the request log
 
 ## How it works
 
@@ -149,6 +149,7 @@ tests/                   unit, site and browser checks
 - Berlin is the only city covered; other cities' offices differ.
 - Free models are often busy. The free OpenRouter models were rate-limited (HTTP 429) much of the time we tested them; the chat then explains what to do.
 - The runtime is the agentic-web repository's browser runtime, copied unchanged. When a visitor uses a BYOK router, it probes `<router>/agent-manifest.json` once (no key sent), which shows as an error in the console.
+- The skill requires manifests to name `bridge/action-bridge.html`. Cloudflare Pages answers that path with a redirect (308) to `bridge/action-bridge`, which browsers follow; `check_partner` notes it.
 - A model can still misread a fact, and small or free models sometimes add details their sources do not support (in testing, a free model listed photos for the residence permit, which the Berlin page does not ask for). Every answer names its source, the plan's dates come from code, and the plan and office pages are the reference.
 
 ## How it was made

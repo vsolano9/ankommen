@@ -110,3 +110,26 @@ test("review: a duty that starts on the 1st of the month counts its month from t
   const plan = Plan.build(desk, { group: "eu", activity: "other", move_in: "2027-01-31", today: "2027-01-02" });
   assert.equal(plan.steps[0].due, "2027-02-01");
 });
+
+test("a step ideally done first sets the order but never pulls the deadline forward", () => {
+  const desk = { checked: "2026-12-02", facts: {}, steps: [
+    { id: "register", title_en: "Register", requires: [], due: { event: "move_in", days: 14, direction: "after", text_en: "two weeks", fact: null }, facts: [] },
+    { id: "insurance", title_en: "Insurance", requires: [], due: null, facts: [] },
+    { id: "permit", title_en: "Permit", requires: ["insurance"], ideally_after: ["register"], due: { event: "visa_expiry", days: 0, direction: "before", text_en: "before visa", fact: null }, facts: [] },
+  ] };
+  const build = (visa) => {
+    const plan = Plan.build(desk, { group: "non_eu", activity: "employee", move_in: "2026-12-10", visa_expiry: visa, today: "2026-12-02" });
+    assert.ok(plan.ok);
+    return { order: plan.steps.map((step) => step.id), byId: Object.fromEntries(plan.steps.map((step) => [step.id, step])) };
+  };
+  const roomy = build("2027-03-01");
+  assert.ok(roomy.order.indexOf("register") < roomy.order.indexOf("permit"), "registration comes first when there is time");
+  assert.deepEqual(roomy.byId.permit.ideally_after, ["register"]);
+
+  const tight = build("2026-12-12");
+  assert.equal(tight.byId.register.due, "2026-12-24", "registration keeps its own deadline");
+  assert.equal(tight.byId.register.needed_for, undefined);
+  assert.equal(tight.byId.insurance.due, "2026-12-12", "a required step is pulled to the permit's date");
+  assert.deepEqual(tight.byId.permit.ideally_after, [], "the preference is dropped when it would put a later deadline first");
+  assert.ok(tight.order.indexOf("permit") < tight.order.indexOf("register"));
+});

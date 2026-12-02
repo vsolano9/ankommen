@@ -184,8 +184,12 @@ function contentSecurityPolicy(partners, framedByAnyone) {
 }
 
 /**
- * Write the Cloudflare Pages _headers file: CORS on the public agent files only, the
- * sandbox worker's policy as the skill's bundle_and_hosting.md asks, and the pages' policy.
+ * Write the Cloudflare Pages _headers file: the pages' policy on every path (Pages serves
+ * index.html for unknown paths too), with the bridge and the sandbox worker detached
+ * from it and given their own, and CORS on the public agent files only.
+ *
+ * Pages applies rules in file order, and "! Name" removes what earlier rules added, so
+ * each narrower rule comes after "/*".
  *
  * :param out: The built site folder.
  * :param network: The network name.
@@ -200,26 +204,25 @@ function writeHeaders(out, network, partners) {
     "/.well-known/nsdeploy.json",
     "/.well-known/nsdeploy-agent.json",
   ];
-  const lines = [];
-  for (const path of open) {
-    lines.push(path, "  Access-Control-Allow-Origin: *");
-  }
-  lines.push(
-    "/runtime/sandbox-worker.js",
-    "  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'",
-    "/",
-    `  Content-Security-Policy: ${contentSecurityPolicy(partners, false)}`,
-    "/index.html",
-    `  Content-Security-Policy: ${contentSecurityPolicy(partners, false)}`,
-    // Other sites load the action bridge in a hidden frame: no frame-ancestors there.
-    "/bridge/*",
-    `  Content-Security-Policy: ${contentSecurityPolicy([], true)}`,
+  const lines = [
     "/*",
+    `  Content-Security-Policy: ${contentSecurityPolicy(partners, false)}`,
     "  Referrer-Policy: strict-origin-when-cross-origin",
     "  X-Content-Type-Options: nosniff",
     "  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()",
-    "",
-  );
+    // Other sites load the action bridge in a hidden frame: no frame-ancestors there.
+    "/bridge/*",
+    "  ! Content-Security-Policy",
+    `  Content-Security-Policy: ${contentSecurityPolicy([], true)}`,
+    // The skill's sandbox worker policy (bundle_and_hosting.md).
+    "/runtime/sandbox-worker.js",
+    "  ! Content-Security-Policy",
+    "  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'",
+  ];
+  for (const path of open) {
+    lines.push(path, "  Access-Control-Allow-Origin: *");
+  }
+  lines.push("");
   writeFileSync(join(out, "_headers"), lines.join("\n"));
 }
 
@@ -280,7 +283,7 @@ function buildSite(config, id, args) {
     for (const [otherId, other] of Object.entries(config.sites)) {
       if (other.kind === "office" && existsSync(join(args.data, "offices", `${otherId}.json`))) {
         const office = loadData(args.data, otherId, other).office;
-        pages[otherId] = { url: `${other[args.target]}/`, name: office.name_en };
+        pages[otherId] = { url: `${other[args.target]}/`, name: office.name_en, network: other.network };
       }
     }
     writeDataModule(out, "OFFICE_PAGES", pages, "links.js");

@@ -75,8 +75,31 @@ assert.equal(await page.locator(".plan-step").count(), 6, "situation restored af
 assert.equal(await page.locator(".plan-step.status-done").count(), 1, "done mark restored after reload");
 assert.equal(await page.inputValue("#private input[name=name]"), "", "private details are gone after reload");
 
+// Provider-error hints: only the runtime's error bubbles get one, never a normal answer.
+await waitUntil(page, () => Boolean(document.querySelector("#ns-msgs .ns-msg")), { timeout: 20000, message: "the chat never loaded after reload" });
+await page.evaluate(() => {
+  const box = document.querySelector("#ns-msgs");
+  for (const text of [
+    "⚠️ Important: the fee is paid by credit card at the office.",
+    "⚠️ LLM HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day\"}}",
+  ]) {
+    const bubble = document.createElement("div");
+    bubble.className = "ns-msg bot";
+    bubble.textContent = text;
+    box.append(bubble);
+  }
+});
+await waitUntil(page, () => document.querySelectorAll("#ns-msgs .assistant-hint").length > 0, { timeout: 5000, message: "no hint under the provider error" });
+const hints = await page.locator("#ns-msgs .assistant-hint").allInnerTexts();
+assert.equal(hints.length, 1, "one hint: the answer about a credit card gets none");
+assert.match(hints[0], /daily allowance/, "a daily-limit 429 is not called busy or out of credit");
+const chatBefore = await page.locator("#ns-msgs > *").count();
+assert.ok(chatBefore >= 4, "the chat holds the test messages");
+
 await page.click("#reset");
 assert.equal(await page.locator(".plan-step").count(), 0, "Clear my details empties the plan");
+assert.equal(await page.locator("#ns-msgs > *").count(), 1, "and starts the chat over");
+assert.match(await page.locator("#requests").innerText(), /Nothing has been sent/, "and clears the request log");
 assert.equal(await page.evaluate(() => localStorage.getItem("ankommen-desk-v1")), null, "and forgets the browser copy");
 assert.match(await page.locator("#board-rows").innerText(), /A01/, "the board shows the example order again");
 assert.match(await page.locator("#board-label").innerText(), /Example order/);

@@ -170,13 +170,14 @@ export class PlanView {
     box.type = "checkbox";
     box.checked = Boolean(step.done);
     box.dataset.done = step.id;
+    box.setAttribute("aria-label", `Mark “${step.title}” done`);
     mark.append(box, " Mark done");
     head.append(title, FactsView.el("span", "badge", step.done ? "Done" : STATUS_TEXT[step.status]), mark);
     item.append(head);
     if (step.due) {
       const due = FactsView.el("p", "due");
       if (step.needed_for) {
-        const own = step.own_due ? `its own deadline is ${PlanView.date(step.own_due)}` : "it has no deadline of its own";
+        const own = step.own_due ? `its own deadline is ${PlanView.date(step.own_due)}` : "it has no fixed date of its own";
         due.append(FactsView.el("strong", "", `By ${PlanView.date(step.due)}`), ` · needed before “${step.needed_for}” (${own}).`);
         if (step.due_rule) {
           due.append(` ${step.due_rule}`);
@@ -190,8 +191,16 @@ export class PlanView {
     } else if (step.due_rule) {
       item.append(FactsView.el("p", "due", step.due_rule));
     }
+    const names = (ids) => ids.map((id) => (titles[id] || id).toLowerCase()).join("; ");
+    const order = [];
     if (step.after.length) {
-      item.append(FactsView.el("p", "after", `After: ${step.after.map((id) => (titles[id] || id).toLowerCase()).join("; ")}`));
+      order.push(`After: ${names(step.after)}`);
+    }
+    if (step.ideally_after?.length) {
+      order.push(`${order.length ? "ideally" : "Ideally"} after: ${names(step.ideally_after)}`);
+    }
+    if (order.length) {
+      item.append(FactsView.el("p", "after", order.join("; ")));
     }
     item.append(FactsView.el("p", "what", step.what));
     if (step.office && OFFICE_PAGES[step.office]) {

@@ -218,7 +218,8 @@ export const CURATION = {
         due: null,
         due_variants: [
           { who: { activities: ["employee"] }, due: { event: "start", days: 14, direction: "after", text_en: "Tell your employer your Krankenkasse within two weeks of starting work (SGB V § 175); otherwise the employer picks one for you.", fact: "b9" } },
-          { who: { activities: ["student"] }, due: { event: "start", days: 0, direction: "before", text_en: "Before you enrol: your Krankenkasse reports your insurance status to the university, which needs it for enrolment.", fact: "b17" } },
+          // Enrolment comes before the study start, on a date the desk does not ask for.
+          { who: { activities: ["student"] }, due: { text_en: "Before you enrol: your Krankenkasse reports your insurance status to the university, which needs it for enrolment.", fact: "b17" } },
           { who: { activities: ["self_employed", "other"] }, due: { text_en: "Insurance is compulsory while you live here; taking out private cover more than one month after the duty starts costs a surcharge (VVG § 193).", fact: "b3" } },
         ],
         what_en: "Employees and students choose a Krankenkasse; if you are not compulsorily insured, take out other cover such as a private policy. The Krankenkasse confirms your membership and later sends your health card (eGK).",
@@ -236,7 +237,11 @@ export const CURATION = {
         id: "aufenthaltstitel",
         office: "auslaenderbehoerde",
         applies: NON_EU,
-        requires: ["anmeldung", "krankenversicherung"],
+        // The permit needs proof of health insurance. Registering first is advised, not
+        // required: a tenancy agreement and the landlord's confirmation also prove the
+        // address (b56, b57, b64). So registration orders the steps but sets no deadline.
+        requires: ["krankenversicherung"],
+        ideally_after: ["anmeldung"],
         due: { event: "visa_expiry", days: 0, direction: "before", text_en: "Apply before your entry visa expires, ideally six to eight weeks before; online applications open four months before. Applying on time keeps your stay legal until the decision.", fact: "b58" },
         what_en: "Apply online at the Berlin immigration office (Landesamt für Einwanderung) with your passport, proof of address, German health insurance, and your job contract or university admission. EUR 100 for a first card.",
         facts: ["b52", "b56", "b62", "b68", "b82"],

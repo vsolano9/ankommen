@@ -44,7 +44,8 @@ Read by `src/shared/plan.js`.
     "title_en": "...", "title_de": "...",
     "office": "krankenkasse",              // site id with the details, or null
     "applies": { "groups": ["non_eu"] },   // optional
-    "requires": ["anmeldung"],             // steps that come first
+    "requires": ["anmeldung"],             // steps that must come first; a step is never due after one that needs it
+    "ideally_after": ["anmeldung"],        // steps best done first: they set the order, not the deadline
     "due": { "event": "move_in" | "start" | "visa_expiry", "days": 14, "months": 1,
              "direction": "after" | "before", "text_en": "...", "fact": "a1" },
     "due_variants": [{ "who": { "activities": ["employee"] }, "due": {...} }],  // first match wins

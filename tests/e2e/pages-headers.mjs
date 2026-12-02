@@ -9,7 +9,7 @@ import { join } from "node:path";
  * Parse a Cloudflare Pages `_headers` file.
  *
  * :param text: The file text.
- * :return: [{pattern, headers: [[name, value]]}] in file order.
+ * :return: [{pattern, unset: [name], headers: [[name, value]]}] in file order.
  */
 export function parseHeaders(text) {
   const rules = [];
@@ -18,12 +18,19 @@ export function parseHeaders(text) {
       continue;
     }
     if (!/^\s/.test(raw)) {
-      rules.push({ pattern: raw.trim(), headers: [] });
+      rules.push({ pattern: raw.trim(), unset: [], headers: [] });
       continue;
     }
     const line = raw.trim();
+    if (!rules.length) {
+      continue;
+    }
+    if (line.startsWith("! ")) {
+      rules[rules.length - 1].unset.push(line.slice(2).trim());
+      continue;
+    }
     const colon = line.indexOf(":");
-    if (rules.length && colon > 0) {
+    if (colon > 0) {
       rules[rules.length - 1].headers.push([line.slice(0, colon).trim(), line.slice(colon + 1).trim()]);
     }
   }
@@ -44,8 +51,9 @@ export function matches(pattern, path) {
 }
 
 /**
- * The headers Pages would add to one path: every matching rule, in order, with repeated
- * names joined by a comma.
+ * The headers Pages would add to one path. Every matching rule applies in file order:
+ * first its "! Name" lines remove what earlier rules added, then its headers are added,
+ * joined by a comma to a value an earlier rule left.
  *
  * :param rules: Parsed rules.
  * :param path: The request path.
@@ -56,6 +64,9 @@ export function headersFor(rules, path) {
   for (const rule of rules) {
     if (!matches(rule.pattern, path)) {
       continue;
+    }
+    for (const name of rule.unset) {
+      delete out[name.toLowerCase()];
     }
     for (const [name, value] of rule.headers) {
       const key = name.toLowerCase();

@@ -127,9 +127,6 @@
             ]
           },
           "due": {
-            "event": "start",
-            "days": 0,
-            "direction": "before",
             "text_en": "Before you enrol: your Krankenkasse reports your insurance status to the university, which needs it for enrolment.",
             "fact": "b17"
           }
@@ -182,8 +179,10 @@
         ]
       },
       "requires": [
-        "anmeldung",
         "krankenversicherung"
+      ],
+      "ideally_after": [
+        "anmeldung"
       ],
       "due": {
         "event": "visa_expiry",

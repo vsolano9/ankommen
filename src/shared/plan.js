@@ -133,6 +133,7 @@ export class Plan {
     const activeIds = new Set(active.map((step) => step.id));
     const entries = active.map((step) => Plan.entry(desk, step, who, activeIds));
     Plan.pullDeadlinesForward(entries, who.today);
+    Plan.keepFittingPreferences(entries);
     return { ok: true, steps: Plan.order(entries), checked: desk.checked };
   }
 
@@ -149,6 +150,7 @@ export class Plan {
     const rule = Plan.ruleFor(step, who);
     const { date, missing } = Plan.dueDate(rule, who.dates);
     const after = (step.requires || []).filter((id) => activeIds.has(id));
+    const ideallyAfter = (step.ideally_after || []).filter((id) => activeIds.has(id));
     const status = Plan.status(date, who.today);
     return {
       id: step.id,
@@ -156,6 +158,7 @@ export class Plan {
       title_de: step.title_de,
       office: step.office || null,
       after,
+      ideally_after: ideallyAfter,
       due: date ? Plan.text(date) : null,
       due_rule: rule ? rule.text_en : null,
       needs_date: missing,
@@ -197,6 +200,22 @@ export class Plan {
   }
 
   /**
+   * Drop an "ideally after" preference whose step is due later than the step that prefers
+   * it: a preference orders the plan only when it does not put a later deadline first.
+   *
+   * :param entries: The plan entries, changed in place.
+   */
+  static keepFittingPreferences(entries) {
+    const byId = new Map(entries.map((entry) => [entry.id, entry]));
+    for (const entry of entries) {
+      entry.ideally_after = (entry.ideally_after || []).filter((id) => {
+        const before = byId.get(id);
+        return !(before && before.due && entry.due && before.due > entry.due);
+      });
+    }
+  }
+
+  /**
    * Classify a due date against today.
    *
    * :param date: The due day or null.
@@ -229,7 +248,8 @@ export class Plan {
   }
 
   /**
-   * Order entries so each comes after what it requires, earliest due date first.
+   * Order entries so each comes after what it requires and what it is ideally done after,
+   * earliest due date first.
    *
    * :param entries: The plan entries.
    * :return: The ordered entries.
@@ -240,7 +260,7 @@ export class Plan {
     const out = [];
     let pending = entries.slice();
     while (pending.length) {
-      const ready = pending.filter((entry) => entry.after.every((id) => done.has(id)));
+      const ready = pending.filter((entry) => [...entry.after, ...(entry.ideally_after || [])].every((id) => done.has(id)));
       if (!ready.length) {
         throw new Error(`Step order has a cycle among: ${pending.map((entry) => entry.id).join(", ")}`);
       }

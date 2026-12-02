@@ -24,13 +24,14 @@ export class ConsentGuard {
    *
    * :param ask: The hook that shows the card: (info) => Promise<"allow"|"always"|"decline">.
    * :param options: {check(info) => reason|null, log(entry)} (both optional).
-   * :return: An async (info) => "allow"|"decline" hook for engine.onConsent.
+   * :return: An async (info) => "allow"|"decline" hook for engine.onConsent. Its
+   *   forget() clears the "Always allow" choices, so every host shows its card again.
    */
   static wrap(ask, options = {}) {
     const always = new Set();
     const check = options.check || (() => null);
     const log = options.log || (() => {});
-    return async function guardedConsent(info) {
+    const guardedConsent = async function guardedConsent(info) {
       const entry = { label: info.peerLabel, host: info.peerOrigin, request: info.requestText, kind: info.kind };
       const reason = check(info);
       if (reason) {
@@ -49,5 +50,7 @@ export class ConsentGuard {
       log({ ...entry, outcome, why: "" });
       return outcome === "declined" ? "decline" : "allow";
     };
+    guardedConsent.forget = () => always.clear();
+    return guardedConsent;
   }
 }

@@ -195,7 +195,8 @@ blockquote {
 
 /* Office pages: the requirement card. */
 .requirements { display: grid; gap: var(--space-5); margin-bottom: var(--space-5); }
-.step-card { background: var(--card); border: 1px solid var(--rule); border-top: 4px solid var(--brand); border-radius: var(--radius); padding: var(--space-5); }
+.step-card { background: var(--card); border: 1px solid var(--rule); border-top: 4px solid var(--brand); border-radius: var(--radius); padding: var(--space-5); min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+@media (max-width: 380px) { .step-card { padding: var(--space-4); } }
 .step-card .summary { font-size: 18px; max-width: 70ch; }
 .deadline { background: #fff6cc; border-left: 4px solid var(--ticket); padding: var(--space-2) var(--space-3); margin: var(--space-3) 0; }
 .not-applies { font-size: 18px; }

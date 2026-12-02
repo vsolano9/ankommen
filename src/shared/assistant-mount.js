@@ -3,6 +3,7 @@
 // its greeting, its dialogs and, on the desk, a guard that checks every request before
 // it may leave for another site.
 import { ConsentGuard } from "./consent-guard.js";
+import { ErrorHints } from "./error-hints.js";
 
 /**
  * Boots the browser runtime in the page's assistant section.
@@ -85,18 +86,8 @@ export class AssistantMount {
   }
 
   /**
-   * Plain-language hints for the provider errors visitors meet most, added under the
-   * runtime's own error message. Free models are often busy (HTTP 429).
-   */
-  static ERROR_HINTS = [
-    { test: /HTTP 429|rate-limited|rate limit/i, hint: "This model is busy right now (too many requests). Wait a minute and send your message again, or choose another provider or model in ⚙ AI model settings." },
-    { test: /HTTP 40[13]|invalid api key|unauthori[sz]ed|forbidden/i, hint: "The AI provider did not accept the key. Check or replace it in ⚙ AI model settings." },
-    { test: /HTTP 402|insufficient|credit|quota/i, hint: "The AI provider says the account has no credit left for this model. Choose a free model or another provider in ⚙ AI model settings." },
-    { test: /Failed to fetch|NetworkError|Load failed/i, hint: "Your browser could not reach the AI provider. Check the connection, or choose another provider in ⚙ AI model settings." },
-  ];
-
-  /**
-   * Watch the chat for provider errors and add a hint under each one, once.
+   * Watch the chat for provider errors and add a plain-language hint under each one, once
+   * (error-hints.js). Free models are often busy (HTTP 429).
    */
   static watchErrors() {
     const box = document.querySelector("#ns-msgs");
@@ -106,21 +97,40 @@ export class AssistantMount {
     const check = () => {
       for (const message of box.querySelectorAll(".ns-msg.bot:not([data-hinted])")) {
         const text = message.textContent || "";
-        if (!/LLM HTTP|Provider returned error|Error from LLM|⚠️/.test(text)) {
+        // A streaming answer is still growing; only an error bubble starts with the marker.
+        if (!/^\s*⚠/u.test(text)) {
           continue;
         }
-        const match = AssistantMount.ERROR_HINTS.find((item) => item.test.test(text));
         message.dataset.hinted = "1";
-        if (match) {
+        const hintText = ErrorHints.hintFor(text);
+        if (hintText) {
           const hint = document.createElement("p");
           hint.className = "assistant-hint";
           hint.setAttribute("role", "note");
-          hint.textContent = match.hint;
+          hint.textContent = hintText;
           message.after(hint);
         }
       }
     };
     new MutationObserver(check).observe(box, { childList: true, subtree: true, characterData: true });
+  }
+
+  /**
+   * Start the chat over, as the runtime's own New chat does: the model's conversation
+   * history and the messages go, and "Always allow" choices are forgotten.
+   *
+   * :return: False while the assistant is still answering (nothing changes), else true.
+   */
+  static forgetChat() {
+    if (typeof document === "undefined") {
+      return true;
+    }
+    if (document.querySelector(".ns-inputbar")?.dataset.turnActive === "true") {
+      return false;
+    }
+    document.querySelector("#ns-newchat")?.click();
+    AssistantMount.engine?.onConsent?.forget?.();
+    return true;
   }
 
   /**
@@ -330,7 +340,7 @@ export class AssistantMount {
    */
   static keepFocusInChat() {
     if (document.activeElement === document.body || document.activeElement === null) {
-      document.querySelector("#ns-input")?.focus();
+      document.querySelector("#ns-input")?.focus({ preventScroll: true });
     }
   }
 }

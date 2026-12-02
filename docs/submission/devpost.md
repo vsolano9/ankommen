@@ -3,7 +3,7 @@
 Status: ready for Victor to paste into the Devpost form. All links are live.
 
 - **Project name:** Ankommen
-- **Tagline:** Your first weeks in Germany, in the right order. An arrival desk that asks each office's agent site what you need, without sending your personal details.
+- **Tagline:** Your first weeks in Germany, in the right order. An arrival desk that asks each office's agent site what you need, designed to keep your personal details on the page.
 - **Site URL:** https://ankommen-desk.pages.dev/
 - **Video (YouTube, under 2 minutes):** VIDEO_LINK
   - A real session on the live site with a real model.
@@ -15,7 +15,7 @@ Status: ready for Victor to paste into the Devpost form. All links are live.
 
 ## Inspiration
 
-I live in Germany. Germany registered about 1.48 million moves from abroad in 2025 (Destatis), and every newcomer learns the same lesson the hard way. Registering your address unlocks your tax ID, which your employer needs. Your residence permit needs that registration and German health insurance first.
+I live in Germany. Germany registered about 1.48 million moves from abroad in 2025 (Destatis), and every newcomer learns the same lesson the hard way. Registering your address unlocks your tax ID, which your employer needs. Your residence permit needs German health insurance and proof of your address, ideally that registration.
 
 The registration office, the Krankenkasse, the bank and the immigration office each publish good information, but only about their own step, in German, and with deadlines that start from different dates. The hard part is between the sites. A plain website cannot answer "what do I do next, given my situation?" A set of agentic websites can.
 
@@ -34,7 +34,7 @@ Ankommen is five open agentic websites, each on its own origin.
   - the form builds the plan
   - you can tick steps done
   - "Add deadlines to my calendar" exports the open deadlines as a calendar file with reminders
-  - "Clear my details" forgets everything
+  - "Clear my details" forgets your details, the chat and the request log
 
 **Four office sites:** registration (Anmeldung), health insurance, bank account (the legal right to a Basiskonto) and residence permit (employment, EU Blue Card, study).
 
@@ -42,7 +42,7 @@ Ankommen is five open agentic websites, each on its own origin.
 - Each shares one read, `get_requirements`, with every site on the web, and shows other agent builders how to call it. Any relocation service, employer or university's agentic site can use them.
 - Each shows its step at a glance: deadline, cost and where to go, all filtered to your situation.
 
-**Sources:** every deadline, fee and document cites an official source (law texts on gesetze-im-internet.de, service.berlin.de, the Berlin immigration office, BZSt, BaFin, rundfunkbeitrag.de, the Bundesrat). The research saved 162 facts, each with a German quote checked against the saved page.
+**Sources:** every deadline, fee and document cites an official source (law texts on gesetze-im-internet.de, service.berlin.de, the Berlin immigration office, BZSt, BaFin, rundfunkbeitrag.de, the Bundesrat). The research saved 163 facts, each with a German quote checked against the saved page.
 
 ## How we built it
 

@@ -19,7 +19,7 @@ class SiteActions {
   static registerActions(actions) {
     actions.register({
       name: "get_situation",
-      description: "Read the visitor's situation on this page: group (eu or non_eu), activity, move-in date, job or study start date, visa end date, today's date, and whether private details are filled in. Changes nothing. Call it at the start of each turn that needs it: the visitor can also change the form.",
+      description: "Read the visitor's situation on this page: group (eu, ch or non_eu), activity, move-in date, job or study start date, visa end date, today's date, and whether private details are filled in. Changes nothing. Call it at the start of each turn that needs it: the visitor can also change the form.",
       effect: "read",
       inputSchema: { type: "object", properties: {}, additionalProperties: false },
       execute: () => App.page.getSituation(),
