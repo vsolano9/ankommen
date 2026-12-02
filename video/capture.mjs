@@ -1,0 +1,177 @@
+#!/usr/bin/env node
+// Records the live production desk for the demo video: one real session in headless
+// Chrome with a real model, captured with the Chrome DevTools screencast (JPEG frames
+// with timestamps) and marks at each story beat. assemble.py cuts the beats from it.
+//
+//   node video/capture.mjs --out <dir>
+//
+// Needs DEEPSEEK_API_KEY in the environment; it goes only into the desk tab's
+// sessionStorage, as in tests/e2e/live-run.mjs, and is never written to disk.
+
+import { chromium } from "playwright-core";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const config = JSON.parse(readFileSync(join(ROOT, "config", "sites.json"), "utf8"));
+const DESK = config.sites.desk.prod;
+const OFFICE = config.sites.buergeramt.prod;
+const outIndex = process.argv.indexOf("--out");
+const OUT = outIndex > 0 ? process.argv[outIndex + 1] : join(ROOT, "..", "..", "_local", "ankommen-video", "capture");
+const FRAMES = join(OUT, "frames");
+mkdirSync(FRAMES, { recursive: true });
+
+const key = process.env.DEEPSEEK_API_KEY;
+if (!key) throw new Error("DEEPSEEK_API_KEY is not set");
+
+const marks = {};
+const frames = [];
+const mark = (name) => { marks[name] = Date.now() / 1000; console.log("mark", name); };
+const browser = await chromium.launch({ executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe", headless: true, args: ["--lang=en-GB"] });
+// A 1920x1080 view with the page zoomed 1.25x: the layout of a 1536-wide window, with
+// text sharp at 1080p (the screencast ignores deviceScaleFactor).
+const context = await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1, locale: "en-GB", timezoneId: "Europe/Berlin" });
+await context.addInitScript(() => {
+  document.addEventListener("DOMContentLoaded", () => { document.documentElement.style.zoom = "1.25"; });
+});
+await context.addInitScript(({ desk, key }) => {
+  if (location.origin === desk) {
+    sessionStorage.setItem("nsweb-byok-tab-key", key);
+    sessionStorage.setItem("nsweb-byok-router", "https://api.deepseek.com");
+    sessionStorage.setItem("nsweb-byok-model", "deepseek-flash");
+  }
+}, { desk: DESK, key });
+const page = await context.newPage();
+
+/**
+ * Start the screencast on the page's current target.
+ */
+async function startScreencast() {
+  const session = await context.newCDPSession(page);
+  session.on("Page.screencastFrame", async (frame) => {
+    const file = `f${String(frames.length).padStart(5, "0")}.jpg`;
+    writeFileSync(join(FRAMES, file), Buffer.from(frame.data, "base64"));
+    frames.push({ file, t: frame.metadata.timestamp });
+    await session.send("Page.screencastFrameAck", { sessionId: frame.sessionId }).catch(() => {});
+  });
+  await session.send("Page.startScreencast", { format: "jpeg", quality: 92, maxWidth: 1920, maxHeight: 1080, everyNthFrame: 1 });
+  return session;
+}
+
+/**
+ * Scroll the page smoothly so an element's top sits near the top of the view.
+ *
+ * :param selector: The element.
+ * :param offset: Pixels to leave above it.
+ * :param ms: Duration of the scroll.
+ */
+async function scrollTo(selector, offset = 16, ms = 1400) {
+  await page.evaluate(async ({ selector, offset, ms }) => {
+    const target = document.querySelector(selector).getBoundingClientRect().top + window.scrollY - offset;
+    const start = window.scrollY;
+    const t0 = performance.now();
+    await new Promise((resolve) => {
+      const step = (now) => {
+        const p = Math.min(1, (now - t0) / ms);
+        const ease = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        window.scrollTo(0, start + (target - start) * ease);
+        if (p < 1) requestAnimationFrame(step); else resolve();
+      };
+      requestAnimationFrame(step);
+    });
+  }, { selector, offset, ms });
+}
+
+/**
+ * Wait for the running chat turn to finish, allowing any consent card after a pause
+ * so it is visible on screen.
+ *
+ * :param onCard: Called once when the first card appears.
+ */
+async function finishTurn(onCard) {
+  await page.waitForSelector("[data-turn-active=\"true\"]", { timeout: 15000 }).catch(() => {});
+  let seen = false;
+  const started = Date.now();
+  while (Date.now() - started < 240000) {
+    const card = page.locator(".ns-consent .ns-consent-actions button[data-d=\"allow\"]").first();
+    if (await card.count()) {
+      if (!seen && onCard) onCard();
+      seen = true;
+      await page.waitForTimeout(2400);
+      await card.click();
+      continue;
+    }
+    if (!marks.form_filled && await page.locator("#situation input[name=group]:checked").count()) mark("form_filled");
+    if (!(await page.locator("[data-turn-active=\"true\"]").count())) return;
+    await page.waitForTimeout(250);
+  }
+  throw new Error("turn did not finish");
+}
+
+await page.goto(`${DESK}/`);
+await page.waitForFunction(() => /connected/i.test(document.querySelector("#assistant-status")?.textContent || ""), null, { timeout: 30000 });
+await page.waitForTimeout(800);
+let cast = await startScreencast();
+await page.waitForTimeout(600);
+mark("hero");
+await page.waitForTimeout(3500);
+await scrollTo("#situation-heading", 12, 1800);
+await page.waitForTimeout(800);
+mark("app");
+
+mark("typing");
+await page.click("#ns-input");
+await page.keyboard.type("I'm a nurse from the Philippines. I move into my flat in Berlin on 1 February 2027 and start at the hospital on 15 February. My visa ends 30 April. What do I do first?", { delay: 28 });
+await page.waitForTimeout(400);
+mark("sent");
+await page.click("#ns-send");
+await page.waitForTimeout(400);
+await scrollTo("#situation-heading", 12, 900);
+await finishTurn(() => mark("card"));
+mark("answered");
+await page.waitForTimeout(2500);
+await scrollTo("#plan-heading", 12, 1600);
+await page.waitForTimeout(4200);
+await scrollTo("#requests-heading", 12, 1400);
+await page.waitForTimeout(3800);
+mark("outbox_end");
+
+mark("private");
+await scrollTo("#situation-heading", 12, 1200);
+await page.click(".private-box summary");
+await page.waitForTimeout(300);
+await page.type("#private input[name=name]", "Maria Santos", { delay: 45 });
+await page.type("#private input[name=address]", "Kastanienallee 12, 10435 Berlin", { delay: 30 });
+await page.waitForTimeout(500);
+await scrollTo("#guard-check", 220, 1400);
+await page.type("#guard-request", "Can Maria Santos register her flat?", { delay: 35 });
+await page.click("#guard-check button");
+await page.waitForTimeout(3000);
+mark("guard_end");
+
+mark("letter");
+await scrollTo("#assistant-heading", 12, 1400);
+await page.click("#ns-input");
+await page.keyboard.type("Write a short email in German to my landlord asking for the Wohnungsgeberbestätigung.", { delay: 26 });
+await page.click("#ns-send");
+await finishTurn();
+await page.waitForTimeout(3000);
+mark("letter_end");
+
+await cast.send("Page.stopScreencast").catch(() => {});
+await page.goto(`${OFFICE}/`);
+await page.waitForTimeout(1200);
+cast = await startScreencast();
+await page.waitForTimeout(400);
+mark("office");
+await page.waitForTimeout(2500);
+await scrollTo("#requirements", 12, 2200);
+await page.waitForTimeout(3500);
+mark("office_end");
+await cast.send("Page.stopScreencast").catch(() => {});
+await page.waitForTimeout(300);
+await browser.close();
+
+writeFileSync(join(OUT, "capture.json"), JSON.stringify({ marks, frames, viewport: "1920x1080, zoom 1.25" }, null, 2));
+console.log(`frames ${frames.length}, marks ${Object.keys(marks).join(", ")}`);

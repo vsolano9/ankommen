@@ -239,3 +239,5 @@ code { font-family: var(--mono); font-size: 0.9em; overflow-wrap: anywhere; }
 .guard-result { min-height: 1.5em; margin: var(--space-2) 0 0; font-weight: 600; }
 .guard-result.pass { color: var(--ok); }
 .guard-result.block { color: var(--overdue); }
+
+[hidden] { display: none !important; }

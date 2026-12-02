@@ -1,0 +1,13 @@
+{
+  "voice": "AI voice clone of Victor Solano (ElevenLabs, made from his own recordings)",
+  "lines": [
+    { "id": "n1", "from": "hero", "to": "app", "text": "Everyone who moves to Germany learns this the hard way. Registering your address unlocks your tax ID, and a residence permit needs registration and health insurance first. Each office explains only its own step. Ankommen is the desk in between." },
+    { "id": "n2", "from": "typing", "to": "sent", "text": "I describe my move in my own words: a nurse from the Philippines, moving to Berlin on the first of February." },
+    { "id": "n3", "from": "sent", "to": "card", "text": "The desk fills in the form for me. The model never computes a date. The order and the deadlines come from code and cited law, so even a small model gets them right." },
+    { "id": "n4", "from": "card", "to": "answered", "text": "For what to bring, the desk asks the registration office's own agent site, on another origin. I approve it first. Its agent runs in my browser, on my key. The office never sees the key." },
+    { "id": "n5", "from": "answered", "to": "outbox_end", "text": "Here is my plan: numbered tickets, each with its deadline counted from my dates, and a source for every rule. And this panel shows, word for word, what the desk handed to each office: the step, my situation and the city. Nothing personal." },
+    { "id": "n6", "from": "private", "to": "guard_end", "text": "The page enforces that, not the model. A request containing the name or address from my private box, an email or an IBAN is stopped before any card appears." },
+    { "id": "n7", "from": "letter", "to": "letter_end", "text": "It also drafts the German letters I need, like asking my landlord for the move-in confirmation." },
+    { "id": "n8", "from": "office", "to": "office_end", "text": "And every office site can be called by any agentic site: an employer, a university, a relocation service. Ankommen. Built with AI coding agents under my direction." }
+  ]
+}

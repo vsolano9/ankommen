@@ -19,6 +19,7 @@ const page = await (await browser.newContext()).newPage();
 const errors = [];
 page.on("pageerror", (error) => errors.push(String(error)));
 await page.goto(`${DESK}/`);
+assert.equal(await page.locator("#visa-field").isVisible(), false, "visa field hidden until non-EU is chosen");
 await page.check("input[name=group][value=non_eu]");
 await page.check("input[name=activity][value=student]");
 await page.fill("input[name=move_in]", "2027-09-25");
